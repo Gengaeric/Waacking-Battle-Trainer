@@ -121,7 +121,7 @@ document.addEventListener("DOMContentLoaded", async () => {
       presentationSegments:
         '<b>Entrenamiento por Segmentos:</b> ¿Siempre bailás los mismos 30 segundos de cada tema? Con las opciones de "Principio", "Medio" y "Final", podés forzarte a entrenar con diferentes partes de las canciones.',
       presentationSmartRandom:
-        '<b>Modo Azar Inteligente:</b> La opción "Azar" está diseñada para respetar la musicalidad. En vez de empezar en un segundo cualquiera, el sistema lo ajusta para que coincida con la estructura de la música. La mayoría de temas funk y disco de Whacking tienen un tempo ~120 BPM. Esto permite que haya más posibilidades de que la canción arranque en el "1", el inicio de una frase musical, para que tu entrada sea siempre potente.',
+        '<b>Modo Azar Inteligente:</b> La opción "Azar" busca que cada tema arranque en un buen momento, no en un segundo cualquiera. Si el tema está analizado en Songle, entra en el "1" de una sección o un estribillo. Si no, busca el inicio de una estrofa según la letra, o salta de a frases de 32 tiempos usando el BPM del tema (o 120 BPM, el promedio en Whacking). Es una aproximación: no siempre va a ser exacta, pero la música nunca espera.',
       presentationInstantResponse:
         "<b>Respuesta Instantánea (Modo de entrenamiento):</b> Si elegís “Con alguien”, cada canción suena en dos segmentos seguidos. Después del primer conteo de 5 beeps, la música sigue sin fade-out para que la otra persona responda al instante. Al terminar el segundo segmento, vuelven los beeps, hay fade-out y recién ahí se cambia de tema. Esto recrea la autenticidad de una batalla real.",
       presentationFocus:
@@ -159,6 +159,8 @@ document.addEventListener("DOMContentLoaded", async () => {
       contactIdeasTitle: "¿Ideas o Sugerencias?",
       contactIdeasText:
         "Si tenés alguna idea para mejorar la app o simplemente querés conectar, podés encontrarme en:",
+      contactDataCredits:
+        'Los puntos de inicio del modo Azar usan datos de <a href="https://songle.jp" target="_blank" rel="noopener noreferrer">Songle</a> (AIST), <a href="https://lrclib.net" target="_blank" rel="noopener noreferrer">LRCLIB</a> y <a href="https://www.deezer.com" target="_blank" rel="noopener noreferrer">Deezer</a>.',
       contactInstagram:
         '<strong>Instagram:</strong> <a href="https://www.instagram.com/Genga_eric" target="_blank" rel="noopener noreferrer">@Genga_eric</a>',
       toastSpotifyTokenError: "Error al obtener token: {message}",
@@ -297,7 +299,7 @@ document.addEventListener("DOMContentLoaded", async () => {
       presentationSegments:
         '<b>Segment Training:</b> Always dancing the same 30 seconds? With "Start", "Middle", and "End", you can force yourself to train different parts of each song.',
       presentationSmartRandom:
-        '<b>Smart Random Mode:</b> The "Random" option respects musicality. Instead of starting at any second, the system adjusts to match the structure. Most funk and disco Whacking tracks are around 120 BPM, increasing the chance the song starts on "1", the beginning of a musical phrase, for a strong entry.',
+        '<b>Smart Random mode:</b> The "Random" option looks for a good moment to start each track instead of just any second. If the track has been analyzed by Songle, it comes in on the "1" of a section or chorus. If not, it looks for the start of a verse using the lyrics, or jumps in 32-beat phrases using the track’s BPM (or 120 BPM, the Whacking average). It’s an approximation: it won’t always be exact, but the music never waits.',
       presentationInstantResponse:
         "<b>Instant Response (Training mode):</b> If you choose “With someone”, each song plays in two back-to-back segments. After the first 5-beep count, the music continues without a fade-out so the other person can answer instantly. At the end of the second segment, the beeps return, there’s a fade-out, and only then does the track change. This recreates the authenticity of a real battle.",
       presentationFocus:
@@ -335,6 +337,8 @@ document.addEventListener("DOMContentLoaded", async () => {
       contactIdeasTitle: "Ideas or Suggestions?",
       contactIdeasText:
         "If you have any ideas to improve the app or just want to connect, you can find me at:",
+      contactDataCredits:
+        'Random mode start points use data from <a href="https://songle.jp" target="_blank" rel="noopener noreferrer">Songle</a> (AIST), <a href="https://lrclib.net" target="_blank" rel="noopener noreferrer">LRCLIB</a> and <a href="https://www.deezer.com" target="_blank" rel="noopener noreferrer">Deezer</a>.',
       contactInstagram:
         '<strong>Instagram:</strong> <a href="https://www.instagram.com/Genga_eric" target="_blank" rel="noopener noreferrer">@Genga_eric</a>',
       toastSpotifyTokenError: "Error getting token: {message}",
@@ -500,17 +504,40 @@ document.addEventListener("DOMContentLoaded", async () => {
   // (Asegúrate de NO tener 'spotifyPlayer' o 'spotifyDeviceId' declarados en otro lugar)
   // --- FIN VARIABLES SPOTIFY ---
 
-  function createPlaybackOrder() {
-    playbackOrder = playlist.map((_, index) => index);
-    if (sessionConfig.order === "random") {
-      for (let i = playbackOrder.length - 1; i > 0; i--) {
-        const j = Math.floor(Math.random() * (i + 1));
-        [playbackOrder[i], playbackOrder[j]] = [
-          playbackOrder[j],
-          playbackOrder[i],
-        ];
+  // El orden se sortea antes de empezar para poder preparar los primeros temas
+  let plannedOrder = null;
+  function getPlannedOrder() {
+    if (
+      !plannedOrder ||
+      plannedOrder.playlist !== playlist ||
+      plannedOrder.mode !== sessionConfig.order ||
+      plannedOrder.indexes.length !== playlist.length
+    ) {
+      const indexes = playlist.map((_, index) => index);
+      if (sessionConfig.order === "random") {
+        for (let i = indexes.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          [indexes[i], indexes[j]] = [indexes[j], indexes[i]];
+        }
       }
+      plannedOrder = { playlist, mode: sessionConfig.order, indexes };
     }
+    return plannedOrder.indexes;
+  }
+
+  function createPlaybackOrder() {
+    playbackOrder = getPlannedOrder();
+    plannedOrder = null; // La próxima sesión se sortea de nuevo
+  }
+
+  // Busca en segundo plano los puntos de inicio de los próximos temas
+  function prepareUpcomingStarts() {
+    if (sessionConfig.segment !== "azar" || !window.Azar) return;
+    const order = isSessionActive ? playbackOrder : getPlannedOrder();
+    const from = isSessionActive ? currentOrderPosition : 0;
+    order
+      .slice(from, from + 4)
+      .forEach((index) => window.Azar.preparar(playlist[index]));
   }
 
   function playTrackAtOrderPosition(position) {
@@ -1150,7 +1177,7 @@ document.addEventListener("DOMContentLoaded", async () => {
       return;
     }
     let allTracks = [];
-    let nextUrl = `https://api.spotify.com/v1/playlists/${playlistId}/tracks?fields=items(track(id,name,artists(name))),next`;
+    let nextUrl = `https://api.spotify.com/v1/playlists/${playlistId}/tracks?fields=items(track(id,name,duration_ms,artists(name))),next`;
     showToast(t("toastSpotifyLoadingPlaylist"), "info");
     try {
       while (nextUrl) {
@@ -1193,6 +1220,9 @@ document.addEventListener("DOMContentLoaded", async () => {
                 name: `${item.track.name} - ${item.track.artists.map((a) => a.name).join(", ")}`,
                 id: item.track.id,
                 type: "spotify",
+                title: item.track.name,
+                artist: item.track.artists[0]?.name,
+                durationMs: item.track.duration_ms,
               });
             }
           });
@@ -1634,6 +1664,7 @@ document.addEventListener("DOMContentLoaded", async () => {
       : t("showList");
     togglePlaylistBtn.textContent = `${buttonText} (${playlist.length})`;
     updatePlaylistStatus();
+    prepareUpcomingStarts();
   }
   function savePlaylist() {
     if (!playlistNameInput) return;
@@ -2039,7 +2070,8 @@ document.addEventListener("DOMContentLoaded", async () => {
       }
       await new Promise((resolve) => setTimeout(resolve, 200));
 
-      const durationMs = await getSpotifyTrackDuration(song.id);
+      const durationMs =
+        song.durationMs || (await getSpotifyTrackDuration(song.id));
       const startTimeSec = calculateStartTime(
         durationMs ? durationMs / 1000 : null,
       );
@@ -2157,9 +2189,18 @@ document.addEventListener("DOMContentLoaded", async () => {
       case "final":
         startTime = totalDuration - effectiveDuration;
         break;
-      case "azar":
-        startTime = Math.random() * (totalDuration - effectiveDuration);
+      case "azar": {
+        const lastStart = totalDuration - effectiveDuration;
+        const song = playlist[currentTrackIndex];
+        if (window.Azar) {
+          const choice = window.Azar.elegir(song, totalDuration, lastStart);
+          console.log(`[Azar] ${song?.name}: ${choice.inicio}s (${choice.fuente})`);
+          startTime = choice.inicio;
+        } else {
+          startTime = Math.random() * lastStart;
+        }
         break;
+      }
     }
     return Math.max(0, startTime);
   }
@@ -2871,11 +2912,13 @@ document.addEventListener("DOMContentLoaded", async () => {
   if (orderSequentialBtn && orderRandomBtn) {
     orderSequentialBtn.addEventListener("click", () => {
       sessionConfig.order = "sequential";
+      prepareUpcomingStarts();
       orderSequentialBtn.classList.add("active");
       orderRandomBtn.classList.remove("active");
     });
     orderRandomBtn.addEventListener("click", () => {
       sessionConfig.order = "random";
+      prepareUpcomingStarts();
       orderRandomBtn.classList.add("active");
       orderSequentialBtn.classList.remove("active");
     });
@@ -2927,7 +2970,10 @@ document.addEventListener("DOMContentLoaded", async () => {
   // --- FIN LISTENERS SPOTIFY ---
   segmentSelect.addEventListener(
     "change",
-    (e) => (sessionConfig.segment = e.target.value),
+    (e) => {
+      sessionConfig.segment = e.target.value;
+      prepareUpcomingStarts();
+    },
   ); // PASO X, PEGAR EN LINEA ANTERIOR
   gapInput.addEventListener(
     "change",

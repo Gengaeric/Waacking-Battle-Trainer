@@ -1,9 +1,10 @@
 // ##### INICIO DEL CÓDIGO PARA sw.js (v47 - Reproducción Spotify) #####
-const CACHE_NAME = 'waacking-trainer-v49'; // Nueva versión
+const CACHE_NAME = 'waacking-trainer-v50'; // Nueva versión
 const urlsToCache = [
   './',
   './index.html', // Versión Spotify Focus (v37 que tenías)
   './style.css',
+  './azar.js',
   './script.js',  // ¡El script.js modificado con lógica de reproducción!
   './manifest.json',
   './sounds/beep_sporty.mp3',

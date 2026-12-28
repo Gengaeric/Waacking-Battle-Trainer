@@ -139,7 +139,7 @@
                      <li data-i18n-html="presentationPause"><b>Pausa para Respirar:</b> Entre cada round, tenés unos segundos de pausa (que podés configurar) para recuperar el aliento y prepararte para la siguiente canción.</li>
                      <li data-i18n-html="presentationTransitions"><b>Transiciones de DJ (Fade-In & Out):</b> La música no te sorprende. Sube y baja suavemente al inicio y final de cada round, dándote tiempo para empezar y terminar tu fraseo sin cortes bruscos.</li>
                      <li data-i18n-html="presentationSegments"><b>Entrenamiento por Segmentos:</b> ¿Siempre bailás los mismos 30 segundos de cada tema? Con las opciones de "Principio", "Medio" y "Final", podés forzarte a entrenar con diferentes partes de las canciones.</li>
-                     <li data-i18n-html="presentationSmartRandom"><b>Modo Azar Inteligente:</b> La opción "Azar" está diseñada para respetar la musicalidad. En vez de empezar en un segundo cualquiera, el sistema lo ajusta para que coincida con la estructura de la música. La mayoría de temas funk y disco de Whacking tienen un tempo ~120 BPM. Esto permite que haya más posibilidades de que la canción arranque en el "1", el inicio de una frase musical, para que tu entrada sea siempre potente.</li>
+                     <li data-i18n-html="presentationSmartRandom"><b>Modo Azar Inteligente:</b> La opción "Azar" busca que cada tema arranque en un buen momento, no en un segundo cualquiera. Si el tema está analizado en Songle, entra en el "1" de una sección o un estribillo. Si no, busca el inicio de una estrofa según la letra, o salta de a frases de 32 tiempos usando el BPM del tema (o 120 BPM, el promedio en Whacking). Es una aproximación: no siempre va a ser exacta, pero la música nunca espera.</li>
                     <li data-i18n-html="presentationInstantResponse"><b>Respuesta Instantánea (Modo de entrenamiento):</b> Si elegís “Con alguien”, cada canción suena en dos segmentos seguidos. Después del primer conteo de 5 beeps, la música sigue sin fade-out para que la otra persona responda al instante. Al terminar el segundo segmento, vuelven los beeps, hay fade-out y recién ahí se cambia de tema. Esto recrea la autenticidad de una batalla real.</li>
                     <li data-i18n-html="presentationFocus"><b>Claridad de enfoque:</b> En “Solitario”, cada tema se reproduce una sola vez para que puedas concentrarte en tu salida y la musicalidad sin cortes extra.</li>
                      <li data-i18n-html="presentationNoInterruptions"><b>Cero Interrupciones (Pantalla Activa):</b> Al iniciar una sesión, la app evita que la pantalla de tu celular se apague. Tu única misión es bailar, sin tocar nada.</li>
@@ -183,6 +183,8 @@
                  <ul>
                     <li data-i18n-html="contactInstagram"><strong>Instagram:</strong> <a href="https://www.instagram.com/Genga_eric" target="_blank" rel="noopener noreferrer">@Genga_eric</a></li>
                  </ul>
+                 <hr>
+                 <p class="config-helper" data-i18n-html="contactDataCredits">Los puntos de inicio del modo Azar usan datos de <a href="https://songle.jp" target="_blank" rel="noopener noreferrer">Songle</a> (AIST), <a href="https://lrclib.net" target="_blank" rel="noopener noreferrer">LRCLIB</a> y <a href="https://www.deezer.com" target="_blank" rel="noopener noreferrer">Deezer</a>.</p>
              </div>
          </div>
     </div>
@@ -191,6 +193,7 @@
 
     <script src="https://unpkg.com/dexie@3/dist/dexie.js"></script>
     <script src="https://www.youtube.com/iframe_api"></script>
+    <script src="azar.js"></script>
     <script src="script.js"></script> <script src="https://sdk.scdn.co/spotify-player.js"></script>
 
     <script>
