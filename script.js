@@ -2981,4 +2981,11 @@ document.addEventListener("DOMContentLoaded", async () => {
   }
   // --- FIN INICIALIZACIÓN SPOTIFY ---
   initializeApp(); // PASO XI, PEGAR EN LINEA ANTERIOR
+  // TEMPORAL: temas precargados solo en el link de prueba. QUITAR ANTES DE PUBLICAR.
+  if (window.location.hostname.startsWith("deploy-preview-")) {
+    playlistsBySource.youtube = ["MBm6ji5mWlU", "TAZkHYyio-M", "uYSTrlbcIuw"].map(
+      (id, i) => ({ name: `Tema de prueba ${i + 1}`, id, type: "youtube" }),
+    );
+    setCurrentPlaylistSource("youtube");
+  }
 });
