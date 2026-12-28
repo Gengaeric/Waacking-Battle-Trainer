@@ -216,6 +216,11 @@ hr { border: none; border-top: 1px solid var(--border-color); margin: 15px 0; wi
 /* Iconos en títulos */
 .icon { margin-right: 5px; }
 
+/* Ventanas angostas de computadora: los textos ocupan más líneas */
+@media (min-width: 901px) and (max-width: 1100px) {
+    .container { min-height: 1000px; }
+}
+
 /* Media Query para móviles */
 @media (max-width: 900px) {
     .container { grid-template-columns: 1fr; height: auto; /* Permitir altura automática */ min-height: 0; overflow-y: visible; /* Quitar scroll del contenedor principal */ }
