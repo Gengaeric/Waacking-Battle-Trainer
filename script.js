@@ -2198,7 +2198,7 @@ document.addEventListener("DOMContentLoaded", async () => {
           startTime = choice.inicio;
           // TEMPORAL: muestra el método usado, solo en el link de prueba
           if (window.location.hostname.startsWith("deploy-preview-")) {
-            currentSongTitle.textContent = `${song.name} [${choice.fuente}, desde ${formatSessionTime(choice.inicio * 1000)}]`;
+            currentSongTitle.textContent = `${song.name} [${choice.fuente}, la sección entra a ${formatSessionTime(choice.entrada * 1000)}]`;
           }
         } else {
           startTime = Math.random() * lastStart;
@@ -3042,6 +3042,18 @@ document.addEventListener("DOMContentLoaded", async () => {
       ["TAZkHYyio-M", "Tema de prueba 2"],
       ["uYSTrlbcIuw", "Tema de prueba 3"],
     ].map(([id, name]) => ({ id, name, type: "youtube" }));
+    const prueba = document.createElement("div");
+    prueba.className = "config-group";
+    prueba.innerHTML = `<label for="prueba-anticipo">PRUEBA: anticipo del Azar</label>
+      <select id="prueba-anticipo">
+        <option value="1">Un compás antes</option>
+        <option value="0.5">Medio compás antes</option>
+        <option value="0">Sin anticipo</option>
+      </select>`;
+    segmentSelect.closest(".config-group").after(prueba);
+    prueba.querySelector("select").addEventListener("change", (e) =>
+      window.Azar.ajustarAnticipo(Number(e.target.value)),
+    );
     segmentSelect.value = "azar";
     sessionConfig.segment = "azar";
     setCurrentPlaylistSource("youtube");
