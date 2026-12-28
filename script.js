@@ -136,8 +136,6 @@ document.addEventListener("DOMContentLoaded", async () => {
         "Esta app está diseñada para que sus entrenamientos sean fluidos y enfocados. Aquí te explicamos cómo funciona:",
       tutorialStep1:
         '<strong>Carga tu Música:</strong> Presiona "Añadir desde Spotify" o "Añadir desde YouTube" y pega el enlace que quieras usar. Necesitarás conectar tu cuenta de Spotify primero.',
-      tutorialStep2:
-        '<strong>Guarda tu Playlist (Opcional):</strong> Si te gustó la lista que armaste, ponele un nombre claro en el campo de "Nombre para guardar" y presioná "Guardar". La próxima vez, podrás cargarla al instante desde el menú "Cargar playlist".',
       tutorialStep3:
         '<strong>Configura tu Sesión y ¡a Bailar!:</strong> En el panel de Configuración, ajusta tu sesión. Cuando esté todo listo, ¡presioná "¡COMENZAR SESIÓN!".',
       tutorialTroubleshoot: "Solución a problemas comunes",
@@ -314,8 +312,6 @@ document.addEventListener("DOMContentLoaded", async () => {
         "This app is designed to keep your training smooth and focused. Here’s how it works:",
       tutorialStep1:
         '<strong>Load your music:</strong> Press "Add Spotify Playlist (Link)" or "Add from YouTube" and paste the URL you want to use. You’ll need to connect your Spotify account first.',
-      tutorialStep2:
-        '<strong>Save your playlist (Optional):</strong> If you like the list you built, give it a clear name in the "Name to save" field and press "Save". Next time, you can load it instantly from "My Playlists".',
       tutorialStep3:
         '<strong>Configure your session and dance:</strong> In the Settings panel, adjust your session. When everything is ready, press "START SESSION!".',
       tutorialTroubleshoot: "Troubleshooting",
@@ -487,6 +483,9 @@ document.addEventListener("DOMContentLoaded", async () => {
   let countdownHideTimeoutId = null;
   let roundEndTime = null;
   let timeRemainingOnPause = null;
+  let gapEndTime = null; // Momento en que termina la pausa entre temas (null si no hay pausa en curso)
+  let timersVersion = 0; // Cambia en cada limpieza de timers, para descartar avisos de rounds viejos
+  let gapRemainingOnPause = null; // Lo que faltaba de esa pausa cuando se detuvo la sesión
   let transitionGuardInterval = null;
   let pendingNextTrackAt = null;
   let hasShownYoutubeWarning = false;
@@ -883,6 +882,8 @@ document.addEventListener("DOMContentLoaded", async () => {
           console.warn("[Spotify Player] State changed: null state.");
           return;
         }
+        // Entre temas Spotify está detenido a propósito: no es una pausa del usuario
+        if (gapEndTime !== null || gapRemainingOnPause !== null) return;
         isPaused = state.paused;
         if (playPauseBtn) playPauseBtn.textContent = state.paused ? "▶️" : "❚❚";
       });
@@ -1391,6 +1392,8 @@ document.addEventListener("DOMContentLoaded", async () => {
     fadeInInterval = null;
     transitionGuardInterval = null;
     pendingNextTrackAt = null;
+    gapEndTime = null;
+    timersVersion += 1;
   };
   function setCurrentPlaylistSource(source, { updateUI = true } = {}) {
     if (!playlistsBySource[source]) return;
@@ -1785,6 +1788,8 @@ document.addEventListener("DOMContentLoaded", async () => {
   //PASO III
   async function playTrack(index) {
     console.log(`[App Logic] playTrack(${index})`);
+    gapRemainingOnPause = null;
+    roundEndTime = null;
     clearAllTimers(); // Limpiar timers anteriores
 
     // Pausar reproductores activos ANTES de empezar el nuevo
@@ -1887,7 +1892,7 @@ document.addEventListener("DOMContentLoaded", async () => {
   }
 
   async function keepSpotifyPlaybackActive(reason = "unknown") {
-    if (!isSpotifySessionActive() || isPaused) return;
+    if (!isSpotifySessionActive() || isPaused || gapEndTime !== null) return;
     const accessToken = localStorage.getItem("spotify_access_token");
     if (!accessToken) return;
     let playerState = null;
@@ -2259,6 +2264,28 @@ document.addEventListener("DOMContentLoaded", async () => {
       }
     }, 1000);
   }
+  function getGapSeconds() {
+    // 0 es un valor válido; solo se usa 3 si el campo quedó vacío
+    return Number.isFinite(sessionConfig.gap)
+      ? Math.max(0, sessionConfig.gap)
+      : 3;
+  }
+  function startGapTimer(gapMs) {
+    gapEndTime = Date.now() + gapMs;
+    pendingNextTrackAt = gapEndTime;
+    startTransitionGuard();
+    clearTimeout(gapTimeout);
+    gapTimeout = setTimeout(() => {
+      console.log("[App Timers] Fin del gap, siguiente track.");
+      if (countdownDisplay) countdownDisplay.style.display = "none";
+      if (isSessionActive) {
+        playNextTrack();
+      } else {
+        console.log("[App Timers] Sesión inactiva al fin del gap.");
+        endSession();
+      }
+    }, gapMs);
+  }
   function startRoundTimers(
     durationInSeconds,
     trackTotalDurationSeconds = null,
@@ -2277,7 +2304,7 @@ document.addEventListener("DOMContentLoaded", async () => {
     const roundDurationMs =
       (durationInSeconds || sessionConfig.duration || 40) * 1000;
     const fadeDurationMs = Math.min(4000, roundDurationMs);
-    const gapDurationMs = (sessionConfig.gap || 3) * 1000;
+    const gapDurationMs = getGapSeconds() * 1000;
 
     console.log(
       `[App Timers] Iniciando round: ${roundDurationMs}ms, Fade: ${fadeDurationMs}ms, Gap: ${gapDurationMs}ms`,
@@ -2326,9 +2353,10 @@ document.addEventListener("DOMContentLoaded", async () => {
 
     let hasStartedFadeOut = false;
     let gapScheduled = false;
+    const roundVersion = timersVersion;
 
     const scheduleGap = () => {
-      if (gapScheduled) return;
+      if (gapScheduled || roundVersion !== timersVersion) return;
       gapScheduled = true;
       if (fadeOutTimeout) {
         clearInterval(fadeOutTimeout);
@@ -2364,19 +2392,12 @@ document.addEventListener("DOMContentLoaded", async () => {
       }
       if (countdownDisplay) {
         countdownDisplay.classList.remove("final-seconds");
-        countdownDisplay.textContent = `Pausa: ${sessionConfig.gap}s`;
-        countdownDisplay.style.display = "block";
+        countdownDisplay.textContent = `Pausa: ${getGapSeconds()}s`;
+        countdownDisplay.style.display = gapDurationMs > 0 ? "block" : "none";
       }
-      gapTimeout = setTimeout(() => {
-        console.log("[App Timers] Fin del gap, siguiente track.");
-        if (countdownDisplay) countdownDisplay.style.display = "none";
-        if (isSessionActive) {
-          playNextTrack();
-        } else {
-          console.log("[App Timers] Sesión inactiva al fin del gap.");
-          endSession();
-        }
-      }, gapDurationMs);
+      isPaused = false;
+      if (playPauseBtn) playPauseBtn.textContent = "❚❚";
+      startGapTimer(gapDurationMs);
     };
 
     const startFadeOut = () => {
@@ -2539,6 +2560,9 @@ document.addEventListener("DOMContentLoaded", async () => {
         if (secondsLeft === 1) {
           countdownTimeoutId = null;
           if (mergedOptions.skipFadeOut && mergedOptions.onSegmentComplete) {
+            // Primero arranca el segundo segmento (limpia los timers) y
+            // después se programa ocultar el "1"; al revés, quedaba en pantalla.
+            mergedOptions.onSegmentComplete();
             countdownHideTimeoutId = setTimeout(() => {
               if (countdownDisplay) {
                 countdownDisplay.style.display = "none";
@@ -2546,7 +2570,6 @@ document.addEventListener("DOMContentLoaded", async () => {
               }
               countdownHideTimeoutId = null;
             }, 1000);
-            mergedOptions.onSegmentComplete();
             return;
           }
           startFadeOut();
@@ -2622,6 +2645,7 @@ document.addEventListener("DOMContentLoaded", async () => {
     }
     stopSpotifyKeepAlive();
     clearAllTimers(); // Detener todos los timers
+    gapRemainingOnPause = null;
 
     // Pausar todos los reproductores posibles
     if (audio.duration > 0 && !audio.paused) {
@@ -2694,6 +2718,26 @@ document.addEventListener("DOMContentLoaded", async () => {
       return;
     }
 
+    // Pausa entre temas: no hay música que detener, solo se congela la espera
+    if (gapEndTime !== null) {
+      gapRemainingOnPause = Math.max(0, gapEndTime - Date.now());
+      clearAllTimers();
+      isPaused = true;
+      stopSessionTimer();
+      stopSpotifyKeepAlive();
+      playPauseBtn.textContent = "▶️";
+      return;
+    }
+    if (gapRemainingOnPause !== null) {
+      const remainingGapMs = gapRemainingOnPause;
+      gapRemainingOnPause = null;
+      isPaused = false;
+      startSessionTimer();
+      playPauseBtn.textContent = "❚❚";
+      startGapTimer(remainingGapMs);
+      return;
+    }
+
     isPaused = !isPaused; // Invertir estado de pausa
     console.log(
       `[App Controls] Play/Pause Clicked. Nuevo estado isPaused: ${isPaused}`,
@@ -2704,6 +2748,13 @@ document.addEventListener("DOMContentLoaded", async () => {
         // --- PAUSAR ---
         // Guardar tiempo restante antes de limpiar timers
         timeRemainingOnPause = roundEndTime ? roundEndTime - Date.now() : null;
+        if (timeRemainingOnPause !== null && timeRemainingOnPause <= 0) {
+          // El round ya terminó: al reanudar solo queda la espera entre temas
+          gapRemainingOnPause = Math.max(
+            0,
+            timeRemainingOnPause + getGapSeconds() * 1000,
+          );
+        }
         clearAllTimers(); // Detener timers
         console.log(
           `[App Controls] Pausando. Tiempo restante: ${timeRemainingOnPause}ms`,
@@ -2753,6 +2804,10 @@ document.addEventListener("DOMContentLoaded", async () => {
 
         // Reiniciar timers SOLO si había tiempo restante válido
         if (timeRemainingOnPause !== null && timeRemainingOnPause > 0) {
+          if (countdownDisplay) {
+            countdownDisplay.style.display = "none";
+            countdownDisplay.classList.remove("final-seconds");
+          }
           startRoundTimers(
             timeRemainingOnPause / 1000,
             null,
