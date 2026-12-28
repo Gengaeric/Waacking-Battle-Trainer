@@ -1,5 +1,6 @@
 // ##### INICIO DEL CÓDIGO PARA sw.js (v47 - Reproducción Spotify) #####
-const CACHE_NAME = 'waacking-trainer-v51'; // Nueva versión
+const CACHE_NAME = 'waacking-trainer-v52'; // Nueva versión
+const MUSIC_CACHE = 'musica-incluida'; // La maneja script.js; se conserva al actualizar
 const urlsToCache = [
   './',
   './index.html', // Versión Spotify Focus (v37 que tenías)
@@ -40,7 +41,7 @@ self.addEventListener('activate', event => {
       .then(keys => {
         // Borrar todas las cachés que NO coincidan con el CACHE_NAME actual (versión vieja).
         return Promise.all(keys.map(key => {
-          if (key !== CACHE_NAME) {
+          if (key !== CACHE_NAME && key !== MUSIC_CACHE) {
             console.log(`[SW v47] Borrando caché vieja: ${key}`);
             return caches.delete(key); // Borrar la caché obsoleta.
           }
@@ -59,7 +60,8 @@ self.addEventListener('activate', event => {
 // Evento 'fetch': Se dispara cada vez que la página (controlada por este SW) intenta solicitar un recurso (HTML, CSS, JS, imagen, API, etc.).
 self.addEventListener('fetch', event => {
   // Solo interceptar peticiones GET (no POST, PUT, etc.)
-  if (event.request.method === 'GET') {
+  // La música incluida va directo: el navegador la pide por partes
+  if (event.request.method === 'GET' && !new URL(event.request.url).pathname.includes('/musica/')) {
     // respondWith() intercepta la petición y nos permite devolver nuestra propia respuesta.
     event.respondWith(
       caches.match(event.request) // Buscar si el recurso solicitado ya está en nuestra caché.

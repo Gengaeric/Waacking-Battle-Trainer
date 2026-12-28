@@ -42,12 +42,11 @@ document.addEventListener("DOMContentLoaded", async () => {
   const youtubePlayerContainer = document.getElementById(
     "youtube-player-container",
   );
-  const toggleVideoBtn = document.getElementById("toggle-video-btn");
   const togglePlaylistBtn = document.getElementById("toggle-playlist-btn");
   const playlistProgress = document.getElementById("playlist-progress");
   const sessionTimer = document.getElementById("session-timer");
   const modalOverlay = document.getElementById("modal-overlay");
-  const infoBtns = document.querySelectorAll(".info-btn");
+  const infoBtns = document.querySelectorAll("[data-modal]");
   const closeBtns = document.querySelectorAll(".close-modal-btn");
   const languageButtons = document.querySelectorAll(".language-btn");
   const restartAppBtn = document.getElementById("restart-app-btn");
@@ -64,7 +63,7 @@ document.addEventListener("DOMContentLoaded", async () => {
       loadPlaylistOption: "Cargar una playlist...",
       deleteSelectedPlaylist: "Borrar Playlist Seleccionada",
       buildEditPlaylist: "Armar / Editar Playlist",
-      addMp3: "Añadir Archivos MP3",
+      addMp3: 'Añadir desde este dispositivo',
       addYoutube: "Añadir desde YouTube",
       addSpotifyPlaylist: "Añadir desde Spotify",
       connectSpotify: "Conectar con Spotify",
@@ -72,19 +71,34 @@ document.addEventListener("DOMContentLoaded", async () => {
       currentPlaylistSourceHelper: "Elige el correcto para que funcione.",
       playlistSourceSpotify: "Spotify",
       playlistSourceYoutube: "YouTube",
+      playlistSourceMp3: 'Este dispositivo',
+      playlistSourceIncluded: 'Música incluida',
+      includedMusic: 'Música incluida',
+      includedMusicOption: 'Elegí un estilo...',
+      spotifyTitle: 'Spotify (con invitación)',
+      spotifyNote: 'Spotify solo permite unas pocas cuentas por app. Si te interesa, pedí acceso.',
+      requestAccess: 'Pedir acceso',
+      accessTitle: 'Pedir acceso a Spotify',
+      accessText: 'Los lugares son pocos y no siempre hay disponibles. Dejá tus datos y, si se libera uno, te aviso. Se usan solo para darte acceso.',
+      accessName: 'Nombre',
+      accessEmail: 'Mail de tu cuenta de Spotify',
+      accessMessage: '¿Quién sos y qué bailás? (opcional)',
+      accessSend: 'Enviar pedido',
+      toastAccessSent: '¡Pedido enviado!',
+      toastAccessError: 'No se pudo enviar. Escribime por Instagram: @Genga_eric',
+      toastSpotifyNotInvited: 'Esa cuenta de Spotify todavía no tiene acceso.',
+      toastAudioBlocked: 'El navegador bloqueó el audio. Tocá "Comenzar sesión" otra vez.',
       currentPlaylistManagement: "Gestión de la Lista Actual",
       playlistNamePlaceholder: "Nombre para guardar",
       save: "Guardar",
-      clearList: "Vaciar Lista Actual",
+      clearList: 'Quitar todos mis temas',
       showList: "Mostrar Lista Actual",
       hideList: "Ocultar Lista Actual",
       connectedAs: "Conectado como:",
       disconnect: "Desconectar",
       welcomeTitle: "¡Bienvenidxs!",
-      welcomeText:
-        "Conecta tu cuenta y añade playlists de Spotify o YouTube para empezar.",
+      welcomeText: 'Elegí tu música y empezá a bailar: pegá un link de YouTube o usá los temas que tengas en este dispositivo.',
       welcomeHint: "Usa los botones de arriba para ver la presentación y el tutorial.",
-      toggleVideoTitle: "Mostrar/Ocultar video",
       configTitle: "Configuración",
       roundDuration: "Duración del Round",
       duration40: "40 seg",
@@ -134,8 +148,7 @@ document.addEventListener("DOMContentLoaded", async () => {
       modalTutorialSubtitle: "¡Bienvenidxs al Trainer!",
       tutorialIntro:
         "Esta app está diseñada para que sus entrenamientos sean fluidos y enfocados. Aquí te explicamos cómo funciona:",
-      tutorialStep1:
-        '<strong>Carga tu Música:</strong> Presiona "Añadir desde Spotify" o "Añadir desde YouTube" y pega el enlace que quieras usar. Necesitarás conectar tu cuenta de Spotify primero.',
+      tutorialStep1: '<strong>Carga tu Música:</strong> Presioná "Añadir desde YouTube" y pegá el enlace de un video o playlist, o "Añadir desde este dispositivo" para usar tus archivos de audio. Tus archivos quedan guardados solo en tu dispositivo.',
       tutorialStep3:
         '<strong>Configura tu Sesión y ¡a Bailar!:</strong> En el panel de Configuración, ajusta tu sesión. Cuando esté todo listo, ¡presioná "¡COMENZAR SESIÓN!".',
       tutorialTroubleshoot: "Solución a problemas comunes",
@@ -194,16 +207,16 @@ document.addEventListener("DOMContentLoaded", async () => {
       toastSpotifyActivateError: "{message}",
       toastSpotifyActivateDefault: "Error activar reproductor.",
       toastTrackUnplayable: '"{song}" no se puede reproducir. Saltando...',
-      toastMp3Saving: "Guardando MP3s en la base de datos...",
-      toastMp3Ready: "MP3s listos para usar.",
-      toastMp3SaveError: "Error al guardar los archivos MP3.",
+      toastMp3Saving: 'Guardando tus temas...',
+      toastMp3Ready: 'Temas listos para usar.',
+      toastMp3SaveError: 'No se pudieron guardar todos los temas. Puede que falte espacio en el dispositivo.',
       promptYoutubeUrl: "Pega el link del video o playlist de YouTube:",
       toastYoutubeLoading: "Cargando playlist...",
       toastYoutubeApiMissing: "Error: Falta la clave de API.",
       toastYoutubeInvalidUrl: "URL de YouTube no válida.",
       toastYoutubeLoaded: "Playlist cargada con éxito.",
       toastYoutubeLoadError: "Error al cargar desde YouTube.",
-      confirmClearPlaylist: "¿Seguro?",
+      confirmClearPlaylist: '¿Quitar todos tus temas de la app? Los archivos originales no se borran.',
       toastPlaylistNameMissing: "Ponle un nombre a tu playlist.",
       toastPlaylistEmpty: "La playlist está vacía.",
       toastPlaylistSaved: 'Playlist "{name}" guardada.',
@@ -218,8 +231,8 @@ document.addEventListener("DOMContentLoaded", async () => {
       toastYtNotReady: "Reproductor YT no listo. Reintentando...",
       toastUnsupportedFile: "Tipo de archivo no soportado: {name}",
       toastStartError: "Error iniciando {name}. Saltando...",
-      toastMp3NotFound: 'Error: MP3 "{name}" no encontrado en la DB. Saltando...',
-      toastMp3PlayError: "Error al reproducir el MP3.",
+      toastMp3NotFound: 'No se encontró "{name}" en este dispositivo. Saltando...',
+      toastMp3PlayError: 'No se pudo reproducir "{name}". Saltando...',
       toastSpotifyNotReady: "Error: Reproductor Spotify no conectado/listo.",
       toastSpotifyStarting: "Spotify no terminó de iniciar. Reintenta.",
       toastSpotifyNoDevice: "Spotify no reportó un dispositivo activo.",
@@ -241,7 +254,7 @@ document.addEventListener("DOMContentLoaded", async () => {
       loadPlaylistOption: "Load a playlist...",
       deleteSelectedPlaylist: "Delete Selected Playlist",
       buildEditPlaylist: "Build / Edit Playlist",
-      addMp3: "Add MP3 Files",
+      addMp3: 'Add from this device',
       addYoutube: "Add from YouTube",
       addSpotifyPlaylist: "Add Spotify Playlist (Link)",
       connectSpotify: "Connect with Spotify",
@@ -250,19 +263,34 @@ document.addEventListener("DOMContentLoaded", async () => {
         "Pick the correct one so the app works.",
       playlistSourceSpotify: "Spotify",
       playlistSourceYoutube: "YouTube",
+      playlistSourceMp3: 'This device',
+      playlistSourceIncluded: 'Included music',
+      includedMusic: 'Included music',
+      includedMusicOption: 'Choose a style...',
+      spotifyTitle: 'Spotify (by invitation)',
+      spotifyNote: 'Spotify only allows a few accounts per app. If you are interested, request access.',
+      requestAccess: 'Request access',
+      accessTitle: 'Request Spotify access',
+      accessText: 'Spots are few and not always available. Leave your details and I will let you know if one opens up. They are only used to give you access.',
+      accessName: 'Name',
+      accessEmail: 'Email of your Spotify account',
+      accessMessage: 'Who are you and what do you dance? (optional)',
+      accessSend: 'Send request',
+      toastAccessSent: 'Request sent!',
+      toastAccessError: 'Could not send it. Message me on Instagram: @Genga_eric',
+      toastSpotifyNotInvited: 'That Spotify account does not have access yet.',
+      toastAudioBlocked: 'The browser blocked the audio. Tap "Start session" again.',
       currentPlaylistManagement: "Current Playlist Management",
       playlistNamePlaceholder: "Name to save",
       save: "Save",
-      clearList: "Clear Current List",
+      clearList: 'Remove all my tracks',
       showList: "Show Current List",
       hideList: "Hide Current List",
       connectedAs: "Connected as:",
       disconnect: "Disconnect",
       welcomeTitle: "Welcome!",
-      welcomeText:
-        "Connect your account and add Spotify or YouTube playlists to get started.",
+      welcomeText: 'Pick your music and start dancing: paste a YouTube link or use the tracks you have on this device.',
       welcomeHint: "Use the buttons above to view the presentation and guide.",
-      toggleVideoTitle: "Show/Hide video",
       configTitle: "Settings",
       roundDuration: "Round Duration",
       duration40: "40 sec",
@@ -312,8 +340,7 @@ document.addEventListener("DOMContentLoaded", async () => {
       modalTutorialSubtitle: "Welcome to the Trainer!",
       tutorialIntro:
         "This app is designed to keep your training smooth and focused. Here’s how it works:",
-      tutorialStep1:
-        '<strong>Load your music:</strong> Press "Add Spotify Playlist (Link)" or "Add from YouTube" and paste the URL you want to use. You’ll need to connect your Spotify account first.',
+      tutorialStep1: '<strong>Load your Music:</strong> Press "Add from YouTube" and paste a video or playlist link, or "Add from this device" to use your own audio files. Your files stay on your device only.',
       tutorialStep3:
         '<strong>Configure your session and dance:</strong> In the Settings panel, adjust your session. When everything is ready, press "START SESSION!".',
       tutorialTroubleshoot: "Troubleshooting",
@@ -371,16 +398,16 @@ document.addEventListener("DOMContentLoaded", async () => {
       toastSpotifyActivateError: "{message}",
       toastSpotifyActivateDefault: "Error activating player.",
       toastTrackUnplayable: '"{song}" cannot be played. Skipping...',
-      toastMp3Saving: "Saving MP3s to the database...",
-      toastMp3Ready: "MP3s ready to use.",
-      toastMp3SaveError: "Error saving MP3 files.",
+      toastMp3Saving: 'Saving your tracks...',
+      toastMp3Ready: 'Tracks ready to use.',
+      toastMp3SaveError: 'Some tracks could not be saved. The device may be out of space.',
       promptYoutubeUrl: "Paste the YouTube video or playlist link:",
       toastYoutubeLoading: "Loading playlist...",
       toastYoutubeApiMissing: "Error: Missing API key.",
       toastYoutubeInvalidUrl: "Invalid YouTube URL.",
       toastYoutubeLoaded: "Playlist loaded successfully.",
       toastYoutubeLoadError: "Error loading from YouTube.",
-      confirmClearPlaylist: "Are you sure?",
+      confirmClearPlaylist: 'Remove all your tracks from the app? The original files are not deleted.',
       toastPlaylistNameMissing: "Give your playlist a name.",
       toastPlaylistEmpty: "The playlist is empty.",
       toastPlaylistSaved: 'Playlist "{name}" saved.',
@@ -394,8 +421,8 @@ document.addEventListener("DOMContentLoaded", async () => {
       toastYtNotReady: "YT player not ready. Retrying...",
       toastUnsupportedFile: "Unsupported file type: {name}",
       toastStartError: "Error starting {name}. Skipping...",
-      toastMp3NotFound: 'Error: MP3 "{name}" not found in the DB. Skipping...',
-      toastMp3PlayError: "Error playing MP3.",
+      toastMp3NotFound: '"{name}" was not found on this device. Skipping...',
+      toastMp3PlayError: '"{name}" could not be played. Skipping...',
       toastSpotifyNotReady: "Error: Spotify player not connected/ready.",
       toastSpotifyStarting: "Spotify is still starting. Try again.",
       toastSpotifyNoDevice: "Spotify did not report an active device.",
@@ -446,6 +473,7 @@ document.addEventListener("DOMContentLoaded", async () => {
     localStorage.setItem("appLang", lang);
     document.documentElement.lang = lang;
     applyTranslations();
+    renderIncludedStyles();
     updatePlaylistUI();
     updatePlaylistStatus();
   };
@@ -454,11 +482,23 @@ document.addEventListener("DOMContentLoaded", async () => {
   const playlistsBySource = {
     spotify: [],
     youtube: [],
-    mp3: [],
+    mp3: [], // Archivos guardados en este dispositivo
+    incluida: [], // Música que viene con la app (carpeta "musica")
   };
-  let currentPlaylistSource = "spotify";
+  const hasSpotifySession = () =>
+    !!(
+      localStorage.getItem("spotify_access_token") ||
+      localStorage.getItem("spotify_refresh_token")
+    );
+  let currentPlaylistSource = hasSpotifySession() ? "spotify" : "youtube";
+  let includedStyles = [];
+  let audioRequest = 0; // Cambia con cada tema: descarta cargas de temas ya salteados
+  let audioObjectUrl = null;
   let playlist = playlistsBySource[currentPlaylistSource];
   let currentTrackIndex = 0;
+  const INCLUDED_CACHE = "musica-incluida"; // sw.js no la borra al actualizar
+  const includedMusicGroup = document.getElementById("included-music");
+  const includedStyleSelect = document.getElementById("included-style-select");
   let playbackOrder = [];
   let currentOrderPosition = 0;
   let sessionStartTimestamp = null;
@@ -760,10 +800,20 @@ document.addEventListener("DOMContentLoaded", async () => {
   const spotifyStatusDiv = document.getElementById("spotify-status"); // Asegúrate que exista en tu HTML
   const spotifyUserSpan = document.getElementById("spotify-user"); // Asegúrate que exista en tu HTML
 
+  function setSpotifyAccess(connected) {
+    const section = document.getElementById("spotify-section");
+    const invitation = document.getElementById("spotify-invitation");
+    const addBtn = document.getElementById("add-spotify-playlist-btn");
+    if (section && connected) section.open = true;
+    if (invitation) invitation.style.display = connected ? "none" : "";
+    if (addBtn) addBtn.style.display = connected ? "" : "none";
+  }
+
   function showConnected(userName) {
     try {
       if (connectSpotifyBtn) connectSpotifyBtn.style.display = "none";
       if (spotifyStatusDiv) spotifyStatusDiv.style.display = "block";
+      setSpotifyAccess(true);
       if (spotifyUserSpan) spotifyUserSpan.textContent = userName;
       console.log("[Spotify UI] Conectado como", userName);
     } catch (e) {
@@ -781,6 +831,7 @@ document.addEventListener("DOMContentLoaded", async () => {
       }
       if (connectSpotifyBtn) connectSpotifyBtn.style.display = "block";
       if (spotifyStatusDiv) spotifyStatusDiv.style.display = "none";
+      setSpotifyAccess(false);
       if (spotifyUserSpan) spotifyUserSpan.textContent = "";
       console.log("[Spotify UI] Desconectado.");
     } catch (e) {
@@ -1017,6 +1068,13 @@ document.addEventListener("DOMContentLoaded", async () => {
           console.warn("[Spotify Status] Token inválido (401). Limpiando...");
           clearSpotifyTokens();
           showDisconnected();
+          return;
+        } else if (response.status === 403) {
+          // La cuenta no está en la lista de invitados de Spotify
+          clearSpotifyTokens();
+          showDisconnected();
+          showToast(t("toastSpotifyNotInvited"), "error");
+          document.getElementById("request-access-btn")?.click();
           return;
         } else {
           throw new Error(`Error ${response.status}: ${response.statusText}`);
@@ -1375,7 +1433,7 @@ document.addEventListener("DOMContentLoaded", async () => {
     ytPlayer = new YT.Player("youtube-player", {
       height: "100%",
       width: "100%",
-      playerVars: { autoplay: 0, controls: 1, rel: 0, fs: 0 },
+      playerVars: { autoplay: 0, controls: 1, rel: 0, fs: 0, playsinline: 1 },
       events: { onError: onPlayerError, onReady: onPlayerReady },
     });
   };
@@ -1455,39 +1513,173 @@ document.addEventListener("DOMContentLoaded", async () => {
     updatePlaylistUI();
   }
 
-  addMp3Input.addEventListener("change", async (e) => {
-    await prepareForNewPlaylist("mp3");
-    showToast(t("toastMp3Saving"), "info");
+  // --- Temas de este dispositivo ---
+  const toDeviceTrack = ({ id, name }) => ({
+    name: name.replace(/\.[a-z0-9]{2,5}$/i, ""),
+    type: "mp3",
+    dbKey: id,
+  });
+  const isAudioFile = (file) =>
+    file.type.startsWith("audio/") ||
+    /\.(mp3|m4a|aac|wav|ogg|oga|opus|flac)$/i.test(file.name);
+
+  const deviceTracksReady = (async () => {
     try {
-      for (const file of e.target.files) {
-        // Usamos el nombre del archivo como identificador único en la DB
-        const existingFile = await db.mp3Files
+      const saved = [];
+      await db.mp3Files.each((record) => saved.push(toDeviceTrack(record)));
+      playlistsBySource.mp3 = saved;
+      if (currentPlaylistSource === "mp3") setCurrentPlaylistSource("mp3");
+      else if (
+        saved.length > 0 &&
+        !hasSpotifySession() &&
+        playlist.length === 0
+      ) {
+        setCurrentPlaylistSource("mp3");
+      }
+    } catch (error) {
+      console.error("[Dispositivo] No se pudieron leer los temas:", error);
+    }
+  })();
+
+  addMp3Input.addEventListener("change", async (e) => {
+    const files = [...e.target.files];
+    e.target.value = ""; // Permite volver a elegir el mismo archivo
+    if (files.length === 0) return;
+    if (isSessionActive) await endSession();
+    await deviceTracksReady;
+    setCurrentPlaylistSource("mp3");
+    showToast(t("toastMp3Saving"), "info");
+    // Pide al navegador que no borre los temas si falta espacio
+    navigator.storage?.persist?.().catch(() => {});
+    let added = 0;
+    try {
+      for (const file of files) {
+        if (!isAudioFile(file)) {
+          showToast(t("toastUnsupportedFile", { name: file.name }), "error");
+          continue;
+        }
+        const sameName = await db.mp3Files
           .where("name")
           .equals(file.name)
-          .first();
-        if (!existingFile) {
-          const id = await db.mp3Files.add({ name: file.name, file: file });
-          playlist.push({
-            name: file.name.replace(".mp3", ""),
-            type: "mp3",
-            dbKey: id,
-          });
-        } else {
-          // Si ya existe, simplemente lo añadimos a la playlist actual con su ID de la DB
-          playlist.push({
-            name: file.name.replace(".mp3", ""),
-            type: "mp3",
-            dbKey: existingFile.id,
-          });
-        }
+          .toArray();
+        added += 1;
+        if (sameName.some((record) => record.file?.size === file.size)) continue;
+        const id = await db.mp3Files.add({ name: file.name, file });
+        playlistsBySource.mp3.push(toDeviceTrack({ id, name: file.name }));
       }
-      updatePlaylistUI();
-      showToast(t("toastMp3Ready"), "success");
+      if (added > 0) showToast(t("toastMp3Ready"), "success");
     } catch (error) {
-      console.error("Error al guardar MP3 en IndexedDB:", error);
+      console.error("[Dispositivo] Error al guardar los temas:", error);
       showToast(t("toastMp3SaveError"), "error");
     }
+    updatePlaylistUI();
   });
+
+  // --- Música incluida: estilos definidos en musica/lista.json ---
+  function renderIncludedStyles() {
+    if (!includedStyleSelect || includedStyles.length === 0) return;
+    const selected = includedStyleSelect.value;
+    includedStyleSelect.innerHTML = "";
+    const addOption = (select, value, text) => {
+      const option = document.createElement("option");
+      option.value = value;
+      option.textContent = text;
+      select.appendChild(option);
+      return option;
+    };
+    addOption(includedStyleSelect, "", t("includedMusicOption"));
+    includedStyles.forEach((style) =>
+      addOption(
+        includedStyleSelect,
+        style.id,
+        `${style.nombre[currentLang] || style.nombre.es} (${style.temas.length})`,
+      ),
+    );
+    includedStyleSelect.value = selected;
+    includedMusicGroup.style.display = "";
+    if (!playlistSourceSelect.querySelector('[value="incluida"]')) {
+      addOption(
+        playlistSourceSelect,
+        "incluida",
+        t("playlistSourceIncluded"),
+      ).dataset.i18n = "playlistSourceIncluded";
+    }
+  }
+
+  async function loadIncludedStyle(styleId) {
+    const style = includedStyles.find((item) => item.id === styleId);
+    if (!style) return;
+    await prepareForNewPlaylist("incluida");
+    playlist.push(
+      ...style.temas.map((tema) => ({
+        name: tema.autor ? `${tema.titulo} - ${tema.autor}` : tema.titulo,
+        type: "mp3",
+        url: `musica/${encodeURIComponent(tema.archivo)}`,
+      })),
+    );
+    includedStyleSelect.value = styleId;
+    updatePlaylistUI();
+  }
+
+  async function loadIncludedCatalog() {
+    const savedKey = "musica_incluida_lista";
+    let catalog = null;
+    try {
+      const response = await fetch("musica/lista.json", { cache: "no-cache" });
+      if (response.status === 404) {
+        localStorage.removeItem(savedKey);
+        return;
+      }
+      catalog = await response.json();
+      localStorage.setItem(savedKey, JSON.stringify(catalog));
+    } catch (e) {
+      // Sin conexión: se usa la última lista conocida
+      catalog = JSON.parse(localStorage.getItem(savedKey) || "null");
+    }
+    includedStyles = (catalog?.estilos || []).filter((s) => s.temas?.length);
+    if (includedStyles.length === 0) return;
+    renderIncludedStyles();
+    await deviceTracksReady;
+    // Quien entra por primera vez ya tiene algo para bailar
+    if (
+      !isSessionActive &&
+      !hasSpotifySession() &&
+      playlist.length === 0 &&
+      currentPlaylistSource === "youtube"
+    ) {
+      await loadIncludedStyle(includedStyles[0].id);
+    }
+  }
+  if (includedStyleSelect) {
+    includedStyleSelect.addEventListener("change", (e) =>
+      loadIncludedStyle(e.target.value),
+    );
+  }
+
+  // --- Pedido de acceso a Spotify (Netlify Forms) ---
+  const accessForm = document.getElementById("access-form");
+  if (accessForm) {
+    accessForm.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const submitBtn = accessForm.querySelector("[type=submit]");
+      submitBtn.disabled = true;
+      try {
+        const response = await fetch("/", {
+          method: "POST",
+          headers: { "Content-Type": "application/x-www-form-urlencoded" },
+          body: new URLSearchParams(new FormData(accessForm)).toString(),
+        });
+        if (!response.ok) throw new Error(`Error ${response.status}`);
+        accessForm.reset();
+        closeModal();
+        showToast(t("toastAccessSent"), "success");
+      } catch (error) {
+        console.error("[Acceso] No se pudo enviar el pedido:", error);
+        showToast(t("toastAccessError"), "error");
+      }
+      submitBtn.disabled = false;
+    });
+  }
 
   addYoutubeBtn.addEventListener("click", async () => {
     const url = prompt(t("promptYoutubeUrl"));
@@ -1561,7 +1753,9 @@ document.addEventListener("DOMContentLoaded", async () => {
   }
   if (clearPlaylistBtn) {
     clearPlaylistBtn.addEventListener("click", () => {
+      if (isSessionActive || currentPlaylistSource !== "mp3") return;
       if (confirm(t("confirmClearPlaylist"))) {
+        db.mp3Files.clear().catch((error) => console.error(error));
         playlistsBySource[currentPlaylistSource] = [];
         playlist = playlistsBySource[currentPlaylistSource];
         updatePlaylistUI();
@@ -1646,23 +1840,32 @@ document.addEventListener("DOMContentLoaded", async () => {
       deleteBtn.className = "delete-btn";
       deleteBtn.onclick = (e) => {
         e.stopPropagation();
-        playlist.splice(songIndex, 1);
+        const [removed] = playlist.splice(songIndex, 1);
+        if (removed.dbKey !== undefined)
+          db.mp3Files.delete(removed.dbKey).catch((err) => console.error(err));
         updatePlaylistUI();
       };
-      if (song.type !== "spotify") {
+      if (song.type !== "spotify" && !song.url) {
         const typeSpan = document.createElement("span");
         typeSpan.className = `track-type ${song.type}`;
         typeSpan.textContent = song.type.toUpperCase();
         li.appendChild(typeSpan);
       }
       li.appendChild(nameSpan);
-      li.appendChild(deleteBtn);
+      // Borrar un tema propio en plena sesión correría el orden de los demás
+      if (!(isSessionActive && song.dbKey !== undefined))
+        li.appendChild(deleteBtn);
       playlistUl.appendChild(li);
     });
     const buttonText = playlistUl.classList.contains("visible")
       ? t("hideList")
       : t("showList");
     togglePlaylistBtn.textContent = `${buttonText} (${playlist.length})`;
+    if (clearPlaylistBtn)
+      clearPlaylistBtn.style.display =
+        currentPlaylistSource === "mp3" && playlist.length > 1 && !isSessionActive
+          ? ""
+          : "none";
     updatePlaylistStatus();
     prepareUpcomingStarts();
   }
@@ -1756,6 +1959,7 @@ document.addEventListener("DOMContentLoaded", async () => {
   function initializeApp() {
     endSessionBtn.style.display = "none";
     loadSavedPlaylists();
+    loadIncludedCatalog();
     if (playlistSourceSelect) {
       playlistSourceSelect.value = currentPlaylistSource;
     }
@@ -1798,6 +2002,7 @@ document.addEventListener("DOMContentLoaded", async () => {
       showToast(t("toastYoutubeWarning"), "info");
       hasShownYoutubeWarning = true;
     }
+    if (playlist.some((s) => s.type === "mp3")) unlockAudio();
     requestWakeLock();
     isSessionActive = true;
     isPaused = false;
@@ -1815,12 +2020,16 @@ document.addEventListener("DOMContentLoaded", async () => {
     playerPanel.classList.add("session-active");
     endSessionBtn.style.display = "block";
     playTrack(firstIndex);
+    // En el celular, el video y los controles quedan más arriba que el botón
+    if (window.matchMedia("(max-width: 900px)").matches)
+      playerPanel.scrollIntoView({ behavior: "smooth", block: "start" });
   });
   //PASO III
   async function playTrack(index) {
     console.log(`[App Logic] playTrack(${index})`);
     gapRemainingOnPause = null;
     roundEndTime = null;
+    audioRequest += 1;
     clearAllTimers(); // Limpiar timers anteriores
 
     // Pausar reproductores activos ANTES de empezar el nuevo
@@ -1865,9 +2074,9 @@ document.addEventListener("DOMContentLoaded", async () => {
     if (currentSongTitle) currentSongTitle.textContent = song.name;
 
     // Actualizar UI
-    if (toggleVideoBtn)
-      toggleVideoBtn.style.display =
-        song.type === "youtube" ? "inline-block" : "none"; // Mostrar/ocultar botón video
+    // YouTube exige que el video esté a la vista mientras suena
+    if (youtubePlayerContainer)
+      youtubePlayerContainer.classList.toggle("visible", song.type === "youtube");
     if (currentSongTitle) currentSongTitle.style.display = "block";
     if (countdownDisplay) countdownDisplay.style.display = "none";
     if (countdownDisplay) countdownDisplay.classList.remove("final-seconds");
@@ -1885,9 +2094,7 @@ document.addEventListener("DOMContentLoaded", async () => {
     // Reproducir según tipo
     try {
       if (song.type === "mp3") {
-        if (youtubePlayerContainer)
-          youtubePlayerContainer.classList.remove("visible"); // Ocultar video YT
-        await playMp3FromDB(song);
+        await playAudioTrack(song);
       } else if (song.type === "youtube") {
         if (ytPlayerReady) playYoutube(song);
         else {
@@ -1896,8 +2103,6 @@ document.addEventListener("DOMContentLoaded", async () => {
         } // Reintentar si YT no está listo
       } else if (song.type === "spotify") {
         // <--- AÑADIR ESTE CASO
-        if (youtubePlayerContainer)
-          youtubePlayerContainer.classList.remove("visible"); // Ocultar video YT
         console.log("[App Logic] Llamando a playSpotifyTrack...");
         await playSpotifyTrack(song); // <-- Llamar a la función de Spotify
       } else {
@@ -1973,54 +2178,112 @@ document.addEventListener("DOMContentLoaded", async () => {
     clearInterval(spotifyKeepAliveInterval);
     spotifyKeepAliveInterval = null;
   }
-  async function playMp3FromDB(song) {
-    try {
+  // De dónde sale el audio: archivo del dispositivo, copia guardada o descarga
+  async function getAudioSource(song) {
+    if (song.dbKey !== undefined) {
       const record = await db.mp3Files.get(song.dbKey);
-      if (!record) {
-        showToast(t("toastMp3NotFound", { name: song.name }), "error");
-        setTimeout(() => {
-          if (isSessionActive) playNextTrack();
-        }, 500);
-        return;
-      }
-      const fileURL = URL.createObjectURL(record.file);
-      audio.preload = "auto";
-      audio.src = fileURL;
-      audio.load();
-
-      audio.onloadedmetadata = () => {
-        const startTime = calculateStartTime(audio.duration);
-        audio.currentTime = startTime;
-      };
-
-      let hasStartedPlayback = false;
-      const startPlayback = () => {
-        if (hasStartedPlayback) return;
-        hasStartedPlayback = true;
-        fadeIn(audio);
-        audio.play().catch((error) => {
-          console.error(error);
-          endSession();
-        });
-        playPauseBtn.textContent = "❚❚";
-        isPaused = false;
-        startTrackTimers();
-      };
-
-      audio.addEventListener("canplaythrough", startPlayback, { once: true });
-      audio.addEventListener("canplay", startPlayback, { once: true });
-      audio.addEventListener(
-        "ended",
-        () => {
-          URL.revokeObjectURL(fileURL);
-        },
-        { once: true },
-      );
-    } catch (error) {
-      console.error("Error al reproducir MP3 desde DB:", error);
-      showToast(t("toastMp3PlayError"), "error");
+      return record ? record.file : null;
     }
+    try {
+      const cache = await caches.open(INCLUDED_CACHE);
+      const saved = await cache.match(song.url);
+      if (saved) return await saved.blob();
+    } catch (e) {} // Sin caché disponible: se reproduce directo
+    return song.url;
   }
+
+  async function playAudioTrack(song) {
+    const request = audioRequest;
+    const isCurrent = () => isSessionActive && request === audioRequest;
+    const skip = (messageKey) => {
+      if (!isCurrent()) return;
+      audio.oncanplay = null;
+      audio.onerror = null;
+      showToast(t(messageKey, { name: song.name }), "error");
+      setTimeout(() => {
+        if (isCurrent()) playNextTrack();
+      }, 500);
+    };
+
+    let source = null;
+    try {
+      source = await getAudioSource(song);
+    } catch (error) {
+      console.error("[Audio] Error leyendo el tema:", error);
+    }
+    if (!isCurrent()) return;
+    if (!source) {
+      skip("toastMp3NotFound");
+      return;
+    }
+
+    if (audioObjectUrl) URL.revokeObjectURL(audioObjectUrl);
+    audioObjectUrl =
+      typeof source === "string" ? null : URL.createObjectURL(source);
+    audio.onloadedmetadata = () => {
+      if (!isCurrent()) return;
+      const total = Number.isFinite(audio.duration) ? audio.duration : null;
+      audio.currentTime = calculateStartTime(total);
+    };
+    audio.oncanplay = () => {
+      audio.oncanplay = null;
+      if (!isCurrent()) return;
+      audio.volume = 0;
+      audio.play().catch((error) => {
+        if (!isCurrent() || error.name === "AbortError") return;
+        console.error("[Audio] No se pudo reproducir:", error);
+        if (error.name === "NotAllowedError") {
+          showToast(t("toastAudioBlocked"), "error");
+          endSession();
+        } else {
+          skip("toastMp3PlayError");
+        }
+      });
+      playPauseBtn.textContent = "❚❚";
+      isPaused = false;
+      startTrackTimers();
+    };
+    audio.onerror = () => {
+      clearAllTimers();
+      skip("toastMp3PlayError");
+    };
+    audio.preload = "auto";
+    audio.src = audioObjectUrl || source;
+    audio.load();
+    saveUpcomingIncludedTracks();
+  }
+
+  // El iPhone solo deja sonar un reproductor que arrancó con un toque
+  function unlockAudio() {
+    audio.onloadedmetadata = null;
+    audio.oncanplay = null;
+    audio.onerror = null;
+    audio.src =
+      "data:audio/wav;base64,UklGRiQAAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YQAAAAA=";
+    audio.play().catch(() => {});
+  }
+
+  // --- Música incluida ---
+  // Cada tema se descarga una sola vez y queda guardado en el dispositivo
+  let isSavingIncluded = false;
+  async function saveUpcomingIncludedTracks() {
+    if (isSavingIncluded || !isSessionActive || !window.caches) return;
+    isSavingIncluded = true;
+    try {
+      const cache = await caches.open(INCLUDED_CACHE);
+      const upcoming = playbackOrder
+        .slice(currentOrderPosition + 1, currentOrderPosition + 3)
+        .map((index) => playlist[index]?.url)
+        .filter(Boolean);
+      for (const url of upcoming) {
+        if (!(await cache.match(url))) await cache.add(url);
+      }
+    } catch (e) {
+      console.warn("[Música incluida] No se pudo guardar un tema:", e);
+    }
+    isSavingIncluded = false;
+  }
+
   async function playSpotifyTrack(song) {
     const accessToken = localStorage.getItem("spotify_access_token");
     if (!accessToken) {
@@ -2722,7 +2985,6 @@ document.addEventListener("DOMContentLoaded", async () => {
     if (playPauseBtn) playPauseBtn.textContent = "▶️";
     if (playerPanel) playerPanel.classList.remove("session-active");
     if (endSessionBtn) endSessionBtn.style.display = "none";
-    if (toggleVideoBtn) toggleVideoBtn.style.display = "none";
     if (youtubePlayerContainer)
       youtubePlayerContainer.classList.remove("visible");
     if (instructions) instructions.style.display = "block"; // Mostrar instrucciones de nuevo? O bienvenida?
@@ -2875,9 +3137,6 @@ document.addEventListener("DOMContentLoaded", async () => {
       // Considerar finalizar sesión si el error es grave: await endSession();
     }
   });
-  toggleVideoBtn.addEventListener("click", () => {
-    youtubePlayerContainer.classList.toggle("visible");
-  });
   nextBtn.addEventListener("click", () => {
     if (isSessionActive) playNextTrack();
   });
@@ -2992,12 +3251,10 @@ document.addEventListener("DOMContentLoaded", async () => {
     }
   });
   playlistUl.addEventListener("drop", () => {
-    const reorderedPlaylist = [];
-    for (const li of playlistUl.children) {
-      const songName = li.querySelector("span:not(.track-type)").textContent;
-      const songObject = playlist.find((s) => s.name === songName);
-      if (songObject) reorderedPlaylist.push(songObject);
-    }
+    const reorderedPlaylist = [...playlistUl.children]
+      .map((li) => playlist[Number(li.dataset.index)])
+      .filter(Boolean);
+    playlistsBySource[currentPlaylistSource] = reorderedPlaylist;
     playlist = reorderedPlaylist;
     updatePlaylistUI();
   });
