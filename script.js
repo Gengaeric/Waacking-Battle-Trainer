@@ -99,7 +99,7 @@ document.addEventListener("DOMContentLoaded", async () => {
       segmentEnd: "Final",
       segmentRandom: "Azar",
       segmentHelper:
-        "En modo “Con alguien”, el segmento se reproduce dos veces antes de pasar al siguiente tema.",
+        'Consejo: en Buenos Aires las batallas suelen empezar con el principio de la canción, así que “Principio” es una buena opción para entrenar. En modo “Con alguien”, el segmento se reproduce dos veces antes de pasar al siguiente tema.',
       playbackOrder: "Orden de Reproducción",
       orderSequential: "En orden",
       orderRandom: "Al azar",
@@ -121,7 +121,7 @@ document.addEventListener("DOMContentLoaded", async () => {
       presentationSegments:
         '<b>Entrenamiento por Segmentos:</b> ¿Siempre bailás los mismos 30 segundos de cada tema? Con las opciones de "Principio", "Medio" y "Final", podés forzarte a entrenar con diferentes partes de las canciones.',
       presentationSmartRandom:
-        '<b>Modo Azar:</b> Cada vez que suena un tema, arranca desde un lugar distinto. Cuando la canción está analizada en Songle, la app elige el comienzo de una de sus secciones. Si no lo está, busca un punto de entrada aproximado. No siempre va a ser exacto, pero te acostumbra a entrar en cualquier parte de la canción, y la música nunca se detiene a esperar.',
+        '<b>Modo Azar:</b> Cada tema puede arrancar desde un lugar distinto, para practicar entradas en cualquier parte de la canción. El punto es aproximado: en algunos temas va a coincidir con el comienzo de una sección y en otros no.',
       presentationInstantResponse:
         "<b>Respuesta Instantánea (Modo de entrenamiento):</b> Si elegís “Con alguien”, cada canción suena en dos segmentos seguidos. Después del primer conteo de 5 beeps, la música sigue sin fade-out para que la otra persona responda al instante. Al terminar el segundo segmento, vuelven los beeps, hay fade-out y recién ahí se cambia de tema. Esto recrea la autenticidad de una batalla real.",
       presentationFocus:
@@ -277,7 +277,7 @@ document.addEventListener("DOMContentLoaded", async () => {
       segmentEnd: "End",
       segmentRandom: "Random",
       segmentHelper:
-        "In “With someone” mode, the segment plays twice before moving to the next track.",
+        'Tip: battles in Buenos Aires usually start from the beginning of the song, so “Start” is a good option for training. In “With someone” mode, the segment plays twice before moving to the next track.',
       playbackOrder: "Playback Order",
       orderSequential: "In order",
       orderRandom: "Random",
@@ -299,7 +299,7 @@ document.addEventListener("DOMContentLoaded", async () => {
       presentationSegments:
         '<b>Segment Training:</b> Always dancing the same 30 seconds? With "Start", "Middle", and "End", you can force yourself to train different parts of each song.',
       presentationSmartRandom:
-        '<b>Random mode:</b> Each time a track plays, it starts from a different place. When the song has been analyzed by Songle, the app picks the beginning of one of its sections. If not, it looks for an approximate entry point. It won’t always be exact, but it gets you used to coming in at any part of the song, and the music never stops to wait.',
+        '<b>Random mode:</b> Each track can start from a different place, so you can practice coming in at any part of the song. The point is approximate: on some tracks it will match the beginning of a section and on others it won’t.',
       presentationInstantResponse:
         "<b>Instant Response (Training mode):</b> If you choose “With someone”, each song plays in two back-to-back segments. After the first 5-beep count, the music continues without a fade-out so the other person can answer instantly. At the end of the second segment, the beeps return, there’s a fade-out, and only then does the track change. This recreates the authenticity of a real battle.",
       presentationFocus:
@@ -2196,10 +2196,6 @@ document.addEventListener("DOMContentLoaded", async () => {
           const choice = window.Azar.elegir(song, totalDuration, lastStart);
           console.log(`[Azar] ${song?.name}: ${choice.inicio}s (${choice.fuente})`);
           startTime = choice.inicio;
-          // TEMPORAL: muestra el método usado, solo en el link de prueba
-          if (window.location.hostname.startsWith("deploy-preview-")) {
-            currentSongTitle.textContent = `${song.name} [${choice.fuente}, la sección entra a ${formatSessionTime(choice.entrada * 1000)}]`;
-          }
         } else {
           startTime = Math.random() * lastStart;
         }
@@ -3031,20 +3027,4 @@ document.addEventListener("DOMContentLoaded", async () => {
   }
   // --- FIN INICIALIZACIÓN SPOTIFY ---
   initializeApp(); // PASO XI, PEGAR EN LINEA ANTERIOR
-  // TEMPORAL: temas precargados solo en el link de prueba. QUITAR ANTES DE PUBLICAR.
-  if (window.location.hostname.startsWith("deploy-preview-")) {
-    playlistsBySource.youtube = [
-      ["xWLAY107l8A", "Chic - Le Freak"],
-      ["PP_JBPGkd-Y", "Chic - Good Times"],
-      ["OMbty5vEBGU", "Evelyn Champagne King - Shame"],
-      ["oG2ixYJ79iE", "Sylvester - You Make Me Feel"],
-      ["CCSvNZWpXaM", "Gloria Gaynor - Never Can Say Goodbye"],
-      ["MBm6ji5mWlU", "Tema de prueba 1"],
-      ["TAZkHYyio-M", "Tema de prueba 2"],
-      ["uYSTrlbcIuw", "Tema de prueba 3"],
-    ].map(([id, name]) => ({ id, name, type: "youtube" }));
-    segmentSelect.value = "azar";
-    sessionConfig.segment = "azar";
-    setCurrentPlaylistSource("youtube");
-  }
 });
