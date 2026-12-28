@@ -65,11 +65,11 @@ body {
     font-size: 2.2rem; color: var(--primary-color); margin-bottom: 20px; text-transform: uppercase; letter-spacing: 2px;
 }
 .title-logo { height: 60px; width: 60px; }
-.container { display: grid; grid-template-columns: 1fr 2fr 1fr; gap: 20px; width: 100%; height: 80vh; }
+.container { display: grid; grid-template-columns: 1fr 2fr 1fr; gap: 20px; width: 100%; height: 80vh; min-height: 860px; /* Que entre toda la configuración, con los botones de sesión */ }
 .panel {
     background-color: var(--panel-bg); border-radius: 12px; padding: 20px;
     display: flex; flex-direction: column; border: 1px solid var(--border-color); gap: 15px;
-    overflow: hidden; /* Evitar que el contenido se desborde */
+    overflow-x: hidden; overflow-y: auto; /* Si algo no entra, se puede desplazar en vez de cortarse */
 }
 h2, h3 { margin-top: 0; border-bottom: 1px solid var(--border-color); padding-bottom: 10px; display: flex; align-items: center; gap: 10px; }
 /* Estilos base para botones y controles */
@@ -218,7 +218,7 @@ hr { border: none; border-top: 1px solid var(--border-color); margin: 15px 0; wi
 
 /* Media Query para móviles */
 @media (max-width: 900px) {
-    .container { grid-template-columns: 1fr; height: auto; /* Permitir altura automática */ overflow-y: visible; /* Quitar scroll del contenedor principal */ }
+    .container { grid-template-columns: 1fr; height: auto; /* Permitir altura automática */ min-height: 0; overflow-y: visible; /* Quitar scroll del contenedor principal */ }
     .panel { overflow-y: auto; /* Añadir scroll a paneles si es necesario */ } /* Permitir scroll vertical EN PANELES */
     .main-title { font-size: 1.5rem; justify-content: center; /* Centrar título */ }
     .title-logo { height: 40px; width: 40px; }
