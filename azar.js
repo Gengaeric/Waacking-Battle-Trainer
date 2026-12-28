@@ -5,14 +5,16 @@
 (function (root) {
   const SONGLE = "https://widget.songle.jp/api/v1/";
   const LRCLIB = "https://lrclib.net/api/";
-  const CACHE_PREFIX = "azar1_";
+  const CACHE_PREFIX = "azar2_";
   const CACHE_MAX = 300;
   const CACHE_DAYS = 60;
   const TIMEOUT_MS = 8000;
   const TOLERANCIA_SEG = 2; // Diferencia de duración para considerarla la misma versión
-  const ANTICIPO_LETRA_SEG = 0.4;
   const BPM_BASE = 120;
   const TIEMPOS_POR_FRASE = 32;
+  // Compases que suenan antes de la sección, mientras sube el volumen (2 s):
+  // así la sección entra con el volumen completo
+  let anticipo = 1;
 
   const memoria = new Map(); // clave -> datos listos
   const enCurso = new Map(); // clave -> promesa
@@ -101,24 +103,36 @@
   }
 
   // --- Songle ---
+  const redondear = (x) => Math.round(x * 100) / 100;
+  const mediana = (l) => [...l].sort((a, b) => a - b)[Math.floor(l.length / 2)];
   function puntosDeSongle(beats, estructura) {
     const unos = beats
       .filter((b) => b.position === 1 && b.count > 2)
       .map((b) => b.start / 1000);
-    if (unos.length < 8) return [];
+    if (unos.length < 8) return { p: [] };
     const cercano = (seg) =>
       unos.reduce((m, x) => (Math.abs(x - seg) < Math.abs(m - seg) ? x : m));
-    const inicios = [
+    const compas = mediana(unos.slice(1).map((x, i) => x - unos[i]));
+    const secciones = [
       ...(estructura.chorusSegments || []),
       ...(estructura.repeatSegments || []),
-    ].flatMap((s) => (s.repeats || []).map((r) => cercano(r.start / 1000)));
-    let puntos = [...new Set(inicios)];
-    if (puntos.length < 4) {
-      // Pocas secciones: sumar una entrada cada 8 compases
+    ].flatMap((s) =>
+      (s.repeats || []).map((r) => ({
+        t: cercano(r.start / 1000),
+        compases: (r.duration || s.duration || 0) / 1000 / compas,
+      })),
+    );
+    // Primero las secciones largas (estribillos, estrofas); los fragmentos
+    // cortos que se repiten suelen caer en mitad de una frase
+    let puntos = [
+      ...new Set(secciones.filter((x) => x.compases >= 6.5).map((x) => x.t)),
+    ];
+    if (puntos.length < 3) {
+      // Pocas secciones: sumar una entrada cada 8 compases a partir de la primera
       const base = puntos.length ? unos.indexOf(Math.min(...puntos)) % 8 : 0;
       puntos = [...new Set([...puntos, ...unos.filter((_, i) => i % 8 === base)])];
     }
-    return puntos.sort((a, b) => a - b).map((x) => Math.round(x * 100) / 100);
+    return { p: puntos.sort((a, b) => a - b).map(redondear), k: redondear(compas) };
   }
 
   async function analizarEnSongle(url) {
@@ -132,10 +146,10 @@
 
   async function buscarSongle(song, partes) {
     if (song.type === "youtube") {
-      const puntos = await analizarEnSongle(
+      const analisis = await analizarEnSongle(
         `https://www.youtube.com/watch?v=${song.id}`,
       );
-      if (puntos.length) return [{ f: "songle", d: null, p: puntos }];
+      if (analisis.p.length) return [{ f: "songle", d: null, ...analisis }];
     }
     if (partes.length < 2) return [];
     const lista = await pedir(
@@ -155,7 +169,7 @@
       elegidos.map(async ({ x, d }) => ({
         f: "songle",
         d,
-        p: await analizarEnSongle(x.permalink),
+        ...(await analizarEnSongle(x.permalink)),
       })),
     );
     return res.filter((c) => c.p.length);
@@ -173,7 +187,7 @@
           l.texto &&
           (i === 0 || !lineas[i - 1].texto || l.t - lineas[i - 1].t >= 8),
       )
-      .map((l) => Math.max(0, Math.round((l.t - ANTICIPO_LETRA_SEG) * 100) / 100));
+      .map((l) => redondear(l.t));
   }
 
   async function buscarLetra(song, partes) {
@@ -331,18 +345,34 @@
         )
         .sort((a, b) => Math.abs(a.d - duracionTotal) - Math.abs(b.d - duracionTotal));
       for (const c of candidatos) {
-        const validos = c.p.filter((x) => x <= ultimoInicio);
+        const previo = (c.k || (4 * 60) / BPM_BASE) * anticipo;
+        const validos = c.p.filter((x) => x - previo <= ultimoInicio);
         // Con un solo punto el tema arrancaría siempre igual
-        if (validos.length >= 2) return { inicio: alAzar(validos), fuente };
+        if (validos.length >= 2) return resultado(alAzar(validos), previo, fuente);
       }
     }
-    const frase = (TIEMPOS_POR_FRASE * 60) / (datos.b || BPM_BASE);
-    const frases = Math.floor(ultimoInicio / frase);
-    return {
-      inicio: Math.floor(Math.random() * (frases + 1)) * frase,
-      fuente: datos.b ? "bpm" : "120",
-    };
+    const tiempo = 60 / (datos.b || BPM_BASE);
+    const frase = TIEMPOS_POR_FRASE * tiempo;
+    const previo = 4 * tiempo * anticipo;
+    const frases = Math.floor((ultimoInicio + previo) / frase);
+    return resultado(
+      Math.floor(Math.random() * (frases + 1)) * frase,
+      previo,
+      datos.b ? "bpm" : "120",
+    );
   }
+  // inicio: desde dónde se reproduce; entrada: dónde empieza la sección
+  const resultado = (entrada, previo, fuente) => ({
+    inicio: Math.max(0, entrada - previo),
+    entrada,
+    fuente,
+  });
 
-  root.Azar = { preparar, elegir };
+  root.Azar = {
+    preparar,
+    elegir,
+    ajustarAnticipo: (compases) => {
+      anticipo = compases;
+    },
+  };
 })(window);
