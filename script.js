@@ -2196,6 +2196,10 @@ document.addEventListener("DOMContentLoaded", async () => {
           const choice = window.Azar.elegir(song, totalDuration, lastStart);
           console.log(`[Azar] ${song?.name}: ${choice.inicio}s (${choice.fuente})`);
           startTime = choice.inicio;
+          // TEMPORAL: muestra el método usado, solo en el link de prueba
+          if (window.location.hostname.startsWith("deploy-preview-")) {
+            currentSongTitle.textContent = `${song.name} [${choice.fuente}, desde ${formatSessionTime(choice.inicio * 1000)}]`;
+          }
         } else {
           startTime = Math.random() * lastStart;
         }
@@ -3027,4 +3031,19 @@ document.addEventListener("DOMContentLoaded", async () => {
   }
   // --- FIN INICIALIZACIÓN SPOTIFY ---
   initializeApp(); // PASO XI, PEGAR EN LINEA ANTERIOR
+  // TEMPORAL: temas precargados solo en el link de prueba. QUITAR ANTES DE PUBLICAR.
+  if (window.location.hostname.startsWith("deploy-preview-")) {
+    playlistsBySource.youtube = [
+      ["xWLAY107l8A", "Chic - Le Freak"],
+      ["PP_JBPGkd-Y", "Chic - Good Times"],
+      ["OMbty5vEBGU", "Evelyn Champagne King - Shame"],
+      ["oG2ixYJ79iE", "Sylvester - You Make Me Feel"],
+      ["MBm6ji5mWlU", "Tema de prueba 1"],
+      ["TAZkHYyio-M", "Tema de prueba 2"],
+      ["uYSTrlbcIuw", "Tema de prueba 3"],
+    ].map(([id, name]) => ({ id, name, type: "youtube" }));
+    segmentSelect.value = "azar";
+    sessionConfig.segment = "azar";
+    setCurrentPlaylistSource("youtube");
+  }
 });
