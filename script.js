@@ -99,7 +99,7 @@ document.addEventListener("DOMContentLoaded", async () => {
       segmentEnd: "Final",
       segmentRandom: "Azar",
       segmentHelper:
-        'Consejo: en Buenos Aires las batallas suelen empezar con el principio de la canción, así que “Principio” es una buena opción para entrenar. En modo “Con alguien”, el segmento se reproduce dos veces antes de pasar al siguiente tema.',
+        'Consejo: en Argentina las batallas suelen empezar desde el principio de la canción. En modo “Con alguien”, el segmento se reproduce dos veces antes de pasar al siguiente tema.',
       playbackOrder: "Orden de Reproducción",
       orderSequential: "En orden",
       orderRandom: "Al azar",
@@ -121,7 +121,7 @@ document.addEventListener("DOMContentLoaded", async () => {
       presentationSegments:
         '<b>Entrenamiento por Segmentos:</b> ¿Siempre bailás los mismos 30 segundos de cada tema? Con las opciones de "Principio", "Medio" y "Final", podés forzarte a entrenar con diferentes partes de las canciones.',
       presentationSmartRandom:
-        '<b>Modo Azar:</b> Cada tema puede arrancar desde un lugar distinto, para practicar entradas en cualquier parte de la canción. El punto es aproximado: en algunos temas va a coincidir con el comienzo de una sección y en otros no.',
+        '<b>Modo Azar:</b> ¿Y si el tema arranca donde no lo esperás? Dejá que la app te sorprenda y animate a entrar en cualquier momento de la canción.',
       presentationInstantResponse:
         "<b>Respuesta Instantánea (Modo de entrenamiento):</b> Si elegís “Con alguien”, cada canción suena en dos segmentos seguidos. Después del primer conteo de 5 beeps, la música sigue sin fade-out para que la otra persona responda al instante. Al terminar el segundo segmento, vuelven los beeps, hay fade-out y recién ahí se cambia de tema. Esto recrea la autenticidad de una batalla real.",
       presentationFocus:
@@ -277,7 +277,7 @@ document.addEventListener("DOMContentLoaded", async () => {
       segmentEnd: "End",
       segmentRandom: "Random",
       segmentHelper:
-        'Tip: battles in Buenos Aires usually start from the beginning of the song, so “Start” is a good option for training. In “With someone” mode, the segment plays twice before moving to the next track.',
+        'Tip: in Argentina, battles usually start from the beginning of the song. In “With someone” mode, the segment plays twice before moving to the next track.',
       playbackOrder: "Playback Order",
       orderSequential: "In order",
       orderRandom: "Random",
@@ -299,7 +299,7 @@ document.addEventListener("DOMContentLoaded", async () => {
       presentationSegments:
         '<b>Segment Training:</b> Always dancing the same 30 seconds? With "Start", "Middle", and "End", you can force yourself to train different parts of each song.',
       presentationSmartRandom:
-        '<b>Random mode:</b> Each track can start from a different place, so you can practice coming in at any part of the song. The point is approximate: on some tracks it will match the beginning of a section and on others it won’t.',
+        '<b>Random mode:</b> What if the track starts where you least expect it? Let the app surprise you and dare to come in at any moment of the song.',
       presentationInstantResponse:
         "<b>Instant Response (Training mode):</b> If you choose “With someone”, each song plays in two back-to-back segments. After the first 5-beep count, the music continues without a fade-out so the other person can answer instantly. At the end of the second segment, the beeps return, there’s a fade-out, and only then does the track change. This recreates the authenticity of a real battle.",
       presentationFocus:
