@@ -3284,4 +3284,18 @@ document.addEventListener("DOMContentLoaded", async () => {
   }
   // --- FIN INICIALIZACIÓN SPOTIFY ---
   initializeApp(); // PASO XI, PEGAR EN LINEA ANTERIOR
+  // TEMPORAL: temas de YouTube solo en el link de prueba. QUITAR ANTES DE PUBLICAR.
+  if (window.location.hostname.startsWith("deploy-preview-")) {
+    playlistsBySource.youtube.push(
+      ...[
+        ["xWLAY107l8A", "Chic - Le Freak"],
+        ["PP_JBPGkd-Y", "Chic - Good Times"],
+        ["OMbty5vEBGU", "Evelyn Champagne King - Shame"],
+      ].map(([id, name]) => ({ id, name, type: "youtube" })),
+    );
+    if (currentPlaylistSource === "youtube") {
+      await loadIncludedCatalog();
+      if (includedStyles.length > 0) await loadIncludedStyle(includedStyles[0].id);
+    }
+  }
 });

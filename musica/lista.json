@@ -1,0 +1,20 @@
+{
+  "estilos": [
+    {
+      "id": "disco",
+      "nombre": { "es": "Disco (prueba)", "en": "Disco (test)" },
+      "temas": [
+        { "archivo": "prueba-disco-1.mp3", "titulo": "Disco de prueba 1" },
+        { "archivo": "prueba-disco-2.mp3", "titulo": "Disco de prueba 2" }
+      ]
+    },
+    {
+      "id": "hiphop",
+      "nombre": { "es": "Hip hop (prueba)", "en": "Hip hop (test)" },
+      "temas": [
+        { "archivo": "prueba-hiphop-1.mp3", "titulo": "Hip hop de prueba 1" },
+        { "archivo": "prueba-hiphop-2.mp3", "titulo": "Hip hop de prueba 2" }
+      ]
+    }
+  ]
+}
