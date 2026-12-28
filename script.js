@@ -121,7 +121,7 @@ document.addEventListener("DOMContentLoaded", async () => {
       presentationSegments:
         '<b>Entrenamiento por Segmentos:</b> ¿Siempre bailás los mismos 30 segundos de cada tema? Con las opciones de "Principio", "Medio" y "Final", podés forzarte a entrenar con diferentes partes de las canciones.',
       presentationSmartRandom:
-        '<b>Modo Azar Inteligente:</b> La opción "Azar" busca que cada tema arranque en un buen momento, no en un segundo cualquiera. Si el tema está analizado en Songle, entra en el "1" de una sección o un estribillo. Si no, busca el inicio de una estrofa según la letra, o salta de a frases de 32 tiempos usando el BPM del tema (o 120 BPM, el promedio en Whacking). Es una aproximación: no siempre va a ser exacta, pero la música nunca espera.',
+        '<b>Modo Azar:</b> Cada vez que suena un tema, arranca desde un lugar distinto. Cuando la canción está analizada en Songle, la app elige el comienzo de una de sus secciones. Si no lo está, busca un punto de entrada aproximado. No siempre va a ser exacto, pero te acostumbra a entrar en cualquier parte de la canción, y la música nunca se detiene a esperar.',
       presentationInstantResponse:
         "<b>Respuesta Instantánea (Modo de entrenamiento):</b> Si elegís “Con alguien”, cada canción suena en dos segmentos seguidos. Después del primer conteo de 5 beeps, la música sigue sin fade-out para que la otra persona responda al instante. Al terminar el segundo segmento, vuelven los beeps, hay fade-out y recién ahí se cambia de tema. Esto recrea la autenticidad de una batalla real.",
       presentationFocus:
@@ -160,7 +160,7 @@ document.addEventListener("DOMContentLoaded", async () => {
       contactIdeasText:
         "Si tenés alguna idea para mejorar la app o simplemente querés conectar, podés encontrarme en:",
       contactDataCredits:
-        'Los puntos de inicio del modo Azar usan datos de <a href="https://songle.jp" target="_blank" rel="noopener noreferrer">Songle</a> (AIST), <a href="https://lrclib.net" target="_blank" rel="noopener noreferrer">LRCLIB</a> y <a href="https://www.deezer.com" target="_blank" rel="noopener noreferrer">Deezer</a>.',
+        'Los puntos de inicio del modo Azar usan datos de <a href="https://songle.jp" target="_blank" rel="noopener noreferrer">Songle</a> (AIST).',
       contactInstagram:
         '<strong>Instagram:</strong> <a href="https://www.instagram.com/Genga_eric" target="_blank" rel="noopener noreferrer">@Genga_eric</a>',
       toastSpotifyTokenError: "Error al obtener token: {message}",
@@ -299,7 +299,7 @@ document.addEventListener("DOMContentLoaded", async () => {
       presentationSegments:
         '<b>Segment Training:</b> Always dancing the same 30 seconds? With "Start", "Middle", and "End", you can force yourself to train different parts of each song.',
       presentationSmartRandom:
-        '<b>Smart Random mode:</b> The "Random" option looks for a good moment to start each track instead of just any second. If the track has been analyzed by Songle, it comes in on the "1" of a section or chorus. If not, it looks for the start of a verse using the lyrics, or jumps in 32-beat phrases using the track’s BPM (or 120 BPM, the Whacking average). It’s an approximation: it won’t always be exact, but the music never waits.',
+        '<b>Random mode:</b> Each time a track plays, it starts from a different place. When the song has been analyzed by Songle, the app picks the beginning of one of its sections. If not, it looks for an approximate entry point. It won’t always be exact, but it gets you used to coming in at any part of the song, and the music never stops to wait.',
       presentationInstantResponse:
         "<b>Instant Response (Training mode):</b> If you choose “With someone”, each song plays in two back-to-back segments. After the first 5-beep count, the music continues without a fade-out so the other person can answer instantly. At the end of the second segment, the beeps return, there’s a fade-out, and only then does the track change. This recreates the authenticity of a real battle.",
       presentationFocus:
@@ -338,7 +338,7 @@ document.addEventListener("DOMContentLoaded", async () => {
       contactIdeasText:
         "If you have any ideas to improve the app or just want to connect, you can find me at:",
       contactDataCredits:
-        'Random mode start points use data from <a href="https://songle.jp" target="_blank" rel="noopener noreferrer">Songle</a> (AIST), <a href="https://lrclib.net" target="_blank" rel="noopener noreferrer">LRCLIB</a> and <a href="https://www.deezer.com" target="_blank" rel="noopener noreferrer">Deezer</a>.',
+        'Random mode start points use data from <a href="https://songle.jp" target="_blank" rel="noopener noreferrer">Songle</a> (AIST).',
       contactInstagram:
         '<strong>Instagram:</strong> <a href="https://www.instagram.com/Genga_eric" target="_blank" rel="noopener noreferrer">@Genga_eric</a>',
       toastSpotifyTokenError: "Error getting token: {message}",
