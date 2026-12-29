@@ -28,7 +28,7 @@ p { margin: 0; }
 /* --- Estructura --- */
 .app-container { max-width: 1120px; margin: 0 auto; padding: 0 16px calc(20px + env(safe-area-inset-bottom)); min-height: 100vh; min-height: 100dvh; display: flex; flex-direction: column; }
 .top-bar { display: flex; justify-content: space-between; align-items: center; padding: 8px 0; }
-.brand { display: flex; align-items: center; gap: 9px; font: italic 800 25px/1 var(--display); }
+.brand { min-height: 48px; padding: 0; color: inherit; white-space: nowrap; display: flex; align-items: center; gap: 9px; font: italic 800 25px/1 var(--display); }
 .brand img { flex: none; margin: -2px 0; }
 .menu-btn { display: flex; align-items: center; gap: 9px; min-height: 44px; padding: 0 2px; font-weight: 600; }
 .menu-btn::after { content: ""; width: 24px; height: 15px; border-block: 3px solid; background: linear-gradient(currentColor, currentColor) center / 100% 3px no-repeat; }
@@ -151,6 +151,7 @@ details .config-group, details .config-helper { margin-bottom: 10px; }
 .close-modal-btn { position: absolute; top: 8px; right: 8px; width: 48px; height: 48px; font-size: 38px; line-height: 1; padding: 0; }
 .menu-list { display: grid; gap: 10px; }
 .menu-list .link { justify-self: center; }
+#restart-app-btn { margin-top: 14px; }
 /* Instalar: el único botón del menú con otro color y con dibujo */
 .install-menu-btn { display: flex; align-items: center; justify-content: center; gap: 10px; min-height: 58px; margin-bottom: 6px; background: var(--orange); color: var(--ink); font: italic 800 25px/1 var(--display); clip-path: polygon(12px 0, 100% 0, calc(100% - 12px) 100%, 0 100%); }
 .install-menu-btn:focus-visible { outline-offset: -6px; outline-color: var(--ink); }
@@ -185,6 +186,8 @@ details .config-group, details .config-helper { margin-bottom: 10px; }
 .install-steps svg { padding: 11px; background: var(--ground); fill: none; stroke: var(--cream); stroke-width: 4; stroke-linecap: round; stroke-linejoin: round; }
 .install-steps .dots { stroke-width: 9; }
 
+#elegir-modal h3 { margin: 0 0 12px; font: italic 800 25px/1 var(--display); }
+#own-options ~ h3 { margin-top: 18px; padding-top: 18px; border-top: 2px solid var(--edge); }
 .playlist-options { display: grid; grid-template-columns: repeat(auto-fill, minmax(130px, 1fr)); gap: 14px; }
 .playlist-option { align-self: start; padding: 0; text-align: left; transition: transform 0.15s; }
 .playlist-option:hover { transform: translateY(-4px); }
