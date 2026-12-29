@@ -150,6 +150,11 @@ details .config-group, details .config-helper { margin-bottom: 10px; }
 .modal .config-btn.active { background: var(--yellow); box-shadow: inset 0 -4px var(--ink); }
 .close-modal-btn { position: absolute; top: 8px; right: 8px; width: 48px; height: 48px; font-size: 38px; line-height: 1; padding: 0; }
 .menu-list { display: grid; gap: 10px; }
+.modal .install-steps { list-style: none; padding: 0; margin: 20px 0; display: grid; gap: 14px; }
+.install-steps li { display: grid; grid-template-columns: 64px 1fr; gap: 14px; align-items: center; margin: 0; }
+.install-steps svg, .install-steps img { width: 64px; height: 64px; border-radius: 12px; }
+.install-steps svg { padding: 11px; background: var(--ground); fill: none; stroke: var(--cream); stroke-width: 4; stroke-linecap: round; stroke-linejoin: round; }
+.install-steps .dots { stroke-width: 9; }
 
 .playlist-options { display: grid; grid-template-columns: repeat(auto-fill, minmax(130px, 1fr)); gap: 14px; }
 .playlist-option { align-self: start; padding: 0; text-align: left; transition: transform 0.15s; }

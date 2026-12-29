@@ -1,3 +1,10 @@
+// Chrome y Edge avisan que la app se puede instalar; se guarda para el botón
+let installPrompt = null;
+window.addEventListener("beforeinstallprompt", (e) => {
+  e.preventDefault();
+  installPrompt = e;
+});
+
 document.addEventListener("DOMContentLoaded", async () => {
   const YOUTUBE_API_KEY = "AIzaSyA6wF3-pNvpehYHxvN-6inVEGTsNTzWEic";
 
@@ -39,6 +46,18 @@ document.addEventListener("DOMContentLoaded", async () => {
 
   const translations = {
     es: {
+      installApp: 'Instalar app',
+      installIntro: 'Queda con su ícono en tu pantalla de inicio y se abre a pantalla completa, como cualquier app.',
+      installIos1: 'Tocá <strong>Compartir</strong>, en la barra del navegador. Si no lo ves, está adentro de los tres puntos.',
+      installIos2: 'Bajá por la lista y elegí <strong>Agregar a inicio</strong>.',
+      installIos3: 'Tocá <strong>Agregar</strong>. Listo: buscá el cassette con el rayo entre tus apps.',
+      installAndroid1: 'Abrí el menú del navegador, el de los <strong>tres puntos</strong>.',
+      installAndroid2: 'Elegí <strong>Instalar app</strong> o <strong>Agregar a la pantalla principal</strong>, y confirmá.',
+      installDesktop: 'En la computadora, abrí esta página en Chrome o Edge y tocá el ícono de instalar, a la derecha de la dirección. En Safari de Mac está en Archivo, "Agregar al Dock".',
+      installInApp: 'Estás viendo la app adentro de otra, como Instagram, y desde acá no se puede instalar. Tocá los tres puntos de arriba, elegí abrir en el navegador y volvé a entrar a este menú.',
+      installOwnMusic: 'La app instalada en iPhone empieza de cero: las playlists que armaste en el navegador quedan en el navegador.',
+      toastInstalled: 'App instalada. Buscala en tu pantalla de inicio.',
+      tutorialStep5: '<strong>Instalala en tu celular:</strong> en el menú, tocá "Instalar app". Queda en tu pantalla de inicio y se abre a pantalla completa.',
       youtubeUrlSongs: 'Link de un video o una playlist de YouTube',
       addTitleYoutube: 'Agregar playlist de YouTube',
       addTitleFiles: 'Agregar archivos MP3',
@@ -260,6 +279,18 @@ document.addEventListener("DOMContentLoaded", async () => {
         "El link no parece ser una playlist de Spotify válida.",
     },
     en: {
+      installApp: 'Install app',
+      installIntro: 'It gets its own icon on your home screen and opens full screen, like any other app.',
+      installIos1: 'Tap <strong>Share</strong> in the browser bar. If you do not see it, look inside the three dots.',
+      installIos2: 'Scroll down the list and choose <strong>Add to Home Screen</strong>.',
+      installIos3: 'Tap <strong>Add</strong>. Done: look for the cassette with the bolt among your apps.',
+      installAndroid1: 'Open the browser menu, the one with the <strong>three dots</strong>.',
+      installAndroid2: 'Choose <strong>Install app</strong> or <strong>Add to Home screen</strong>, and confirm.',
+      installDesktop: 'On a computer, open this page in Chrome or Edge and click the install icon, to the right of the address. In Safari on Mac it is under File, "Add to Dock".',
+      installInApp: 'You are viewing this inside another app, like Instagram, and it cannot be installed from here. Tap the three dots at the top, choose to open it in your browser, and come back to this menu.',
+      installOwnMusic: 'On iPhone the installed app starts from scratch: the playlists you made in the browser stay in the browser.',
+      toastInstalled: 'App installed. Look for it on your home screen.',
+      tutorialStep5: '<strong>Install it on your phone:</strong> in the menu, tap "Install app". It stays on your home screen and opens full screen.',
       youtubeUrlSongs: 'Link to a YouTube video or playlist',
       addTitleYoutube: 'Add a YouTube playlist',
       addTitleFiles: 'Add MP3 files',
@@ -705,6 +736,48 @@ document.addEventListener("DOMContentLoaded", async () => {
   if (restartAppBtn) {
     restartAppBtn.addEventListener("click", () => window.location.reload());
   }
+  // --- Instalar la app ---
+  const installBtn = document.getElementById("install-btn");
+  const isInstalled = () =>
+    window.matchMedia("(display-mode: standalone)").matches ||
+    navigator.standalone === true;
+  // Qué pasos mostrar cuando el navegador no deja instalar desde un botón
+  function getInstallGuide() {
+    const ua = navigator.userAgent;
+    if (/Instagram|FBAN|FBAV|TikTok|musical_ly/i.test(ua)) return "inapp";
+    const isIpad = /Macintosh/.test(ua) && navigator.maxTouchPoints > 1;
+    if (/iPhone|iPad|iPod/.test(ua) || isIpad) return "ios";
+    return /Android/.test(ua) ? "android" : "desktop";
+  }
+  installBtn.hidden = isInstalled();
+  installBtn.addEventListener("click", async () => {
+    if (installPrompt) {
+      const prompt = installPrompt;
+      installPrompt = null; // Cada aviso sirve una sola vez
+      closeModal();
+      try {
+        await prompt.prompt();
+        return;
+      } catch (error) {
+        console.warn("[Instalar] El navegador no abrió la instalación:", error);
+      }
+    }
+    const guide = getInstallGuide();
+    document.querySelectorAll("[data-install-guide]").forEach((el) => {
+      el.hidden = el.dataset.installGuide !== guide;
+    });
+    const hasOwnMusic =
+      userPlaylists.length > 0 || Object.keys(includedEdits).length > 0;
+    document.getElementById("install-own-music").hidden =
+      guide !== "ios" || !hasOwnMusic;
+    openModal("instalar-modal");
+  });
+  window.addEventListener("appinstalled", () => {
+    installPrompt = null;
+    installBtn.hidden = true;
+    showToast(t("toastInstalled"), "success");
+  });
+
   document.addEventListener("keydown", (e) => {
     if (e.key === "Escape") closeModal();
   });

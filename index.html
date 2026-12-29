@@ -137,6 +137,7 @@
              <button class="close-modal-btn">×</button>
              <div class="modal-content menu-list">
                  <h2 data-i18n="menu">Menú</h2>
+                 <button id="install-btn" class="button" type="button" data-i18n="installApp">Instalar app</button>
                  <button class="button" type="button" data-modal="tutorial-modal" data-i18n="infoTutorial">Tutorial de uso</button>
                  <button class="button" type="button" data-modal="presentacion-modal" data-i18n="infoPresentation">Presentación</button>
                  <button class="button" type="button" data-modal="contacto-modal" data-i18n="infoContact">Contacto</button>
@@ -145,6 +146,25 @@
                      <button class="language-btn config-btn" type="button" data-lang="en">English</button>
                  </div>
                  <button id="restart-app-btn" class="button" type="button" data-i18n="restartApp">Reiniciar app</button>
+             </div>
+         </div>
+         <div id="instalar-modal" class="modal hidden">
+             <button class="close-modal-btn">×</button>
+             <div class="modal-content">
+                 <h2 data-i18n="installApp">Instalar app</h2>
+                 <p data-i18n="installIntro"></p>
+                 <ol class="install-steps" data-install-guide="ios">
+                     <li><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M17 19H12V42H36V19H31M24 29V6M16 13L24 5L32 13"/></svg><span data-i18n-html="installIos1"></span></li>
+                     <li><svg viewBox="0 0 48 48" aria-hidden="true"><rect x="8" y="8" width="32" height="32" rx="7"/><path d="M24 16V32M16 24H32"/></svg><span data-i18n-html="installIos2"></span></li>
+                     <li><img src="images/icon-192x192.png" alt="" width="48" height="48"><span data-i18n-html="installIos3"></span></li>
+                 </ol>
+                 <ol class="install-steps" data-install-guide="android">
+                     <li><svg viewBox="0 0 48 48" aria-hidden="true"><path class="dots" d="M24 11V11.1M24 24V24.1M24 37V37.1"/></svg><span data-i18n-html="installAndroid1"></span></li>
+                     <li><svg viewBox="0 0 48 48" aria-hidden="true"><rect x="12" y="4" width="24" height="40" rx="5"/><path d="M24 13V29M17 23L24 30L31 23"/></svg><span data-i18n-html="installAndroid2"></span></li>
+                 </ol>
+                 <p data-install-guide="desktop" data-i18n="installDesktop"></p>
+                 <p data-install-guide="inapp" data-i18n="installInApp"></p>
+                 <p id="install-own-music" class="config-helper" data-i18n="installOwnMusic"></p>
              </div>
          </div>
          <div id="presentacion-modal" class="modal hidden">
@@ -179,6 +199,7 @@
                      <li data-i18n-html="tutorialStep2"></li>
                      <li data-i18n-html="tutorialStep3"></li>
                      <li data-i18n-html="tutorialStep4"></li>
+                     <li data-i18n-html="tutorialStep5"></li>
                  </ol>
                  <hr>
                  <h4 data-i18n="tutorialTroubleshoot">Solución a problemas comunes</h4>
