@@ -39,7 +39,12 @@ document.addEventListener("DOMContentLoaded", async () => {
 
   const translations = {
     es: {
-      addFromYoutube: 'Agregar playlist',
+      youtubeUrlSongs: 'Link de un video o una playlist de YouTube',
+      addTitleYoutube: 'Agregar playlist de YouTube',
+      addTitleFiles: 'Agregar archivos MP3',
+      addTitleSpotify: 'Agregar playlist de Spotify',
+      useSpotify: '¿Usás Spotify? Conectalo o pedí acceso',
+      addFromLink: 'Agregar playlist',
       addFromFiles: 'Agregar archivos',
       partnerHelper: 'Cuando termina tu round, el tema sigue sonando otros {seconds} segundos para que la otra persona te responda.',
       editsSaved: 'Los cambios se guardan solos.',
@@ -51,7 +56,7 @@ document.addEventListener("DOMContentLoaded", async () => {
       changePlaylist: 'Cambiar',
       changeCassette: 'Cambiar cassette',
       chooseCassette: 'Elegí tu cassette',
-      lastUsed: 'Última que usaste',
+      lastUsed: 'Último cassette usado',
       moreOptions: 'Más opciones',
       seeSongs: 'Ver canciones ({count})',
       gapLess: 'Menos pausa',
@@ -72,7 +77,7 @@ document.addEventListener("DOMContentLoaded", async () => {
       doneTitle: 'Sesión completa',
       doneSummary: '{count} temas en {time}. Tomá agua y, si te queda energía, dale otra vuelta.',
       again: 'Otra vuelta',
-      tutorialStep2: '<strong>Ajustá la sesión:</strong> elegí cuánto dura el round, desde qué parte arranca cada tema y si entrenás en solitario o con alguien. Con alguien, primero bailás vos y, cuando termina tu round, el mismo tema sigue sonando el mismo tiempo para que la otra persona responda. En "Más opciones" están el orden, la pausa entre temas y el volumen del aviso final.',
+      tutorialStep2: '<strong>Ajustá la sesión:</strong> elegí cuánto dura el round, desde qué parte arranca cada tema y si entrenás en solitario o con alguien. Con alguien, primero bailás vos y, cuando termina tu round, el mismo tema sigue sonando el mismo tiempo para que la otra persona responda. En "Más opciones" están el orden, la pausa entre temas y el volumen del pip.',
       tutorialStep4: '<strong>Pausar o terminar:</strong> usá las teclas de la radio para pausar, cambiar de tema o finalizar. La cinta del cassette te muestra cuánto falta de la sesión.',
       infoPresentation: "Presentación",
       infoTutorial: "Tutorial de uso",
@@ -90,7 +95,7 @@ document.addEventListener("DOMContentLoaded", async () => {
       playlistName: 'Nombre (opcional)',
       emptyList: 'Elegí una playlist para empezar.',
       tabFiles: 'Mis archivos',
-      youtubeUrl: 'Link de una playlist o video de YouTube',
+      youtubeUrl: 'Link de una playlist de YouTube',
       filesHelp: 'Elegí uno o varios temas de este dispositivo. No se suben a internet: quedan guardados acá.',
       spotifyUrl: 'Link de una playlist de Spotify',
       moveUp: 'Subir',
@@ -101,7 +106,7 @@ document.addEventListener("DOMContentLoaded", async () => {
       defaultPlaylistName: 'Mi playlist {count}',
       toastPlaylistReady: '"{name}" lista para usar.',
       toastSaveError: 'No se pudo guardar el cambio en este dispositivo.',
-      beepVolume: 'Aviso final',
+      beepVolume: 'Volumen del pip',
       beepLow: 'Bajo',
       beepMedium: 'Medio',
       beepHigh: 'Alto',
@@ -167,8 +172,8 @@ document.addEventListener("DOMContentLoaded", async () => {
       modalTutorialTitle: "Tutorial de uso",
       modalTutorialSubtitle: "¡Bienvenidxs al Trainer!",
       tutorialIntro: 'Así se usa:',
-      tutorialStep1: '<strong>Cargá tu música:</strong> tocá "Elegir playlist". Cada cassette es un estilo de baile. Con los dos cassettes de borde punteado, al final, sumás tu propia playlist: uno para YouTube y otro para tus archivos MP3. En "Ver canciones" podés agregar temas, cambiar el orden y quitar los que no quieras.',
-      tutorialStep3: '<strong>Comenzá y olvidate del celular:</strong> el número grande marca lo que queda del round. Los últimos cinco segundos suena el aviso y la pantalla se pone naranja; después respirás y arranca el tema siguiente.',
+      tutorialStep1: '<strong>Cargá tu música:</strong> tocá "Elegir playlist". Cada cassette es un estilo de baile. Con los cassettes de borde punteado, al final, sumás tu propia playlist: uno para YouTube y otro para tus archivos MP3. Si conectás Spotify, aparece uno más. En "Ver canciones" podés agregar temas, cambiar el orden y quitar los que no quieras.',
+      tutorialStep3: '<strong>Comenzá y olvidate del celular:</strong> el número grande marca lo que queda del round. Los últimos cinco segundos suena un pip y la pantalla se pone naranja; después respirás y arranca el tema siguiente.',
       tutorialTroubleshoot: "Solución a problemas comunes",
       tutorialIssuePremium:
         '<b>"Spotify me dice que necesito Premium":</b> La reproducción dentro de la app requiere una cuenta Spotify Premium.',
@@ -255,7 +260,12 @@ document.addEventListener("DOMContentLoaded", async () => {
         "El link no parece ser una playlist de Spotify válida.",
     },
     en: {
-      addFromYoutube: 'Add playlist',
+      youtubeUrlSongs: 'Link to a YouTube video or playlist',
+      addTitleYoutube: 'Add a YouTube playlist',
+      addTitleFiles: 'Add MP3 files',
+      addTitleSpotify: 'Add a Spotify playlist',
+      useSpotify: 'Do you use Spotify? Connect it or request access',
+      addFromLink: 'Add playlist',
       addFromFiles: 'Add files',
       partnerHelper: 'When your round ends, the song keeps playing for another {seconds} seconds so the other person can answer.',
       editsSaved: 'Changes are saved automatically.',
@@ -267,7 +277,7 @@ document.addEventListener("DOMContentLoaded", async () => {
       changePlaylist: 'Change',
       changeCassette: 'Change cassette',
       chooseCassette: 'Choose your cassette',
-      lastUsed: 'Last used',
+      lastUsed: 'Last cassette used',
       moreOptions: 'More options',
       seeSongs: 'See songs ({count})',
       gapLess: 'Shorter break',
@@ -288,7 +298,7 @@ document.addEventListener("DOMContentLoaded", async () => {
       doneTitle: 'Session complete',
       doneSummary: '{count} songs in {time}. Grab some water and, if you have energy left, go again.',
       again: 'Go again',
-      tutorialStep2: '<strong>Set up the session:</strong> choose the round length, which part of each song plays, and whether you train solo or with someone. With someone, you dance first and, when your round ends, the same song keeps playing for the same time so the other person can answer. "More options" has the order, the break between songs and the final alert volume.',
+      tutorialStep2: '<strong>Set up the session:</strong> choose the round length, which part of each song plays, and whether you train solo or with someone. With someone, you dance first and, when your round ends, the same song keeps playing for the same time so the other person can answer. "More options" has the order, the break between songs and the beep volume.',
       tutorialStep4: '<strong>Pause or stop:</strong> use the radio keys to pause, change songs or end the session. The cassette tape shows how much of the session is left.',
       infoPresentation: "Presentation",
       infoTutorial: "How to use",
@@ -306,7 +316,7 @@ document.addEventListener("DOMContentLoaded", async () => {
       playlistName: 'Name (optional)',
       emptyList: 'Choose a playlist to start.',
       tabFiles: 'My files',
-      youtubeUrl: 'Link to a YouTube playlist or video',
+      youtubeUrl: 'Link to a YouTube playlist',
       filesHelp: 'Pick one or more tracks from this device. They are not uploaded: they stay here.',
       spotifyUrl: 'Link to a Spotify playlist',
       moveUp: 'Move up',
@@ -317,7 +327,7 @@ document.addEventListener("DOMContentLoaded", async () => {
       defaultPlaylistName: 'My playlist {count}',
       toastPlaylistReady: '"{name}" is ready.',
       toastSaveError: 'The change could not be saved on this device.',
-      beepVolume: 'Final alert',
+      beepVolume: 'Beep volume',
       beepLow: 'Low',
       beepMedium: 'Medium',
       beepHigh: 'High',
@@ -383,8 +393,8 @@ document.addEventListener("DOMContentLoaded", async () => {
       modalTutorialTitle: "How to use",
       modalTutorialSubtitle: "Welcome to the Trainer!",
       tutorialIntro: 'How it works:',
-      tutorialStep1: '<strong>Load your music:</strong> tap "Choose playlist". Each cassette is a dance style. The two dashed cassettes at the end add your own playlist: one for YouTube and one for your MP3 files. In "See songs" you can add songs, change the order and remove the ones you do not want.',
-      tutorialStep3: '<strong>Start and forget your phone:</strong> the big number shows what is left of the round. In the last five seconds the alert sounds and the screen turns orange; then you breathe and the next song starts.',
+      tutorialStep1: '<strong>Load your music:</strong> tap "Choose playlist". Each cassette is a dance style. The dashed cassettes at the end add your own playlist: one for YouTube and one for your MP3 files. If you connect Spotify, one more appears. In "See songs" you can add songs, change the order and remove the ones you do not want.',
+      tutorialStep3: '<strong>Start and forget your phone:</strong> the big number shows what is left of the round. In the last five seconds a beep sounds and the screen turns orange; then you breathe and the next song starts.',
       tutorialTroubleshoot: "Troubleshooting",
       tutorialIssuePremium:
         '<b>"Spotify says I need Premium":</b> Playback inside the app requires a Spotify Premium account.',
@@ -1731,10 +1741,12 @@ document.addEventListener("DOMContentLoaded", async () => {
       button.type = "button";
       button.className = "playlist-option";
       button.innerHTML = window.Radio.cassette(name, color);
-      button.setAttribute("aria-label", `${name}, ${detail}`);
-      const small = document.createElement("small");
-      small.textContent = detail;
-      button.appendChild(small);
+      button.setAttribute("aria-label", `${name}, ${detail.replace("\n", ", ")}`);
+      detail.split("\n").forEach((line) => {
+        const small = document.createElement("small");
+        small.textContent = line;
+        button.appendChild(small);
+      });
       button.addEventListener("click", onClick);
       return button;
     };
@@ -1746,7 +1758,7 @@ document.addEventListener("DOMContentLoaded", async () => {
         const button = makeOption(
           getPlaylistName(id),
           getCassetteColor(id),
-          id === lastId ? `${songs}. ${t("lastUsed")}` : songs,
+          id === lastId ? `${songs}\n${t("lastUsed")}` : songs,
           async () => {
             if (id !== currentPlaylistId || sessionDone) await selectPlaylist(id);
             closeModal();
@@ -1773,15 +1785,22 @@ document.addEventListener("DOMContentLoaded", async () => {
       blank.classList.add("blank");
       container.appendChild(blank);
     };
-    addBlank("add-playlist-btn", "+ YouTube", "addFromYoutube", "youtube");
+    addBlank("add-playlist-btn", "+ YouTube", "addFromLink", "youtube");
     addBlank("add-files-btn", "+ MP3", "addFromFiles", "files");
+    // Spotify solo aparece como cassette para quien ya conectó su cuenta
+    const hasSpotify = hasSpotifySession();
+    if (hasSpotify)
+      addBlank("add-spotify-btn", "+ Spotify", "addFromLink", "spotify");
+    document.getElementById("use-spotify-btn").hidden = hasSpotify;
   }
 
   // --- Ventana "Agregar playlist" ---
   const playlistNameField = document.getElementById("playlist-name");
   const sourceTabs = document.querySelectorAll("[data-source-tab]");
 
+  let addSource = "youtube";
   function showSourceTab(source) {
+    addSource = source;
     sourceTabs.forEach((tab) =>
       tab.classList.toggle("active", tab.dataset.sourceTab === source),
     );
@@ -1796,22 +1815,37 @@ document.addEventListener("DOMContentLoaded", async () => {
   function openAddModal(targetId, source = "youtube") {
     addTargetId = targetId;
     playlistNameField.value = "";
-    refreshPlaylistTexts();
     showSourceTab(source);
+    refreshPlaylistTexts();
     openModal("agregar-modal");
   }
 
   function refreshPlaylistTexts() {
     const isExtending = !!getPlaylistName(addTargetId);
+    const hasSpotify = hasSpotifySession();
+    // Al crear, el cassette tocado ya dice de dónde sale la música;
+    // al sumar canciones a una playlist, se elige acá
+    const titleKey = {
+      youtube: "addTitleYoutube",
+      files: "addTitleFiles",
+      spotify: hasSpotify ? "addTitleSpotify" : "connectSpotify",
+    }[addSource];
     document.getElementById("add-modal-title").textContent = isExtending
       ? t("addSongsTo", { name: getPlaylistName(addTargetId) })
-      : t("addPlaylist");
-    document.getElementById("playlist-name-group").style.display = isExtending
-      ? "none"
-      : "";
+      : t(titleKey);
+    document.getElementById("source-tabs").hidden = !isExtending;
+    document.querySelector('[data-source-tab="spotify"]').hidden = !hasSpotify;
+    document.querySelector('label[for="youtube-url"]').textContent = t(
+      isExtending ? "youtubeUrlSongs" : "youtubeUrl",
+    );
+    document.getElementById("playlist-name-group").hidden =
+      isExtending || (addSource === "spotify" && !hasSpotify);
     renderPlaylistChooser();
   }
 
+  document
+    .getElementById("use-spotify-btn")
+    .addEventListener("click", () => openAddModal(null, "spotify"));
   document.querySelectorAll(".choose-playlist").forEach((btn) =>
     btn.addEventListener("click", () => {
       renderPlaylistChooser();

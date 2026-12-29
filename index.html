@@ -90,7 +90,7 @@
                             </div>
                         </div>
                         <div class="config-group">
-                            <span data-i18n="beepVolume">Aviso final</span>
+                            <span data-i18n="beepVolume">Volumen del pip</span>
                             <div class="btn-group">
                                 <button class="config-btn" type="button" data-beep-level="bajo" data-i18n="beepLow">Bajo</button>
                                 <button class="config-btn active" type="button" data-beep-level="medio" data-i18n="beepMedium">Medio</button>
@@ -193,13 +193,14 @@
              <div class="modal-content">
                  <h2 data-i18n="chooseCassette">Elegí tu cassette</h2>
                  <div id="playlist-options" class="playlist-options"></div>
+                 <button id="use-spotify-btn" class="link" type="button" data-i18n="useSpotify">¿Usás Spotify? Conectalo o pedí acceso</button>
              </div>
          </div>
          <div id="agregar-modal" class="modal hidden">
              <button class="close-modal-btn">×</button>
              <div class="modal-content add-modal">
                  <h2 id="add-modal-title">Agregar playlist</h2>
-                 <div class="btn-group">
+                 <div id="source-tabs" class="btn-group">
                      <button class="config-btn active" type="button" data-source-tab="youtube">YouTube</button>
                      <button class="config-btn" type="button" data-source-tab="files" data-i18n="tabFiles">Mis archivos</button>
                      <button class="config-btn" type="button" data-source-tab="spotify">Spotify</button>
@@ -209,7 +210,7 @@
                      <input type="text" id="playlist-name" maxlength="60" autocomplete="off">
                  </div>
                  <form id="youtube-form" data-source-pane="youtube">
-                     <label for="youtube-url" data-i18n="youtubeUrl">Link de una playlist o video de YouTube</label>
+                     <label for="youtube-url" data-i18n="youtubeUrl">Link de una playlist de YouTube</label>
                      <input type="text" inputmode="url" id="youtube-url" autocomplete="off" placeholder="https://youtube.com/..." required>
                      <button id="add-youtube-btn" class="button primary" type="submit" data-i18n="addYoutube">Agregar</button>
                  </form>

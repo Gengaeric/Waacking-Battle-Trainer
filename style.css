@@ -155,8 +155,9 @@ details .config-group, details .config-helper { margin-bottom: 10px; }
 .playlist-option:hover { transform: translateY(-4px); }
 .playlist-option:active { transform: scale(0.96); }
 .playlist-option svg { display: block; width: 100%; }
-.playlist-option small { display: block; padding-top: 3px; font-size: 15px; font-weight: 600; }
-.playlist-option.active small { text-decoration: underline; text-decoration-thickness: 3px; text-underline-offset: 4px; }
+.playlist-option small { display: block; padding-top: 3px; font-size: 15px; line-height: 1.25; font-weight: 600; }
+#use-spotify-btn { margin-top: 12px; padding: 0; text-align: left; }
+.playlist-option.active small:last-child { text-decoration: underline; text-decoration-thickness: 3px; text-underline-offset: 4px; }
 .playlist-option svg > rect:nth-child(2) { stroke: var(--ink); stroke-width: 2; }
 .playlist-option.blank svg > rect:nth-child(2) { fill: #8fb5ac; fill-opacity: 0.35; stroke-width: 3; stroke-dasharray: 9 6; }
 .playlist-option.blank svg > rect:first-child { display: none; }
