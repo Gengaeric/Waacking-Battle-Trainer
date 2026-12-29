@@ -1,5 +1,5 @@
 // ##### INICIO DEL CÓDIGO PARA sw.js (v47 - Reproducción Spotify) #####
-const CACHE_NAME = 'waacking-trainer-v57'; // Nueva versión
+const CACHE_NAME = 'waacking-trainer-v59'; // Nueva versión
 const MUSIC_CACHE = 'musica-incluida'; // La maneja script.js; se conserva al actualizar
 const urlsToCache = [
   './',
