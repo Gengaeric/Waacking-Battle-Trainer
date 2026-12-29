@@ -86,6 +86,8 @@ p { margin: 0; }
 .button { display: block; width: 100%; min-height: 46px; padding: 10px 16px; background: var(--cream); color: var(--ink); font-weight: 600; text-align: center; cursor: pointer; border-radius: 3px; }
 .link { min-height: 44px; font-weight: 600; text-decoration: underline; text-underline-offset: 4px; }
 
+[hidden] { display: none !important; }
+
 /* --- Vistas --- */
 [data-for="empty"] p, [data-for="done"] p { font-size: 18px; max-width: 34ch; }
 .title-row { display: flex; justify-content: space-between; align-items: center; gap: 14px; }
@@ -113,6 +115,7 @@ details .config-group, details .config-helper { margin-bottom: 10px; }
 #playlist-ul .is-editable .track-name { white-space: normal; font-size: 15px; line-height: 1.25; }
 .track-btn { flex-shrink: 0; width: 38px; height: 40px; padding: 0; font-size: 16px; }
 .track-btn:disabled { opacity: 0.3; cursor: default; }
+.track-actions { display: grid; grid-template-columns: 1.6fr 1fr; gap: 8px; }
 #playlist-edit-actions { display: grid; gap: 8px; }
 .button.danger { background: #ffb9a3; }
 
@@ -147,16 +150,16 @@ details .config-group, details .config-helper { margin-bottom: 10px; }
 .close-modal-btn { position: absolute; top: 8px; right: 8px; width: 48px; height: 48px; font-size: 38px; line-height: 1; padding: 0; }
 .menu-list { display: grid; gap: 10px; }
 
-.playlist-options { display: grid; grid-template-columns: repeat(auto-fill, minmax(145px, 1fr)); gap: 14px; }
-.playlist-option { padding: 0; text-align: left; transition: transform 0.15s; }
+.playlist-options { display: grid; grid-template-columns: repeat(auto-fill, minmax(130px, 1fr)); gap: 14px; }
+.playlist-option { align-self: start; padding: 0; text-align: left; transition: transform 0.15s; }
 .playlist-option:hover { transform: translateY(-4px); }
 .playlist-option:active { transform: scale(0.96); }
 .playlist-option svg { display: block; width: 100%; }
 .playlist-option small { display: block; padding-top: 3px; font-size: 15px; font-weight: 600; }
 .playlist-option.active small { text-decoration: underline; text-decoration-thickness: 3px; text-underline-offset: 4px; }
-.playlist-option rect:nth-child(2) { stroke: var(--ink); stroke-width: 2; }
-.playlist-option.blank rect:nth-child(2) { fill: #8fb5ac; fill-opacity: 1; stroke-dasharray: 7 5; }
-#included-section h4 { margin-top: 0; }
+.playlist-option svg > rect:nth-child(2) { stroke: var(--ink); stroke-width: 2; }
+.playlist-option.blank svg > rect:nth-child(2) { fill: #8fb5ac; fill-opacity: 0.35; stroke-width: 3; stroke-dasharray: 9 6; }
+.playlist-option.blank svg > rect:first-child { display: none; }
 
 .modal label { font-weight: 600; }
 .modal input:not([type="hidden"]), .modal textarea { width: 100%; padding: 11px 12px; background: #fff; color: var(--ink); border: 2px solid var(--ink); border-radius: 3px; font-size: 16px; }

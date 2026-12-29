@@ -39,6 +39,11 @@ document.addEventListener("DOMContentLoaded", async () => {
 
   const translations = {
     es: {
+      addFromYoutube: 'Agregar playlist',
+      addFromFiles: 'Agregar archivos',
+      partnerHelper: 'Cuando termina tu round, el tema sigue sonando otros {seconds} segundos para que la otra persona te responda.',
+      editsSaved: 'Los cambios se guardan solos.',
+      confirmRestore: '¿Volver a la lista original? Se van a quitar las canciones que agregaste.',
       menu: 'Menú',
       emptyTitle: 'Cargá tu música',
       emptyText: 'Empezá por acá: elegí tu playlist y después ajustás la sesión a tu gusto.',
@@ -47,7 +52,6 @@ document.addEventListener("DOMContentLoaded", async () => {
       changeCassette: 'Cambiar cassette',
       chooseCassette: 'Elegí tu cassette',
       lastUsed: 'Última que usaste',
-      recordMine: 'Grabar la mía',
       moreOptions: 'Más opciones',
       seeSongs: 'Ver canciones ({count})',
       gapLess: 'Menos pausa',
@@ -68,7 +72,7 @@ document.addEventListener("DOMContentLoaded", async () => {
       doneTitle: 'Sesión completa',
       doneSummary: '{count} temas en {time}. Tomá agua y, si te queda energía, dale otra vuelta.',
       again: 'Otra vuelta',
-      tutorialStep2: '<strong>Ajustá la sesión:</strong> elegí cuánto dura el round, si entrenás en solitario o con alguien, y desde qué parte arranca cada tema. En "Más opciones" están el orden, la pausa entre temas y el volumen del aviso final.',
+      tutorialStep2: '<strong>Ajustá la sesión:</strong> elegí cuánto dura el round, desde qué parte arranca cada tema y si entrenás en solitario o con alguien. Con alguien, primero bailás vos y, cuando termina tu round, el mismo tema sigue sonando el mismo tiempo para que la otra persona responda. En "Más opciones" están el orden, la pausa entre temas y el volumen del aviso final.',
       tutorialStep4: '<strong>Pausar o terminar:</strong> usá las teclas de la radio para pausar, cambiar de tema o finalizar. La cinta del cassette te muestra cuánto falta de la sesión.',
       infoPresentation: "Presentación",
       infoTutorial: "Tutorial de uso",
@@ -77,8 +81,6 @@ document.addEventListener("DOMContentLoaded", async () => {
       addPlaylist: 'Agregar playlist',
       addSongs: 'Agregar canciones',
       addSongsTo: 'Agregar canciones a "{name}"',
-      danceStyles: 'Estilos de baile',
-      yourPlaylists: 'Mis playlists',
       songCount: '{count} temas',
       edit: 'Editar',
       doneEditing: 'Listo',
@@ -134,8 +136,6 @@ document.addEventListener("DOMContentLoaded", async () => {
       segmentMiddle: "Medio",
       segmentEnd: "Final",
       segmentRandom: "Azar",
-      segmentHelper:
-        'Consejo: en Argentina las batallas suelen empezar desde el principio de la canción. En modo “Con alguien”, el segmento se reproduce dos veces antes de pasar al siguiente tema.',
       playbackOrder: 'Orden',
       orderSequential: "En orden",
       orderRandom: "Al azar",
@@ -157,8 +157,7 @@ document.addEventListener("DOMContentLoaded", async () => {
         '<b>Entrenamiento por Segmentos:</b> ¿Siempre bailás los mismos 30 segundos de cada tema? Con las opciones de "Principio", "Medio" y "Final", podés forzarte a entrenar con diferentes partes de las canciones.',
       presentationSmartRandom:
         '<b>Modo Azar:</b> ¿Y si el tema arranca donde no lo esperás? Dejá que la app te sorprenda y animate a entrar en cualquier momento de la canción.',
-      presentationInstantResponse:
-        "<b>Respuesta Instantánea (Modo de entrenamiento):</b> Si elegís “Con alguien”, cada canción suena en dos segmentos seguidos. Después del primer conteo de 5 beeps, la música sigue sin fade-out para que la otra persona responda al instante. Al terminar el segundo segmento, vuelven los beeps, hay fade-out y recién ahí se cambia de tema. Esto recrea la autenticidad de una batalla real.",
+      presentationInstantResponse: '<b>Respuesta instantánea:</b> Si elegís "Con alguien", primero bailás vos. Después del conteo final, el tema sigue sonando sin cortes durante el mismo tiempo, para que la otra persona responda con su entrada, como en una batalla real.',
       presentationFocus:
         "<b>Claridad de enfoque:</b> En “Solitario”, cada tema se reproduce una sola vez para que puedas concentrarte en tu salida y la musicalidad sin cortes extra.",
       presentationNoInterruptions:
@@ -168,7 +167,7 @@ document.addEventListener("DOMContentLoaded", async () => {
       modalTutorialTitle: "Tutorial de uso",
       modalTutorialSubtitle: "¡Bienvenidxs al Trainer!",
       tutorialIntro: 'Así se usa:',
-      tutorialStep1: '<strong>Cargá tu música:</strong> tocá "Elegir playlist". Cada cassette es un estilo de baile. Con "Grabar la mía" sumás tu propia playlist, desde YouTube o con tus archivos de audio. En "Ver canciones" podés cambiar el orden y quitar temas.',
+      tutorialStep1: '<strong>Cargá tu música:</strong> tocá "Elegir playlist". Cada cassette es un estilo de baile. Con los dos cassettes de borde punteado, al final, sumás tu propia playlist: uno para YouTube y otro para tus archivos MP3. En "Ver canciones" podés agregar temas, cambiar el orden y quitar los que no quieras.',
       tutorialStep3: '<strong>Comenzá y olvidate del celular:</strong> el número grande marca lo que queda del round. Los últimos cinco segundos suena el aviso y la pantalla se pone naranja; después respirás y arranca el tema siguiente.',
       tutorialTroubleshoot: "Solución a problemas comunes",
       tutorialIssuePremium:
@@ -256,6 +255,11 @@ document.addEventListener("DOMContentLoaded", async () => {
         "El link no parece ser una playlist de Spotify válida.",
     },
     en: {
+      addFromYoutube: 'Add playlist',
+      addFromFiles: 'Add files',
+      partnerHelper: 'When your round ends, the song keeps playing for another {seconds} seconds so the other person can answer.',
+      editsSaved: 'Changes are saved automatically.',
+      confirmRestore: 'Go back to the original list? The songs you added will be removed.',
       menu: 'Menu',
       emptyTitle: 'Load your music',
       emptyText: 'Start here: choose your playlist, then set up the session your way.',
@@ -264,7 +268,6 @@ document.addEventListener("DOMContentLoaded", async () => {
       changeCassette: 'Change cassette',
       chooseCassette: 'Choose your cassette',
       lastUsed: 'Last used',
-      recordMine: 'Record mine',
       moreOptions: 'More options',
       seeSongs: 'See songs ({count})',
       gapLess: 'Shorter break',
@@ -285,7 +288,7 @@ document.addEventListener("DOMContentLoaded", async () => {
       doneTitle: 'Session complete',
       doneSummary: '{count} songs in {time}. Grab some water and, if you have energy left, go again.',
       again: 'Go again',
-      tutorialStep2: '<strong>Set up the session:</strong> choose the round length, whether you train solo or with someone, and which part of each song plays. "More options" has the order, the break between songs and the final alert volume.',
+      tutorialStep2: '<strong>Set up the session:</strong> choose the round length, which part of each song plays, and whether you train solo or with someone. With someone, you dance first and, when your round ends, the same song keeps playing for the same time so the other person can answer. "More options" has the order, the break between songs and the final alert volume.',
       tutorialStep4: '<strong>Pause or stop:</strong> use the radio keys to pause, change songs or end the session. The cassette tape shows how much of the session is left.',
       infoPresentation: "Presentation",
       infoTutorial: "How to use",
@@ -294,8 +297,6 @@ document.addEventListener("DOMContentLoaded", async () => {
       addPlaylist: 'Add playlist',
       addSongs: 'Add songs',
       addSongsTo: 'Add songs to "{name}"',
-      danceStyles: 'Dance styles',
-      yourPlaylists: 'My playlists',
       songCount: '{count} songs',
       edit: 'Edit',
       doneEditing: 'Done',
@@ -351,8 +352,6 @@ document.addEventListener("DOMContentLoaded", async () => {
       segmentMiddle: "Middle",
       segmentEnd: "End",
       segmentRandom: "Random",
-      segmentHelper:
-        'Tip: in Argentina, battles usually start from the beginning of the song. In “With someone” mode, the segment plays twice before moving to the next track.',
       playbackOrder: 'Order',
       orderSequential: "In order",
       orderRandom: "Random",
@@ -374,8 +373,7 @@ document.addEventListener("DOMContentLoaded", async () => {
         '<b>Segment Training:</b> Always dancing the same 30 seconds? With "Start", "Middle", and "End", you can force yourself to train different parts of each song.',
       presentationSmartRandom:
         '<b>Random mode:</b> What if the track starts where you least expect it? Let the app surprise you and dare to come in at any moment of the song.',
-      presentationInstantResponse:
-        "<b>Instant Response (Training mode):</b> If you choose “With someone”, each song plays in two back-to-back segments. After the first 5-beep count, the music continues without a fade-out so the other person can answer instantly. At the end of the second segment, the beeps return, there’s a fade-out, and only then does the track change. This recreates the authenticity of a real battle.",
+      presentationInstantResponse: '<b>Instant response:</b> If you choose "With someone", you dance first. After the final countdown the song keeps playing without a cut for the same time, so the other person can answer with their round, like in a real battle.',
       presentationFocus:
         "<b>Focus Clarity:</b> In “Solo”, each track plays only once so you can focus on your round and musicality without extra cuts.",
       presentationNoInterruptions:
@@ -385,7 +383,7 @@ document.addEventListener("DOMContentLoaded", async () => {
       modalTutorialTitle: "How to use",
       modalTutorialSubtitle: "Welcome to the Trainer!",
       tutorialIntro: 'How it works:',
-      tutorialStep1: '<strong>Load your music:</strong> tap "Choose playlist". Each cassette is a dance style. Use "Record mine" to add your own playlist, from YouTube or your audio files. In "See songs" you can change the order and remove songs.',
+      tutorialStep1: '<strong>Load your music:</strong> tap "Choose playlist". Each cassette is a dance style. The two dashed cassettes at the end add your own playlist: one for YouTube and one for your MP3 files. In "See songs" you can add songs, change the order and remove the ones you do not want.',
       tutorialStep3: '<strong>Start and forget your phone:</strong> the big number shows what is left of the round. In the last five seconds the alert sounds and the screen turns orange; then you breathe and the next song starts.',
       tutorialTroubleshoot: "Troubleshooting",
       tutorialIssuePremium:
@@ -1595,7 +1593,11 @@ document.addEventListener("DOMContentLoaded", async () => {
       const index = edits.orden.indexOf(trackKey(track));
       return index === -1 ? Infinity : index; // Las nuevas van al final
     };
-    return style.tracks
+    const originals = new Set(style.tracks.map(trackKey));
+    const added = (edits.agregadas || []).filter(
+      (track) => !originals.has(trackKey(track)),
+    );
+    return [...style.tracks, ...added]
       .filter((track) => !edits.quitadas.includes(trackKey(track)))
       .sort((a, b) => {
         const [pa, pb] = [position(a), position(b)];
@@ -1637,9 +1639,11 @@ document.addEventListener("DOMContentLoaded", async () => {
       const style = findIncluded(currentPlaylistId);
       if (!style) return;
       const orden = playlist.map(trackKey);
+      const originals = style.tracks.map(trackKey);
       includedEdits[style.id] = {
         orden,
-        quitadas: style.tracks.map(trackKey).filter((k) => !orden.includes(k)),
+        quitadas: originals.filter((k) => !orden.includes(k)),
+        agregadas: playlist.filter((track) => !originals.includes(trackKey(track))),
       };
       store("incluidas_editadas", includedEdits);
     }
@@ -1649,7 +1653,10 @@ document.addEventListener("DOMContentLoaded", async () => {
   // Borra del dispositivo los audios que ya no usa ninguna playlist
   function deleteUnusedFiles(tracks) {
     const inUse = new Set(
-      userPlaylists.flatMap((p) => p.tracks.map((track) => track.dbKey)),
+      [
+        ...userPlaylists.map((p) => p.tracks),
+        ...Object.values(includedEdits).map((edits) => edits.agregadas || []),
+      ].flatMap((list) => list.map((track) => track.dbKey)),
     );
     tracks.forEach(({ dbKey }) => {
       if (dbKey !== undefined && !inUse.has(dbKey))
@@ -1675,6 +1682,20 @@ document.addEventListener("DOMContentLoaded", async () => {
   async function addTracks(suggestedName, tracks) {
     if (isSessionActive) await endSession();
     let target = findUserPlaylist(addTargetId);
+    const style = findIncluded(addTargetId);
+    if (style) {
+      const current = getIncludedTracks(style);
+      const existing = new Set(current.map(trackKey));
+      await selectPlaylist(style.id);
+      playlist = [
+        ...current,
+        ...tracks.filter((track) => !existing.has(trackKey(track))),
+      ];
+      saveCurrentPlaylist();
+      closeModal();
+      showToast(t("toastPlaylistReady", { name: getPlaylistName(style.id) }), "success");
+      return;
+    }
     if (target) {
       const existing = new Set(target.tracks.map(trackKey));
       target.tracks.push(
@@ -1736,24 +1757,24 @@ document.addEventListener("DOMContentLoaded", async () => {
       });
       return container;
     };
-    fill(
-      "included-playlists",
-      includedStyles.map((style) => ({
+    const container = fill("playlist-options", [
+      ...includedStyles.map((style) => ({
         id: style.id,
         count: getIncludedTracks(style).length,
       })),
-    );
-    const mine = fill(
-      "user-playlists",
-      userPlaylists.map(({ id, tracks }) => ({ id, count: tracks.length })),
-    );
-    // El cassette en blanco suma una playlist propia
-    const blank = makeOption(t("recordMine"), null, t("addPlaylist"), () => openAddModal(null));
-    blank.id = "add-playlist-btn";
-    blank.classList.add("blank");
-    mine.appendChild(blank);
-    document.getElementById("included-section").style.display =
-      includedStyles.length > 0 ? "" : "none";
+      ...userPlaylists.map(({ id, tracks }) => ({ id, count: tracks.length })),
+    ]);
+    // Los cassettes punteados suman una playlist propia
+    const addBlank = (id, label, detailKey, source) => {
+      const blank = makeOption(label, null, t(detailKey), () =>
+        openAddModal(null, source),
+      );
+      blank.id = id;
+      blank.classList.add("blank");
+      container.appendChild(blank);
+    };
+    addBlank("add-playlist-btn", "+ YouTube", "addFromYoutube", "youtube");
+    addBlank("add-files-btn", "+ MP3", "addFromFiles", "files");
   }
 
   // --- Ventana "Agregar playlist" ---
@@ -1781,7 +1802,7 @@ document.addEventListener("DOMContentLoaded", async () => {
   }
 
   function refreshPlaylistTexts() {
-    const isExtending = !!findUserPlaylist(addTargetId);
+    const isExtending = !!getPlaylistName(addTargetId);
     document.getElementById("add-modal-title").textContent = isExtending
       ? t("addSongsTo", { name: getPlaylistName(addTargetId) })
       : t("addPlaylist");
@@ -1834,10 +1855,13 @@ document.addEventListener("DOMContentLoaded", async () => {
   document
     .getElementById("restore-playlist-btn")
     .addEventListener("click", () => {
+      const added = includedEdits[currentPlaylistId]?.agregadas || [];
+      if (added.length > 0 && !confirm(t("confirmRestore"))) return;
       delete includedEdits[currentPlaylistId];
       store("incluidas_editadas", includedEdits);
       playlist = getIncludedTracks(findIncluded(currentPlaylistId));
       updatePlaylistUI();
+      deleteUnusedFiles(added);
     });
 
   // --- Archivos de este dispositivo ---
@@ -1916,12 +1940,13 @@ document.addEventListener("DOMContentLoaded", async () => {
     try {
       const tracks = [];
       await db.mp3Files.each((record) => tracks.push(toDeviceTrack(record)));
-      if (tracks.length === 0) return;
-      userPlaylists.push({
-        id: `u${Date.now()}`,
-        name: t("defaultFilesName"),
-        tracks,
-      });
+      if (tracks.length > 0)
+        userPlaylists.push({
+          id: `u${Date.now()}`,
+          name: t("defaultFilesName"),
+          tracks,
+        });
+      // Se guarda aunque quede vacía: así la migración corre una sola vez
       store("mis_playlists", userPlaylists);
     } catch (error) {
       console.error("[Dispositivo] No se pudieron leer los temas:", error);
@@ -2152,12 +2177,13 @@ document.addEventListener("DOMContentLoaded", async () => {
     editPlaylistBtn.textContent = t(canEdit ? "doneEditing" : "edit");
     setVisible("edit-playlist-btn", !!currentPlaylistId && !isSessionActive);
     setVisible("playlist-edit-actions", canEdit);
-    setVisible("add-songs-btn", isOwn);
+    setVisible("add-songs-btn", !!currentPlaylistId);
     setVisible("rename-playlist-btn", isOwn);
     setVisible("delete-playlist-btn", isOwn);
     setVisible("restore-playlist-btn", !!includedEdits[currentPlaylistId]);
     updatePlaylistStatus();
     updateView();
+    updatePartnerHelper();
     prepareUpcomingStarts();
   }
 
@@ -2181,6 +2207,13 @@ document.addEventListener("DOMContentLoaded", async () => {
     if (sessionDone)
       document.getElementById("done-summary").textContent = t("doneSummary", sessionDone);
     showPlaying(isSessionActive && !isPaused);
+  }
+
+  // Se lee al lado del botón "Con alguien", solo cuando está elegido
+  function updatePartnerHelper() {
+    const helper = document.getElementById("partner-helper");
+    helper.hidden = !sessionConfig.trainWithPartner;
+    helper.textContent = t("partnerHelper", { seconds: sessionConfig.duration });
   }
 
   function showPlaying(playing) {
@@ -3426,11 +3459,13 @@ document.addEventListener("DOMContentLoaded", async () => {
   showBeepLevel();
   duration40Btn.addEventListener("click", () => {
     sessionConfig.duration = 40;
+    updatePartnerHelper();
     duration40Btn.classList.add("active");
     duration60Btn.classList.remove("active");
   });
   duration60Btn.addEventListener("click", () => {
     sessionConfig.duration = 60;
+    updatePartnerHelper();
     duration60Btn.classList.add("active");
     duration40Btn.classList.remove("active");
     console.log("[App Config] Duración cambiada a 60s.");
@@ -3438,11 +3473,13 @@ document.addEventListener("DOMContentLoaded", async () => {
   if (trainPartnerNoBtn && trainPartnerYesBtn) {
     trainPartnerNoBtn.addEventListener("click", () => {
       sessionConfig.trainWithPartner = false;
+      updatePartnerHelper();
       trainPartnerNoBtn.classList.add("active");
       trainPartnerYesBtn.classList.remove("active");
     });
     trainPartnerYesBtn.addEventListener("click", () => {
       sessionConfig.trainWithPartner = true;
+      updatePartnerHelper();
       trainPartnerYesBtn.classList.add("active");
       trainPartnerNoBtn.classList.remove("active");
     });

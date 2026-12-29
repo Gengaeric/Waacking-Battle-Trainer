@@ -7,7 +7,7 @@
     hiphop: "#f0562b",
     house: "#8a63d2",
     electro: "#19a38f",
-    allstyles: "#fdf0cd",
+    allstyles: "#a9adab",
   };
   const COLORES_PROPIOS = ["#5fb3e8", "#f28a6a", "#b9d36b", "#e58fc0", "#c9a36a"];
   const colorDe = (id, posicion = 0) =>

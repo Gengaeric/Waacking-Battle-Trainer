@@ -61,6 +61,7 @@
                             <button id="train-partner-yes" class="config-btn" type="button" data-i18n="trainingPartner">Con alguien</button>
                         </div>
                     </div>
+                    <p id="partner-helper" class="config-helper" hidden></p>
                     <div class="config-group stacked">
                         <span data-i18n="songSegment">Parte del tema</span>
                         <div class="btn-group">
@@ -96,14 +97,16 @@
                                 <button class="config-btn" type="button" data-beep-level="alto" data-i18n="beepHigh">Alto</button>
                             </div>
                         </div>
-                        <p class="config-helper" data-i18n="segmentHelper"></p>
                     </details>
                     <details id="track-list">
                         <summary id="track-list-title"></summary>
-                        <button id="edit-playlist-btn" class="button" type="button" style="display: none;" data-i18n="edit">Editar</button>
+                        <div class="track-actions">
+                            <button id="add-songs-btn" class="button" type="button" data-i18n="addSongs">Agregar canciones</button>
+                            <button id="edit-playlist-btn" class="button" type="button" style="display: none;" data-i18n="edit">Editar</button>
+                        </div>
                         <ul id="playlist-ul"></ul>
                         <div id="playlist-edit-actions" style="display: none;">
-                            <button id="add-songs-btn" class="button" type="button" data-i18n="addSongs">Agregar canciones</button>
+                            <p class="config-helper" data-i18n="editsSaved">Los cambios se guardan solos.</p>
                             <button id="rename-playlist-btn" class="button" type="button" data-i18n="rename">Cambiar nombre</button>
                             <button id="delete-playlist-btn" class="button danger" type="button" data-i18n="deletePlaylist">Borrar playlist</button>
                             <button id="restore-playlist-btn" class="button" type="button" data-i18n="restorePlaylist">Volver a la original</button>
@@ -157,7 +160,7 @@
                      <li data-i18n-html="presentationTransitions"><b>Transiciones de DJ (Fade-In & Out):</b> La música no te sorprende. Sube y baja suavemente al inicio y final de cada round, dándote tiempo para empezar y terminar tu fraseo sin cortes bruscos.</li>
                      <li data-i18n-html="presentationSegments"><b>Entrenamiento por Segmentos:</b> ¿Siempre bailás los mismos 30 segundos de cada tema? Con las opciones de "Principio", "Medio" y "Final", podés forzarte a entrenar con diferentes partes de las canciones.</li>
                      <li data-i18n-html="presentationSmartRandom"><b>Modo Azar:</b> ¿Y si el tema arranca donde no lo esperás? Dejá que la app te sorprenda y animate a entrar en cualquier momento de la canción.</li>
-                    <li data-i18n-html="presentationInstantResponse"><b>Respuesta Instantánea (Modo de entrenamiento):</b> Si elegís “Con alguien”, cada canción suena en dos segmentos seguidos. Después del primer conteo de 5 beeps, la música sigue sin fade-out para que la otra persona responda al instante. Al terminar el segundo segmento, vuelven los beeps, hay fade-out y recién ahí se cambia de tema. Esto recrea la autenticidad de una batalla real.</li>
+                    <li data-i18n-html="presentationInstantResponse"><b>Respuesta instantánea:</b> Si elegís "Con alguien", primero bailás vos. Después del conteo final, el tema sigue sonando sin cortes durante el mismo tiempo, para que la otra persona responda con su entrada, como en una batalla real.</li>
                     <li data-i18n-html="presentationFocus"><b>Claridad de enfoque:</b> En “Solitario”, cada tema se reproduce una sola vez para que puedas concentrarte en tu salida y la musicalidad sin cortes extra.</li>
                      <li data-i18n-html="presentationNoInterruptions"><b>Cero Interrupciones (Pantalla Activa):</b> Al iniciar una sesión, la app evita que la pantalla de tu celular se apague. Tu única misión es bailar, sin tocar nada.</li>
                      <li data-i18n-html="presentationFlow"><b>Flujo Ininterrumpido (Anti-Errores):</b> ¿Un video de YouTube está protegido? La app te avisará con una notificación que no detiene la música y <strong>saltará automáticamente al siguiente tema</strong>. El ritmo nunca para.</li>
@@ -189,12 +192,7 @@
              <button class="close-modal-btn">×</button>
              <div class="modal-content">
                  <h2 data-i18n="chooseCassette">Elegí tu cassette</h2>
-                 <div id="included-section">
-                     <h4 data-i18n="danceStyles">Estilos de baile</h4>
-                     <div id="included-playlists" class="playlist-options"></div>
-                 </div>
-                 <h4 data-i18n="yourPlaylists">Mis playlists</h4>
-                 <div id="user-playlists" class="playlist-options"></div>
+                 <div id="playlist-options" class="playlist-options"></div>
              </div>
          </div>
          <div id="agregar-modal" class="modal hidden">
