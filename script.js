@@ -97,7 +97,7 @@ document.addEventListener("DOMContentLoaded", async () => {
       connectedAs: "Conectado como:",
       disconnect: "Desconectar",
       welcomeTitle: "¡Bienvenidxs!",
-      welcomeText: 'Elegí tu música y empezá a bailar: pegá un link de YouTube o usá los temas que tengas en este dispositivo.',
+      welcomeText: 'Elegí un estilo y empezá a bailar. También podés pegar un link de YouTube o usar tus propios temas.',
       welcomeHint: "Usa los botones de arriba para ver la presentación y el tutorial.",
       configTitle: "Configuración",
       roundDuration: "Duración del Round",
@@ -148,7 +148,7 @@ document.addEventListener("DOMContentLoaded", async () => {
       modalTutorialSubtitle: "¡Bienvenidxs al Trainer!",
       tutorialIntro:
         "Esta app está diseñada para que sus entrenamientos sean fluidos y enfocados. Aquí te explicamos cómo funciona:",
-      tutorialStep1: '<strong>Carga tu Música:</strong> Presioná "Añadir desde YouTube" y pegá el enlace de un video o playlist, o "Añadir desde este dispositivo" para usar tus archivos de audio. Tus archivos quedan guardados solo en tu dispositivo.',
+      tutorialStep1: '<strong>Carga tu Música:</strong> Elegí un estilo en "Música incluida", pegá un link con "Añadir desde YouTube" o usá tus archivos de audio con "Añadir desde este dispositivo". Tus archivos quedan guardados solo en tu dispositivo.',
       tutorialStep3:
         '<strong>Configura tu Sesión y ¡a Bailar!:</strong> En el panel de Configuración, ajusta tu sesión. Cuando esté todo listo, ¡presioná "¡COMENZAR SESIÓN!".',
       tutorialTroubleshoot: "Solución a problemas comunes",
@@ -228,7 +228,8 @@ document.addEventListener("DOMContentLoaded", async () => {
       toastAddSongs: "¡Añade canciones!",
       toastYoutubeWarning: "Aviso: Videos de YouTube podrían ser omitidos.",
       toastNoSongsAvailable: "No hay canciones disponibles en la playlist.",
-      toastYtNotReady: "Reproductor YT no listo. Reintentando...",
+      toastYtNotReady: "Conectando con YouTube...",
+      toastYtUnavailable: "No se pudo conectar con YouTube. Revisá tu conexión o si tenés un bloqueador activo.",
       toastUnsupportedFile: "Tipo de archivo no soportado: {name}",
       toastStartError: "Error iniciando {name}. Saltando...",
       toastMp3NotFound: 'No se encontró "{name}" en este dispositivo. Saltando...',
@@ -289,7 +290,7 @@ document.addEventListener("DOMContentLoaded", async () => {
       connectedAs: "Connected as:",
       disconnect: "Disconnect",
       welcomeTitle: "Welcome!",
-      welcomeText: 'Pick your music and start dancing: paste a YouTube link or use the tracks you have on this device.',
+      welcomeText: 'Pick a style and start dancing. You can also paste a YouTube link or use your own tracks.',
       welcomeHint: "Use the buttons above to view the presentation and guide.",
       configTitle: "Settings",
       roundDuration: "Round Duration",
@@ -340,7 +341,7 @@ document.addEventListener("DOMContentLoaded", async () => {
       modalTutorialSubtitle: "Welcome to the Trainer!",
       tutorialIntro:
         "This app is designed to keep your training smooth and focused. Here’s how it works:",
-      tutorialStep1: '<strong>Load your Music:</strong> Press "Add from YouTube" and paste a video or playlist link, or "Add from this device" to use your own audio files. Your files stay on your device only.',
+      tutorialStep1: '<strong>Load your Music:</strong> Pick a style in "Included music", paste a link with "Add from YouTube" or use your own audio files with "Add from this device". Your files stay on your device only.',
       tutorialStep3:
         '<strong>Configure your session and dance:</strong> In the Settings panel, adjust your session. When everything is ready, press "START SESSION!".',
       tutorialTroubleshoot: "Troubleshooting",
@@ -418,7 +419,8 @@ document.addEventListener("DOMContentLoaded", async () => {
       toastAddSongs: "Add songs!",
       toastYoutubeWarning: "Warning: YouTube videos might be skipped.",
       toastNoSongsAvailable: "No songs available in the playlist.",
-      toastYtNotReady: "YT player not ready. Retrying...",
+      toastYtNotReady: "Connecting to YouTube...",
+      toastYtUnavailable: "Could not connect to YouTube. Check your connection or any active blocker.",
       toastUnsupportedFile: "Unsupported file type: {name}",
       toastStartError: "Error starting {name}. Skipping...",
       toastMp3NotFound: '"{name}" was not found on this device. Skipping...',
@@ -1429,14 +1431,50 @@ document.addEventListener("DOMContentLoaded", async () => {
   // --- Lógica Central de la App (Modificada) ---
   // ================================================
   // --- Lógica Central de la App ---
-  window.onYouTubeIframeAPIReady = function () {
+  function createYoutubePlayer() {
+    if (ytPlayer || !window.YT?.Player) return;
     ytPlayer = new YT.Player("youtube-player", {
       height: "100%",
       width: "100%",
       playerVars: { autoplay: 0, controls: 1, rel: 0, fs: 0, playsinline: 1 },
       events: { onError: onPlayerError, onReady: onPlayerReady },
     });
-  };
+  }
+  window.onYouTubeIframeAPIReady = createYoutubePlayer;
+  // Si YouTube cargó antes que la app, su aviso ya pasó y no se repite
+  createYoutubePlayer();
+
+  // Espera a que YouTube esté listo; si algo falló, lo vuelve a intentar
+  async function waitForYoutube(isCurrent, timeoutMs = 15000) {
+    const startedAt = Date.now();
+    let lastAttempt = startedAt;
+    let hasNotified = false;
+    while (!ytPlayerReady && isCurrent()) {
+      const now = Date.now();
+      if (now - startedAt > timeoutMs) return false;
+      createYoutubePlayer();
+      if (!hasNotified && now - startedAt > 1500) {
+        hasNotified = true;
+        showToast(t("toastYtNotReady"), "info");
+      }
+      if (now - lastAttempt > 5000) {
+        lastAttempt = now;
+        if (ytPlayer) {
+          try {
+            ytPlayer.destroy();
+          } catch (e) {}
+          ytPlayer = null;
+        } else {
+          const script = document.createElement("script");
+          script.src = "https://www.youtube.com/iframe_api";
+          document.head.appendChild(script);
+        }
+      }
+      await new Promise((resolve) => setTimeout(resolve, 100));
+    }
+    return ytPlayerReady;
+  }
+
   function onPlayerReady(event) {
     ytPlayerReady = true;
   }
@@ -1612,9 +1650,13 @@ document.addEventListener("DOMContentLoaded", async () => {
     await prepareForNewPlaylist("incluida");
     playlist.push(
       ...style.temas.map((tema) => ({
-        name: tema.autor ? `${tema.titulo} - ${tema.autor}` : tema.titulo,
-        type: "mp3",
-        url: `musica/${encodeURIComponent(tema.archivo)}`,
+        name: tema.autor ? `${tema.autor} - ${tema.titulo}` : tema.titulo,
+        ...(tema.youtube
+          ? { type: "youtube", id: tema.youtube }
+          : {
+              type: "mp3",
+              url: `musica/${encodeURIComponent(tema.archivo)}`,
+            }),
       })),
     );
     includedStyleSelect.value = styleId;
@@ -1845,7 +1887,7 @@ document.addEventListener("DOMContentLoaded", async () => {
           db.mp3Files.delete(removed.dbKey).catch((err) => console.error(err));
         updatePlaylistUI();
       };
-      if (song.type !== "spotify" && !song.url) {
+      if (song.type !== "spotify" && currentPlaylistSource !== "incluida") {
         const typeSpan = document.createElement("span");
         typeSpan.className = `track-type ${song.type}`;
         typeSpan.textContent = song.type.toUpperCase();
@@ -2096,11 +2138,15 @@ document.addEventListener("DOMContentLoaded", async () => {
       if (song.type === "mp3") {
         await playAudioTrack(song);
       } else if (song.type === "youtube") {
-        if (ytPlayerReady) playYoutube(song);
+        const request = audioRequest;
+        const isCurrent = () => isSessionActive && request === audioRequest;
+        const ready = await waitForYoutube(isCurrent);
+        if (!isCurrent()) return;
+        if (ready) playYoutube(song);
         else {
-          showToast(t("toastYtNotReady"), "info");
-          setTimeout(() => playTrack(index), 1000);
-        } // Reintentar si YT no está listo
+          showToast(t("toastYtUnavailable"), "error");
+          await endSession();
+        }
       } else if (song.type === "spotify") {
         // <--- AÑADIR ESTE CASO
         console.log("[App Logic] Llamando a playSpotifyTrack...");
@@ -3284,18 +3330,4 @@ document.addEventListener("DOMContentLoaded", async () => {
   }
   // --- FIN INICIALIZACIÓN SPOTIFY ---
   initializeApp(); // PASO XI, PEGAR EN LINEA ANTERIOR
-  // TEMPORAL: temas de YouTube solo en el link de prueba. QUITAR ANTES DE PUBLICAR.
-  if (window.location.hostname.startsWith("deploy-preview-")) {
-    playlistsBySource.youtube.push(
-      ...[
-        ["xWLAY107l8A", "Chic - Le Freak"],
-        ["PP_JBPGkd-Y", "Chic - Good Times"],
-        ["OMbty5vEBGU", "Evelyn Champagne King - Shame"],
-      ].map(([id, name]) => ({ id, name, type: "youtube" })),
-    );
-    if (currentPlaylistSource === "youtube") {
-      await loadIncludedCatalog();
-      if (includedStyles.length > 0) await loadIncludedStyle(includedStyles[0].id);
-    }
-  }
 });

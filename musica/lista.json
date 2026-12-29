@@ -2,18 +2,77 @@
   "estilos": [
     {
       "id": "disco",
-      "nombre": { "es": "Disco (prueba)", "en": "Disco (test)" },
+      "nombre": { "es": "Disco", "en": "Disco" },
       "temas": [
-        { "archivo": "prueba-disco-1.mp3", "titulo": "Disco de prueba 1" },
-        { "archivo": "prueba-disco-2.mp3", "titulo": "Disco de prueba 2" }
+        { "youtube": "aXgSHL7efKg", "autor": "Chic", "titulo": "Le Freak" },
+        { "youtube": "OMbty5vEBGU", "autor": "Evelyn \"Champagne\" King", "titulo": "Shame" },
+        { "youtube": "fI569nw0YUQ", "autor": "Cheryl Lynn", "titulo": "Got To Be Real" },
+        { "youtube": "oG2ixYJ79iE", "autor": "Sylvester", "titulo": "You Make Me Feel" },
+        { "youtube": "PP_JBPGkd-Y", "autor": "Chic", "titulo": "Good Times" },
+        { "youtube": "god7hAPv8f0", "autor": "Earth, Wind & Fire", "titulo": "Boogie Wonderland" },
+        { "youtube": "CCSvNZWpXaM", "autor": "Gloria Gaynor", "titulo": "Never Can Say Goodbye" },
+        { "youtube": "DVDCNmdi7QI", "autor": "Chaka Khan", "titulo": "I'm Every Woman" },
+        { "youtube": "aKmJxpKKvYM", "autor": "Chic", "titulo": "Everybody Dance" },
+        { "youtube": "r1UkZLT20TI", "autor": "Anita Ward", "titulo": "Ring My Bell" },
+        { "youtube": "A8xv1MXrwNc", "autor": "Donna Summer", "titulo": "Last Dance" },
+        { "youtube": "rcrvVuaQtgw", "autor": "Sister Sledge", "titulo": "We Are Family" },
+        { "youtube": "Gs069dndIYk", "autor": "Earth, Wind & Fire", "titulo": "September" },
+        { "youtube": "iQEpTa3VqLU", "autor": "Boney M.", "titulo": "Daddy Cool" },
+        { "youtube": "WxXQaShX1ik", "autor": "Lipps, Inc.", "titulo": "Funkytown" },
+        { "youtube": "1pVv6xuGvyY", "autor": "Cerrone", "titulo": "Supernature" }
+      ]
+    },
+    {
+      "id": "funk",
+      "nombre": { "es": "Funk", "en": "Funk" },
+      "temas": [
+        { "youtube": "iSLwVaebsJg", "autor": "James Brown", "titulo": "I Got You" },
+        { "youtube": "X1ijvN7ADt4", "autor": "Zapp", "titulo": "More Bounce To The Ounce" },
+        { "youtube": "ftdZ363R9kQ", "autor": "Stevie Wonder", "titulo": "Superstition" },
+        { "youtube": "1dNIQVYGXbM", "autor": "Rick James", "titulo": "Give It To Me Baby" },
+        { "youtube": "3HU-KdHmYeA", "autor": "Parliament", "titulo": "Give Up The Funk" },
+        { "youtube": "17lkdqoLt44", "autor": "The Gap Band", "titulo": "You Dropped A Bomb On Me" },
+        { "youtube": "2xJWQPdG7jE", "autor": "Kool & The Gang", "titulo": "Get Down On It" },
+        { "youtube": "MZjAantupsA", "autor": "Cameo", "titulo": "Word Up" },
+        { "youtube": "XV9a3tUPqTo", "autor": "James Brown", "titulo": "Super Bad" },
+        { "youtube": "rrBx6mAWYPU", "autor": "Commodores", "titulo": "Brick House" },
+        { "youtube": "OPf0YbXqDm0", "autor": "Bruno Mars", "titulo": "Uptown Funk" },
+        { "youtube": "1cBZcpSeiFc", "autor": "James Brown", "titulo": "The Payback" }
       ]
     },
     {
       "id": "hiphop",
-      "nombre": { "es": "Hip hop (prueba)", "en": "Hip hop (test)" },
+      "nombre": { "es": "Hip hop", "en": "Hip hop" },
       "temas": [
-        { "archivo": "prueba-hiphop-1.mp3", "titulo": "Hip hop de prueba 1" },
-        { "archivo": "prueba-hiphop-2.mp3", "titulo": "Hip hop de prueba 2" }
+        { "youtube": "l-O5IHVhWj0", "autor": "Run-DMC", "titulo": "It's Tricky" },
+        { "youtube": "phOW-CZJWT0", "autor": "Rob Base & DJ EZ Rock", "titulo": "It Takes Two" },
+        { "youtube": "T6QKqFPRZSA", "autor": "Lauryn Hill", "titulo": "Doo Wop" },
+        { "youtube": "NKXMZlw_efM", "autor": "A Tribe Called Quest", "titulo": "Award Tour" },
+        { "youtube": "PWgvGjAhvIw", "autor": "Outkast", "titulo": "Hey Ya" },
+        { "youtube": "8lBsZj1mhw8", "autor": "DJ Kool", "titulo": "Let Me Clear My Throat" },
+        { "youtube": "TLGWQfK-6DY", "autor": "Run-DMC", "titulo": "It's Like That" },
+        { "youtube": "MYxAiK6VnXw", "autor": "Outkast", "titulo": "Ms Jackson" },
+        { "youtube": "tPB84Plv8tc", "autor": "Kris Kross", "titulo": "Jump" }
+      ]
+    },
+    {
+      "id": "house",
+      "nombre": { "es": "House", "en": "House" },
+      "temas": [
+        { "youtube": "Ps2Jc28tQrw", "autor": "Robin S", "titulo": "Show Me Love" },
+        { "youtube": "FQlAEiCb8m0", "autor": "Stardust", "titulo": "Music Sounds Better With You" },
+        { "youtube": "_KztNIg4cvE", "autor": "Crystal Waters", "titulo": "Gypsy Woman" },
+        { "youtube": "IIqH30bJj-o", "autor": "Inner City", "titulo": "Good Life" },
+        { "youtube": "xk8mm1Qmt-Y", "autor": "CeCe Peniston", "titulo": "Finally" },
+        { "youtube": "9EcjWd-O4jI", "autor": "Technotronic", "titulo": "Pump Up The Jam" },
+        { "youtube": "mMfxI3r_LyA", "autor": "Modjo", "titulo": "Lady" },
+        { "youtube": "zQX2q6WCrbE", "autor": "Crystal Waters", "titulo": "100% Pure Love" },
+        { "youtube": "etviGf1uWlg", "autor": "Deee-Lite", "titulo": "Groove Is In The Heart" },
+        { "youtube": "GuJQSAiODqI", "autor": "Madonna", "titulo": "Vogue" },
+        { "youtube": "18N2k1TBBRE", "autor": "Black Box", "titulo": "Everybody Everybody" },
+        { "youtube": "JYIaWeVL1JM", "autor": "Snap!", "titulo": "Rhythm Is A Dancer" },
+        { "youtube": "LaTGrV58wec", "autor": "C+C Music Factory", "titulo": "Gonna Make You Sweat" },
+        { "youtube": "Q4sPkS8b62Q", "autor": "Everything But The Girl", "titulo": "Missing" }
       ]
     }
   ]
