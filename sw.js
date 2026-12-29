@@ -1,5 +1,5 @@
 // ##### INICIO DEL CÓDIGO PARA sw.js (v47 - Reproducción Spotify) #####
-const CACHE_NAME = 'waacking-trainer-v56'; // Nueva versión
+const CACHE_NAME = 'waacking-trainer-v57'; // Nueva versión
 const MUSIC_CACHE = 'musica-incluida'; // La maneja script.js; se conserva al actualizar
 const urlsToCache = [
   './',
@@ -21,7 +21,8 @@ const urlsToCache = [
   './sounds/beep_sporty_long_bajo.mp3',
   'https://unpkg.com/dexie@3/dist/dexie.js', // Dependencia Dexie
   './images/icon-192x192.png',
-  './images/icon-512x512.png'
+  './images/icon-512x512.png',
+  './images/logo.svg'
   // No cacheamos API de YT ni SDK de Spotify
 ];
 
