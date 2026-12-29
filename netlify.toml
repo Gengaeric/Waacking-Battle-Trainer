@@ -1,0 +1,6 @@
+# La app no necesita compilarse; esto es solo para el servicio de notificaciones
+[build.environment]
+  NODE_VERSION = "22"
+
+[functions]
+  node_bundler = "esbuild"

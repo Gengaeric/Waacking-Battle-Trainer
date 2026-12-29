@@ -1,5 +1,5 @@
 // ##### INICIO DEL CÓDIGO PARA sw.js (v47 - Reproducción Spotify) #####
-const CACHE_NAME = 'waacking-trainer-v59'; // Nueva versión
+const CACHE_NAME = 'waacking-trainer-v61'; // Nueva versión
 const MUSIC_CACHE = 'musica-incluida'; // La maneja script.js; se conserva al actualizar
 const urlsToCache = [
   './',
@@ -7,6 +7,7 @@ const urlsToCache = [
   './style.css',
   './azar.js',
   './cassette.js',
+  './avisos.js',
   './fonts/barlow-500.woff2',
   './fonts/barlow-600.woff2',
   './fonts/barlow-condensed-700.woff2',
@@ -38,7 +39,7 @@ self.addEventListener('install', event => {
         console.log('[SW v47] Cache abierta, añadiendo URLs base...');
         return cache.addAll(urlsToCache); // Descargar y guardar todos los archivos listados en urlsToCache.
       })
-      .catch(err => console.error('[SW v47] Fallo al añadir URLs a caché durante install:', err)) // Manejar errores si falla la descarga/guardado.
+      // Si algo no se descarga, la instalación falla y sigue la versión anterior, entera
   );
 });
 
@@ -71,7 +72,8 @@ self.addEventListener('activate', event => {
 self.addEventListener('fetch', event => {
   // Solo interceptar peticiones GET (no POST, PUT, etc.)
   // La música incluida va directo: el navegador la pide por partes
-  if (event.request.method === 'GET' && !new URL(event.request.url).pathname.includes('/musica/')) {
+  // y las notificaciones (/api/) necesitan la respuesta del momento
+  if (event.request.method === 'GET' && !/\/(musica|api)\//.test(new URL(event.request.url).pathname)) {
     // respondWith() intercepta la petición y nos permite devolver nuestra propia respuesta.
     event.respondWith(
       caches.match(event.request) // Buscar si el recurso solicitado ya está en nuestra caché.
@@ -92,5 +94,36 @@ self.addEventListener('fetch', event => {
         })
     );
   }
+});
+
+// --- Notificaciones ---
+self.addEventListener('push', event => {
+  let aviso = {};
+  try {
+    aviso = event.data.json();
+  } catch (err) {
+    console.warn('[SW] Aviso sin datos:', err);
+  }
+  event.waitUntil(
+    self.registration.showNotification(aviso.title || 'Battle Trainer', {
+      body: aviso.body || '',
+      icon: './images/icon-192x192.png',
+      badge: './images/aviso.png',
+      tag: 'battle-trainer', // La nueva reemplaza a la anterior: nunca se acumulan
+      renotify: true,
+      data: { url: aviso.url || '/' }
+    })
+  );
+});
+self.addEventListener('notificationclick', event => {
+  event.notification.close();
+  const { url } = event.notification.data;
+  event.waitUntil(
+    self.clients.matchAll({ type: 'window', includeUncontrolled: true }).then(async abiertas => {
+      if (abiertas.length === 0) return self.clients.openWindow(url);
+      const ventana = await abiertas[0].focus();
+      ventana.postMessage({ aviso: url });
+    })
+  );
 });
 // ##### FIN DEL CÓDIGO PARA sw.js (v42 - Reproducción Spotify) #####

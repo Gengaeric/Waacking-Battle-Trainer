@@ -46,6 +46,30 @@ document.addEventListener("DOMContentLoaded", async () => {
 
   const translations = {
     es: {
+      avisos: 'Notificaciones',
+      avisosTitulo: 'Elegí tu momento',
+      avisosTexto: 'Decidí tranqui qué día y a qué hora querés entrenar. Yo te recuerdo. Así, cuando llegue la fiaca, la decisión ya está tomada.',
+      avisosHora: 'Hora',
+      avisosIdeas: 'Ideas y desafíos',
+      avisosIdeasVarias: 'Dos o tres por semana. Si elegís tus días, baja a una.',
+      avisosIdeasUna: 'Una por semana, además de tus días.',
+      avisosActivar: 'Activar notificaciones',
+      avisosPrivacidad: 'Guardo solo tus días, tu horario y una dirección para poder avisarte. También cuento cuántas sesiones se entrenan, sin nombres.',
+      avisosProbar: 'Mandame una de prueba',
+      avisosApagar: 'Apagar todas',
+      avisosBloqueadas: 'Las notificaciones están bloqueadas para Battle Trainer. Permitilas en los ajustes del celular o del navegador y volvé a abrir la app.',
+      avisosIphone: 'En iPhone, las notificaciones llegan solo con la app instalada. Instalala, abrila desde su ícono y volvé a entrar acá.',
+      avisosNavegador: 'Este navegador no permite notificaciones. Abrí la app en Chrome o instalala.',
+      avisosListo: '¡Listo! Te mandé una de prueba.',
+      avisosGuardado: 'Guardado.',
+      avisosApagados: 'Notificaciones apagadas.',
+      avisosError: 'No se pudo. Revisá tu conexión y probá de nuevo.',
+      avisosOferta: 'Elegí cuándo entrenar la próxima',
+      planNote: 'Te preparé {count} temas: unos {minutes} minutos.',
+      planRounds: 'Te preparé 3 rounds para entrar en calor.',
+      planNoGap: 'Te preparé una sesión sin pausas.',
+      planFull: 'Hacerla completa',
+      tutorialStep6: '<strong>Elegí tu momento:</strong> en el menú, "Notificaciones" te deja decidir qué días y a qué hora querés que te recuerde entrenar. También llegan ideas y desafíos, y los podés apagar.',
       macFile: 'Archivo',
       macDock: 'Agregar al Dock',
       installBubble: '¡Instalame!',
@@ -290,6 +314,30 @@ document.addEventListener("DOMContentLoaded", async () => {
         "El link no parece ser una playlist de Spotify válida.",
     },
     en: {
+      avisos: 'Notifications',
+      avisosTitulo: 'Choose your time',
+      avisosTexto: 'Take a moment to decide which day and time you want to train. I\'ll remind you. That way, when laziness shows up, the decision is already made.',
+      avisosHora: 'Time',
+      avisosIdeas: 'Ideas and challenges',
+      avisosIdeasVarias: 'Two or three a week. If you choose your days, just one.',
+      avisosIdeasUna: 'One a week, on top of your days.',
+      avisosActivar: 'Turn on notifications',
+      avisosPrivacidad: 'I only keep your days, your time and an address to notify you. I also count how many sessions are trained, without names.',
+      avisosProbar: 'Send me a test',
+      avisosApagar: 'Turn all off',
+      avisosBloqueadas: 'Notifications are blocked for Battle Trainer. Allow them in your phone or browser settings and open the app again.',
+      avisosIphone: 'On iPhone, notifications only arrive with the app installed. Install it, open it from its icon and come back here.',
+      avisosNavegador: 'This browser does not allow notifications. Open the app in Chrome or install it.',
+      avisosListo: 'All set! I sent you a test one.',
+      avisosGuardado: 'Saved.',
+      avisosApagados: 'Notifications are off.',
+      avisosError: 'That did not work. Check your connection and try again.',
+      avisosOferta: 'Choose when to train next',
+      planNote: 'I prepared {count} songs for you: about {minutes} minutes.',
+      planRounds: 'I prepared 3 rounds for you to warm up.',
+      planNoGap: 'I prepared a session with no breaks for you.',
+      planFull: 'Do all of it',
+      tutorialStep6: '<strong>Choose your time:</strong> in the menu, "Notifications" lets you decide the days and time you want a reminder to train. You also get ideas and challenges, and you can turn them off.',
       macFile: 'File',
       macDock: 'Add to Dock',
       installBubble: 'Install me!',
@@ -575,7 +623,9 @@ document.addEventListener("DOMContentLoaded", async () => {
     refreshPlaylistTexts();
     updatePlaylistUI();
     updatePlaylistStatus();
+    if (avisosStarted) window.Avisos.sincronizar();
   };
+  let avisosStarted = false;
 
   // --- Variables de Estado ---
   function readStored(key, fallback) {
@@ -666,8 +716,35 @@ document.addEventListener("DOMContentLoaded", async () => {
     return plannedOrder.indexes;
   }
 
+  // Una sesión más corta, preparada por una notificación: { minutes } o { tracks }
+  let sessionPlan = null;
+  function getSessionTrackCount() {
+    if (!sessionPlan) return playlist.length;
+    const seconds = getRequiredPlaybackDuration() + getGapSeconds();
+    const tracks =
+      sessionPlan.tracks ||
+      (sessionPlan.minutes && Math.ceil((sessionPlan.minutes * 60) / seconds)) ||
+      Infinity;
+    return Math.min(tracks, playlist.length);
+  }
+  function updatePlanNote() {
+    const count = getSessionTrackCount();
+    const seconds = getRequiredPlaybackDuration() + getGapSeconds();
+    document.getElementById("plan-note").hidden = !sessionPlan;
+    if (sessionPlan)
+      document.getElementById("plan-note-text").textContent = t(sessionPlan.note, {
+        count,
+        minutes: Math.max(1, Math.round((count * seconds) / 60)),
+      });
+    document.getElementById("plan-full-btn").hidden = count === playlist.length;
+  }
+  document.getElementById("plan-full-btn").addEventListener("click", () => {
+    sessionPlan = null;
+    updatePlanNote();
+  });
+
   function createPlaybackOrder() {
-    playbackOrder = getPlannedOrder();
+    playbackOrder = getPlannedOrder().slice(0, getSessionTrackCount());
     plannedOrder = null; // La próxima sesión se sortea de nuevo
   }
 
@@ -2275,9 +2352,9 @@ document.addEventListener("DOMContentLoaded", async () => {
   }
   function updatePlaylistStatus() {
     if (!playlistProgress) return;
-    const total = playlist.length;
+    const total = isSessionActive ? playbackOrder.length : playlist.length;
     let playedCount = 0;
-    if (isSessionActive && total > 0 && playbackOrder.length === total) {
+    if (isSessionActive && total > 0) {
       playedCount = Math.min(Math.max(currentOrderPosition + 1, 0), total);
     }
     playlistProgress.textContent = `${playedCount}/${total}`;
@@ -2371,6 +2448,7 @@ document.addEventListener("DOMContentLoaded", async () => {
     const helper = document.getElementById("partner-helper");
     helper.hidden = !sessionConfig.trainWithPartner;
     helper.textContent = t("partnerHelper", { seconds: sessionConfig.duration });
+    updatePlanNote();
   }
 
   function showPlaying(playing) {
@@ -3398,13 +3476,21 @@ document.addEventListener("DOMContentLoaded", async () => {
     }
     isSessionActive = false;
     isPaused = true;
+    const trackCount = playbackOrder.length;
     playbackOrder = [];
     currentOrderPosition = 0;
     partnerSegmentIndex = 0;
     currentRoundOptions = null;
     stopSessionTimer();
-    if (completed)
-      sessionDone = { count: playlist.length, time: formatSessionTime(sessionElapsedMs) };
+    if (completed) {
+      sessionDone = { count: trackCount, time: formatSessionTime(sessionElapsedMs) };
+      store("estilos_entrenados", {
+        ...readStored("estilos_entrenados", {}),
+        [currentPlaylistId]: Date.now(),
+      });
+      // De las playlists propias no se manda nada: cuentan como "otro"
+      window.Avisos.contarSesion(findIncluded(currentPlaylistId)?.id || "otro");
+    }
 
     if (wakeLock) {
       try {
@@ -3704,6 +3790,7 @@ document.addEventListener("DOMContentLoaded", async () => {
       const value = getGapSeconds() + Number(btn.dataset.gap);
       sessionConfig.gap = Math.min(10, Math.max(0, value));
       gapInput.value = sessionConfig.gap;
+      updatePlanNote();
     }),
   );
   document
@@ -3711,7 +3798,10 @@ document.addEventListener("DOMContentLoaded", async () => {
     .addEventListener("click", () => startSessionBtn.click());
   gapInput.addEventListener(
     "change",
-    (e) => (sessionConfig.gap = parseInt(e.target.value, 10)),
+    (e) => {
+      sessionConfig.gap = parseInt(e.target.value, 10);
+      updatePlanNote();
+    },
   );
 
   let draggedItem = null;
@@ -3759,4 +3849,56 @@ document.addEventListener("DOMContentLoaded", async () => {
   }
   // --- FIN INICIALIZACIÓN SPOTIFY ---
   initializeApp(); // PASO XI, PEGAR EN LINEA ANTERIOR
+
+  // --- Notificaciones: qué queda listo al tocar cada una ---
+  async function prepareFromNotice(notice, styleId) {
+    await playlistsReady;
+    if (isSessionActive) return; // Nunca corta una sesión en curso
+    const styles = includedStyles.filter((style) => style.id !== "allstyles");
+    const pickRandom = (list) => list[Math.floor(Math.random() * list.length)]?.id;
+    const trained = readStored("estilos_entrenados", {});
+    const oldest = Math.min(...styles.map((style) => trained[style.id] || 0));
+    const last = readStored("playlist_elegida", null);
+    const usual = getPlaylistName(last) ? last : pickRandom(styles);
+    const short = { minutes: 10, note: "planNote" };
+    const options = {
+      momento: { id: usual },
+      rapida: { id: usual, plan: short },
+      sorpresa: { id: pickRandom(styles), plan: short },
+      abandonado: {
+        id: pickRandom(styles.filter((style) => (trained[style.id] || 0) === oldest)),
+        plan: short,
+      },
+      estilo: { id: findIncluded(styleId)?.id || usual, plan: short },
+      calentar: { id: usual, plan: { tracks: 3, note: "planRounds" } },
+      sinpausas: { id: usual, plan: { note: "planNoGap" }, gap: 0 },
+      crew: { id: usual, partner: true },
+      mejor: { plan: short }, // Elige la persona
+      entera: {},
+    }[notice];
+    if (!options) return;
+    sessionPlan = options.plan || null;
+    if (sessionPlan) orderRandomBtn.click();
+    if (options.gap !== undefined) {
+      sessionConfig.gap = options.gap;
+      gapInput.value = options.gap;
+    }
+    if (options.partner) trainPartnerYesBtn.click();
+    closeModal();
+    if (options.id) await selectPlaylist(options.id);
+    else {
+      renderPlaylistChooser();
+      openModal("elegir-modal");
+    }
+  }
+  window.Avisos.iniciar({
+    t,
+    idioma: () => currentLang,
+    avisar: showToast,
+    abrirVentana: openModal,
+    instalada: isInstalled,
+    instalar: installApp,
+    preparar: prepareFromNotice,
+  });
+  avisosStarted = true;
 });
