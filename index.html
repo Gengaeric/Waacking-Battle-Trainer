@@ -73,6 +73,7 @@
                             <button class="config-btn" type="button" data-segment="azar" data-i18n="segmentRandom">Azar</button>
                         </div>
                     </div>
+                    <p id="plan-note" hidden><span id="plan-note-text"></span> <button id="plan-full-btn" class="link" type="button" data-i18n="planFull">Hacerla completa</button></p>
                     <button id="start-session-btn" class="action" type="button" data-i18n="startSession">Comenzar sesión</button>
                     <details id="more-options">
                         <summary data-i18n="moreOptions">Más opciones</summary>
@@ -128,6 +129,7 @@
                     <p id="done-summary"></p>
                     <button id="again-btn" class="action" type="button" data-i18n="again">Otra vuelta</button>
                     <button class="button choose-playlist" type="button" data-i18n="changeCassette">Cambiar cassette</button>
+                    <button id="avisos-oferta" class="link" type="button" data-avisos data-i18n="avisosOferta">Elegí cuándo entrenar la próxima</button>
                 </section>
             </main>
         </div>
@@ -139,6 +141,7 @@
              <div class="modal-content menu-list">
                  <h2 data-i18n="menu">Menú</h2>
                  <button id="install-btn" class="install-menu-btn" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3V14M7 10L12 15L17 10M4 20H20"/></svg><span data-i18n="installApp">Instalar Battle Trainer</span></button>
+                 <button class="button" type="button" data-avisos data-i18n="avisos">Notificaciones</button>
                  <button class="button" type="button" data-modal="tutorial-modal" data-i18n="infoTutorial">Tutorial de uso</button>
                  <button class="button" type="button" data-modal="presentacion-modal" data-i18n="infoPresentation">Presentación</button>
                  <button class="button" type="button" data-modal="contacto-modal" data-i18n="infoContact">Contacto</button>
@@ -147,6 +150,29 @@
                      <button class="language-btn config-btn" type="button" data-lang="en">English</button>
                  </div>
                  <button id="restart-app-btn" class="link" type="button" data-i18n="restartApp">Reiniciar</button>
+             </div>
+         </div>
+         <div id="avisos-modal" class="modal hidden">
+             <button class="close-modal-btn">×</button>
+             <div class="modal-content">
+                 <h2 data-i18n="avisosTitulo">Elegí tu momento</h2>
+                 <p data-i18n="avisosTexto"></p>
+                 <div id="avisos-instalar" hidden>
+                     <p id="avisos-instalar-texto" class="avisos-nota"></p>
+                     <button id="avisos-instalar-btn" class="button" type="button" data-i18n="installApp">Instalar Battle Trainer</button>
+                 </div>
+                 <p id="avisos-bloqueadas" class="avisos-nota" data-i18n="avisosBloqueadas" hidden></p>
+                 <div id="avisos-opciones">
+                     <div id="avisos-dias" class="btn-group"><button class="config-btn" type="button" data-dia="1"></button><button class="config-btn" type="button" data-dia="2"></button><button class="config-btn" type="button" data-dia="3"></button><button class="config-btn" type="button" data-dia="4"></button><button class="config-btn" type="button" data-dia="5"></button><button class="config-btn" type="button" data-dia="6"></button><button class="config-btn" type="button" data-dia="0"></button></div>
+                     <label class="avisos-fila"><span data-i18n="avisosHora">Hora</span><select id="avisos-hora"></select></label>
+                     <label class="avisos-fila"><span><b data-i18n="avisosIdeas">Ideas y desafíos</b><small id="avisos-ideas-texto"></small></span><input type="checkbox" id="avisos-ideas" role="switch"></label>
+                     <button id="avisos-activar" class="button" type="button" data-i18n="avisosActivar">Activar notificaciones</button>
+                     <div id="avisos-activos" hidden>
+                         <button id="avisos-probar" class="link" type="button" data-i18n="avisosProbar">Mandame una de prueba</button>
+                         <button id="avisos-apagar" class="link" type="button" data-i18n="avisosApagar">Apagar todas</button>
+                     </div>
+                     <p class="config-helper" data-i18n="avisosPrivacidad"></p>
+                 </div>
              </div>
          </div>
          <div id="instalar-modal" class="modal hidden">
@@ -225,6 +251,7 @@
                      <li data-i18n-html="tutorialStep3"></li>
                      <li data-i18n-html="tutorialStep4"></li>
                      <li data-i18n-html="tutorialStep5"></li>
+                     <li data-i18n-html="tutorialStep6"></li>
                  </ol>
                  <hr>
                  <h4 data-i18n="tutorialTroubleshoot">Solución a problemas comunes</h4>
@@ -330,6 +357,7 @@
     <script src="https://www.youtube.com/iframe_api"></script>
     <script src="azar.js"></script>
     <script src="cassette.js"></script>
+    <script src="avisos.js"></script>
     <script src="script.js"></script> <script src="https://sdk.scdn.co/spotify-player.js"></script>
 
     <script>

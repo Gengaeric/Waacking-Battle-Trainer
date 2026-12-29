@@ -164,6 +164,21 @@ details .config-group, details .config-helper { margin-bottom: 10px; }
 [data-view="empty"] .boombox:has(#install-bubble:not([hidden])) { margin-top: 88px; }
 .install-picture { display: block; width: 100%; margin: 14px 0; font: 600 20px "Barlow", Arial, sans-serif; }
 #install-done-btn { display: block; margin: 8px auto 0; }
+/* Notificaciones */
+.modal #avisos-dias { margin: 16px 0 6px; }
+#avisos-dias .config-btn { flex: 1 1 0; min-height: 50px; padding: 0; font: 800 23px/1 var(--display); }
+.avisos-fila { display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 62px; border-bottom: 2px solid var(--edge); }
+.avisos-fila b, .avisos-fila small { display: block; }
+.avisos-fila small { font-size: 15px; font-weight: 500; line-height: 1.3; }
+.avisos-fila select { min-height: 46px; padding: 4px 12px; background: #fff; color: var(--ink); border: 2px solid var(--ink); border-radius: 3px; font: 600 18px "Barlow", Arial, sans-serif; }
+.modal #avisos-ideas { flex: none; -webkit-appearance: none; appearance: none; width: 58px; height: 32px; padding: 0; border-radius: 16px; background: radial-gradient(circle at 14px 50%, var(--ink) 9px, transparent 10px) #fff; cursor: pointer; }
+.modal #avisos-ideas:checked { background: radial-gradient(circle at 40px 50%, var(--ink) 9px, transparent 10px) var(--yellow); }
+.modal #avisos-activar { margin: 18px 0 12px; background: var(--orange); color: var(--ink); min-height: 56px; font: italic 800 25px/1 var(--display); }
+#avisos-activos { display: flex; flex-wrap: wrap; justify-content: space-between; column-gap: 16px; margin: 8px 0; }
+.avisos-nota { font-weight: 600; }
+#plan-note { font-weight: 600; }
+#plan-full-btn { padding: 0; }
+#avisos-oferta { align-self: center; }
 .modal .install-steps { list-style: none; padding: 0; margin: 20px 0; display: grid; gap: 14px; }
 .install-steps li { display: grid; grid-template-columns: 64px 1fr; gap: 14px; align-items: center; margin: 0; }
 .install-steps svg, .install-steps img { width: 64px; height: 64px; border-radius: 12px; }
