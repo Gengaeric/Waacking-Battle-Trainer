@@ -46,18 +46,29 @@ document.addEventListener("DOMContentLoaded", async () => {
 
   const translations = {
     es: {
-      installApp: 'Instalar app',
-      installIntro: 'Queda con su ícono en tu pantalla de inicio y se abre a pantalla completa, como cualquier app.',
+      macFile: 'Archivo',
+      macDock: 'Agregar al Dock',
+      installBubble: '¡Instalame!',
+      installIntroDesktop: 'Vas a tener Battle Trainer como un programa más de tu computadora: con su ícono y en su propia ventana.',
+      installChrome1: 'Mirá arriba de todo, donde está la dirección de la página. A la derecha hay un dibujito de <strong>una pantalla con una flecha</strong>. Tocalo.',
+      installEdge1: 'Mirá arriba de todo, donde está la dirección de la página. A la derecha hay un dibujito de <strong>tres cuadraditos y un signo más</strong>. Tocalo.',
+      installDesktop2: 'Se abre un cartelito: tocá <strong>Instalar</strong>. ¡Listo!',
+      installDesktopHint: '¿No ves el dibujito? Fijate que no estés en una ventana de incógnito. Si ya la instalaste, tampoco aparece.',
+      installSafari1: 'Arriba de todo en la pantalla, tocá <strong>Archivo</strong>.',
+      installSafari2: 'Elegí <strong>Agregar al Dock</strong> y después <strong>Agregar</strong>. ¡Listo!',
+      installOther: 'Lo más simple es instalarla desde Chrome o Edge. Abrí esta misma página ahí y volvé a tocar este botón.',
+      installDone: 'Ya la instalé',
+      installApp: 'Instalar Battle Trainer',
+      installIntro: 'Vas a tener el cassette con el rayo en tu pantalla de inicio y se abre a pantalla completa, sin pasar por el navegador.',
       installIos1: 'Tocá <strong>Compartir</strong>, en la barra del navegador. Si no lo ves, está adentro de los tres puntos.',
       installIos2: 'Bajá por la lista y elegí <strong>Agregar a inicio</strong>.',
-      installIos3: 'Tocá <strong>Agregar</strong>. Listo: buscá el cassette con el rayo entre tus apps.',
+      installIos3: 'Tocá <strong>Agregar</strong>, arriba a la derecha. ¡Listo!',
       installAndroid1: 'Abrí el menú del navegador, el de los <strong>tres puntos</strong>.',
       installAndroid2: 'Elegí <strong>Instalar app</strong> o <strong>Agregar a la pantalla principal</strong>, y confirmá.',
-      installDesktop: 'En la computadora, abrí esta página en Chrome o Edge y tocá el ícono de instalar, a la derecha de la dirección. En Safari de Mac está en Archivo, "Agregar al Dock".',
-      installInApp: 'Estás viendo la app adentro de otra, como Instagram, y desde acá no se puede instalar. Tocá los tres puntos de arriba, elegí abrir en el navegador y volvé a entrar a este menú.',
+      installInApp: 'Estás adentro de otra app, como Instagram, y desde acá no se puede instalar. Tocá los tres puntos de arriba, elegí abrir en el navegador y volvé a tocar este botón.',
       installOwnMusic: 'La app instalada en iPhone empieza de cero: las playlists que armaste en el navegador quedan en el navegador.',
       toastInstalled: 'App instalada. Buscala en tu pantalla de inicio.',
-      tutorialStep5: '<strong>Instalala en tu celular:</strong> en el menú, tocá "Instalar app". Queda en tu pantalla de inicio y se abre a pantalla completa.',
+      tutorialStep5: '<strong>Instalala:</strong> en el menú, tocá "Instalar Battle Trainer". Vas a tenerla con su propio ícono, en el celular o en la computadora.',
       youtubeUrlSongs: 'Link de un video o una playlist de YouTube',
       addTitleYoutube: 'Agregar playlist de YouTube',
       addTitleFiles: 'Agregar archivos MP3',
@@ -154,7 +165,7 @@ document.addEventListener("DOMContentLoaded", async () => {
       trainingMode: 'Modo',
       trainingSolo: "Solitario",
       trainingPartner: "Con alguien",
-      restartApp: "Reiniciar app",
+      restartApp: 'Reiniciar',
       songSegment: 'Parte del tema',
       segmentStart: "Principio",
       segmentMiddle: "Medio",
@@ -279,18 +290,29 @@ document.addEventListener("DOMContentLoaded", async () => {
         "El link no parece ser una playlist de Spotify válida.",
     },
     en: {
-      installApp: 'Install app',
-      installIntro: 'It gets its own icon on your home screen and opens full screen, like any other app.',
+      macFile: 'File',
+      macDock: 'Add to Dock',
+      installBubble: 'Install me!',
+      installIntroDesktop: 'Battle Trainer becomes one more program on your computer, with its own icon and its own window.',
+      installChrome1: 'Look at the very top, where the page address is. On the right there is a small drawing of <strong>a screen with an arrow</strong>. Click it.',
+      installEdge1: 'Look at the very top, where the page address is. On the right there is a small drawing of <strong>three little squares and a plus sign</strong>. Click it.',
+      installDesktop2: 'A small box opens: click <strong>Install</strong>. Done!',
+      installDesktopHint: 'Cannot see the drawing? Check that you are not in an incognito window. It does not show either if you already installed it.',
+      installSafari1: 'At the very top of the screen, click <strong>File</strong>.',
+      installSafari2: 'Choose <strong>Add to Dock</strong> and then <strong>Add</strong>. Done!',
+      installOther: 'The simplest way is to install it from Chrome or Edge. Open this same page there and click this button again.',
+      installDone: 'I already installed it',
+      installApp: 'Install Battle Trainer',
+      installIntro: 'You get the cassette with the bolt on your home screen, and it opens full screen without going through the browser.',
       installIos1: 'Tap <strong>Share</strong> in the browser bar. If you do not see it, look inside the three dots.',
       installIos2: 'Scroll down the list and choose <strong>Add to Home Screen</strong>.',
-      installIos3: 'Tap <strong>Add</strong>. Done: look for the cassette with the bolt among your apps.',
+      installIos3: 'Tap <strong>Add</strong>, at the top right. Done!',
       installAndroid1: 'Open the browser menu, the one with the <strong>three dots</strong>.',
       installAndroid2: 'Choose <strong>Install app</strong> or <strong>Add to Home screen</strong>, and confirm.',
-      installDesktop: 'On a computer, open this page in Chrome or Edge and click the install icon, to the right of the address. In Safari on Mac it is under File, "Add to Dock".',
-      installInApp: 'You are viewing this inside another app, like Instagram, and it cannot be installed from here. Tap the three dots at the top, choose to open it in your browser, and come back to this menu.',
+      installInApp: 'You are inside another app, like Instagram, and it cannot be installed from here. Tap the three dots at the top, choose to open it in your browser, and tap this button again.',
       installOwnMusic: 'On iPhone the installed app starts from scratch: the playlists you made in the browser stay in the browser.',
       toastInstalled: 'App installed. Look for it on your home screen.',
-      tutorialStep5: '<strong>Install it on your phone:</strong> in the menu, tap "Install app". It stays on your home screen and opens full screen.',
+      tutorialStep5: '<strong>Install it:</strong> in the menu, tap "Install Battle Trainer". You get it with its own icon, on your phone or your computer.',
       youtubeUrlSongs: 'Link to a YouTube video or playlist',
       addTitleYoutube: 'Add a YouTube playlist',
       addTitleFiles: 'Add MP3 files',
@@ -387,7 +409,7 @@ document.addEventListener("DOMContentLoaded", async () => {
       trainingMode: 'Mode',
       trainingSolo: "Solo",
       trainingPartner: "With someone",
-      restartApp: "Restart app",
+      restartApp: 'Restart',
       songSegment: 'Part of the song',
       segmentStart: "Start",
       segmentMiddle: "Middle",
@@ -738,19 +760,39 @@ document.addEventListener("DOMContentLoaded", async () => {
   }
   // --- Instalar la app ---
   const installBtn = document.getElementById("install-btn");
+  const installBubble = document.getElementById("install-bubble");
   const isInstalled = () =>
     window.matchMedia("(display-mode: standalone)").matches ||
     navigator.standalone === true;
+  // "si": instalada. "oculta": la persona dijo que ya la instaló.
+  // En iPhone, la app instalada y el navegador no comparten lo guardado.
+  const installKey = "app_instalada";
+  if (isInstalled()) localStorage.setItem(installKey, "si");
+  // Si el navegador ofrece instalarla, es que no está instalada
+  else if (installPrompt) localStorage.removeItem(installKey);
+  function updateInstallButtons() {
+    const state = localStorage.getItem(installKey);
+    installBtn.hidden = state === "si";
+    installBubble.hidden = !!state;
+  }
+  updateInstallButtons();
+  window.addEventListener("beforeinstallprompt", () => {
+    localStorage.removeItem(installKey);
+    updateInstallButtons();
+  });
   // Qué pasos mostrar cuando el navegador no deja instalar desde un botón
   function getInstallGuide() {
     const ua = navigator.userAgent;
     if (/Instagram|FBAN|FBAV|TikTok|musical_ly/i.test(ua)) return "inapp";
     const isIpad = /Macintosh/.test(ua) && navigator.maxTouchPoints > 1;
     if (/iPhone|iPad|iPod/.test(ua) || isIpad) return "ios";
-    return /Android/.test(ua) ? "android" : "desktop";
+    if (/Android/.test(ua)) return "android";
+    if (/Edg\//.test(ua)) return "edge";
+    if (/Firefox|OPR\//.test(ua)) return "other";
+    if (/Chrome\//.test(ua)) return "chrome";
+    return /Macintosh/.test(ua) ? "safari" : "other";
   }
-  installBtn.hidden = isInstalled();
-  installBtn.addEventListener("click", async () => {
+  async function installApp() {
     if (installPrompt) {
       const prompt = installPrompt;
       installPrompt = null; // Cada aviso sirve una sola vez
@@ -764,17 +806,25 @@ document.addEventListener("DOMContentLoaded", async () => {
     }
     const guide = getInstallGuide();
     document.querySelectorAll("[data-install-guide]").forEach((el) => {
-      el.hidden = el.dataset.installGuide !== guide;
+      el.hidden = !el.dataset.installGuide.split(" ").includes(guide);
     });
     const hasOwnMusic =
       userPlaylists.length > 0 || Object.keys(includedEdits).length > 0;
     document.getElementById("install-own-music").hidden =
       guide !== "ios" || !hasOwnMusic;
     openModal("instalar-modal");
+  }
+  installBtn.addEventListener("click", installApp);
+  installBubble.addEventListener("click", installApp);
+  document.getElementById("install-done-btn").addEventListener("click", () => {
+    localStorage.setItem(installKey, "oculta");
+    updateInstallButtons();
+    closeModal();
   });
   window.addEventListener("appinstalled", () => {
     installPrompt = null;
-    installBtn.hidden = true;
+    localStorage.setItem(installKey, "si");
+    updateInstallButtons();
     showToast(t("toastInstalled"), "success");
   });
 

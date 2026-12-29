@@ -21,6 +21,7 @@
         <div class="stage">
             <!-- La radio. Con YouTube se le suma arriba la pantalla con el video -->
             <div class="boombox">
+                <button id="install-bubble" type="button" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3V14M7 10L12 15L17 10M4 20H20"/></svg><span data-i18n="installBubble">¡Instalame!</span></button>
                 <div class="tv">
                     <div class="tv-screen">
                         <div id="youtube-player-container"><div id="youtube-player"></div></div>
@@ -137,7 +138,7 @@
              <button class="close-modal-btn">×</button>
              <div class="modal-content menu-list">
                  <h2 data-i18n="menu">Menú</h2>
-                 <button id="install-btn" class="button" type="button" data-i18n="installApp">Instalar app</button>
+                 <button id="install-btn" class="install-menu-btn" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3V14M7 10L12 15L17 10M4 20H20"/></svg><span data-i18n="installApp">Instalar Battle Trainer</span></button>
                  <button class="button" type="button" data-modal="tutorial-modal" data-i18n="infoTutorial">Tutorial de uso</button>
                  <button class="button" type="button" data-modal="presentacion-modal" data-i18n="infoPresentation">Presentación</button>
                  <button class="button" type="button" data-modal="contacto-modal" data-i18n="infoContact">Contacto</button>
@@ -145,14 +146,15 @@
                      <button class="language-btn config-btn" type="button" data-lang="es">Español</button>
                      <button class="language-btn config-btn" type="button" data-lang="en">English</button>
                  </div>
-                 <button id="restart-app-btn" class="button" type="button" data-i18n="restartApp">Reiniciar app</button>
+                 <button id="restart-app-btn" class="link" type="button" data-i18n="restartApp">Reiniciar</button>
              </div>
          </div>
          <div id="instalar-modal" class="modal hidden">
              <button class="close-modal-btn">×</button>
              <div class="modal-content">
                  <h2 data-i18n="installApp">Instalar app</h2>
-                 <p data-i18n="installIntro"></p>
+                 <p data-install-guide="ios android inapp" data-i18n="installIntro"></p>
+                 <p data-install-guide="chrome edge safari other" data-i18n="installIntroDesktop"></p>
                  <ol class="install-steps" data-install-guide="ios">
                      <li><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M17 19H12V42H36V19H31M24 29V6M16 13L24 5L32 13"/></svg><span data-i18n-html="installIos1"></span></li>
                      <li><svg viewBox="0 0 48 48" aria-hidden="true"><rect x="8" y="8" width="32" height="32" rx="7"/><path d="M24 16V32M16 24H32"/></svg><span data-i18n-html="installIos2"></span></li>
@@ -162,9 +164,32 @@
                      <li><svg viewBox="0 0 48 48" aria-hidden="true"><path class="dots" d="M24 11V11.1M24 24V24.1M24 37V37.1"/></svg><span data-i18n-html="installAndroid1"></span></li>
                      <li><svg viewBox="0 0 48 48" aria-hidden="true"><rect x="12" y="4" width="24" height="40" rx="5"/><path d="M24 13V29M17 23L24 30L31 23"/></svg><span data-i18n-html="installAndroid2"></span></li>
                  </ol>
-                 <p data-install-guide="desktop" data-i18n="installDesktop"></p>
+                 <div data-install-guide="chrome">
+                     <svg class="install-picture" viewBox="0 0 520 190" aria-hidden="true"><rect x="4" y="4" width="512" height="182" rx="14" fill="#fff" stroke="#1d1816" stroke-width="5"/><path d="M4 74V18Q4 4 18 4H502Q516 4 516 18V74Z" fill="#e6c987" stroke="#1d1816" stroke-width="5"/><g fill="#1d1816"><circle cx="28" cy="39" r="6"/><circle cx="48" cy="39" r="6"/><circle cx="68" cy="39" r="6"/></g><rect x="92" y="18" width="380" height="42" rx="21" fill="#fff" stroke="#1d1816" stroke-width="3"/><text x="114" y="46" font-size="20" fill="#1d1816">Battle Trainer</text><circle cx="446" cy="39" r="27" fill="#f6ab1c" stroke="#1d1816" stroke-width="4"/><path d="M443 28H433V46H459V40M440 52H452M452 26V38M447 34L452 39L457 34" fill="none" stroke="#1d1816" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M330 160Q438 158 444 84M424 104L445 80L464 105" fill="none" stroke="#f0562b" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/><circle cx="492" cy="39" r="4" fill="#1d1816"/></svg>
+                     <ol>
+                         <li data-i18n-html="installChrome1"></li>
+                         <li data-i18n-html="installDesktop2"></li>
+                     </ol>
+                 </div>
+                 <div data-install-guide="edge">
+                     <svg class="install-picture" viewBox="0 0 520 190" aria-hidden="true"><rect x="4" y="4" width="512" height="182" rx="14" fill="#fff" stroke="#1d1816" stroke-width="5"/><path d="M4 74V18Q4 4 18 4H502Q516 4 516 18V74Z" fill="#e6c987" stroke="#1d1816" stroke-width="5"/><g fill="#1d1816"><circle cx="28" cy="39" r="6"/><circle cx="48" cy="39" r="6"/><circle cx="68" cy="39" r="6"/></g><rect x="92" y="18" width="380" height="42" rx="21" fill="#fff" stroke="#1d1816" stroke-width="3"/><text x="114" y="46" font-size="20" fill="#1d1816">Battle Trainer</text><circle cx="446" cy="39" r="27" fill="#f6ab1c" stroke="#1d1816" stroke-width="4"/><path d="M434 28H444V38H434ZM434 41H444V51H434ZM447 41H457V51H447ZM452 26V38M446 32H458" fill="none" stroke="#1d1816" stroke-width="3" stroke-linejoin="round"/><path d="M330 160Q438 158 444 84M424 104L445 80L464 105" fill="none" stroke="#f0562b" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/><circle cx="492" cy="39" r="4" fill="#1d1816"/></svg>
+                     <ol>
+                         <li data-i18n-html="installEdge1"></li>
+                         <li data-i18n-html="installDesktop2"></li>
+                     </ol>
+                 </div>
+                 <div data-install-guide="safari">
+                     <svg class="install-picture" viewBox="0 0 520 190" aria-hidden="true"><rect x="4" y="4" width="512" height="182" rx="14" fill="#fff" stroke="#1d1816" stroke-width="5"/><path d="M4 54V18Q4 4 18 4H502Q516 4 516 18V54Z" fill="#e6c987" stroke="#1d1816" stroke-width="5"/><text x="30" y="38" font-size="21" fill="#1d1816">Safari</text><rect x="104" y="10" width="92" height="38" rx="6" fill="#f6ab1c"/><text class="mac-file" x="150" y="38" text-anchor="middle" font-size="21" fill="#1d1816" data-i18n="macFile">Archivo</text><rect x="104" y="54" width="230" height="112" fill="#fff" stroke="#1d1816" stroke-width="4"/><path d="M122 78H250M122 142H230" stroke="#c9bfae" stroke-width="8" stroke-linecap="round"/><rect x="108" y="94" width="222" height="34" fill="#f6ab1c"/><text x="122" y="118" font-size="20" fill="#1d1816" data-i18n="macDock">Agregar al Dock</text><path d="M456 111H350M374 90L350 111L374 132" fill="none" stroke="#f0562b" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                     <ol>
+                         <li data-i18n-html="installSafari1"></li>
+                         <li data-i18n-html="installSafari2"></li>
+                     </ol>
+                 </div>
+                 <p class="config-helper" data-install-guide="chrome edge" data-i18n="installDesktopHint"></p>
+                 <p data-install-guide="other" data-i18n="installOther"></p>
                  <p data-install-guide="inapp" data-i18n="installInApp"></p>
                  <p id="install-own-music" class="config-helper" data-i18n="installOwnMusic"></p>
+                 <button id="install-done-btn" class="link" type="button" data-install-guide="ios android chrome edge safari other" data-i18n="installDone">Ya la instalé</button>
              </div>
          </div>
          <div id="presentacion-modal" class="modal hidden">
