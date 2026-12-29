@@ -26,7 +26,7 @@ document.addEventListener("DOMContentLoaded", async () => {
   const nextBtn = document.getElementById("next-btn");
   const startSessionBtn = document.getElementById("start-session-btn");
   const endSessionBtn = document.getElementById("end-session-btn");
-  const duration40Btn = document.getElementById("duration-40");
+  const duration45Btn = document.getElementById("duration-45");
   const duration60Btn = document.getElementById("duration-60");
   const orderSequentialBtn = document.getElementById("order-sequential");
   const orderRandomBtn = document.getElementById("order-random");
@@ -184,7 +184,7 @@ document.addEventListener("DOMContentLoaded", async () => {
       connectedAs: "Conectado como:",
       disconnect: "Desconectar",
       roundDuration: 'Round',
-      duration40: "40 seg",
+      duration45: "45 seg",
       duration60: "1 min",
       trainingMode: 'Modo',
       trainingSolo: "Solitario",
@@ -207,7 +207,7 @@ document.addEventListener("DOMContentLoaded", async () => {
         "Esta es una aplicación web diseñada para automatizar tus entrenamientos, replicando la sensación de una batalla o un showcase. Te permite cargar tu música, configurar los rounds y olvidarte del celular para concentrarte 100% en bailar.",
       presentationDetails: "Detalles Pensados para Bailarines:",
       presentationRound:
-        "<b>Rounds a Medida:</b> Elegí la duración de tus salidas (40 o 60 segundos) para practicar con los tiempos de una batalla real.",
+        "<b>Rounds a Medida:</b> Elegí la duración de tus salidas (45 o 60 segundos) para practicar con los tiempos de una batalla real.",
       presentationPause:
         "<b>Pausa para Respirar:</b> Entre cada round, tenés unos segundos de pausa (que podés configurar) para recuperar el aliento y prepararte para la siguiente canción.",
       presentationTransitions:
@@ -452,7 +452,7 @@ document.addEventListener("DOMContentLoaded", async () => {
       connectedAs: "Connected as:",
       disconnect: "Disconnect",
       roundDuration: 'Round',
-      duration40: "40 sec",
+      duration45: "45 sec",
       duration60: "1 min",
       trainingMode: 'Mode',
       trainingSolo: "Solo",
@@ -475,7 +475,7 @@ document.addEventListener("DOMContentLoaded", async () => {
         "This web app automates your training sessions, replicating the feel of a battle or showcase. It lets you load your music, configure rounds, and forget about your phone so you can focus 100% on dancing.",
       presentationDetails: "Details designed for dancers:",
       presentationRound:
-        "<b>Custom Rounds:</b> Choose the duration of your rounds (40 or 60 seconds) to practice battle timing.",
+        "<b>Custom Rounds:</b> Choose the duration of your rounds (45 or 60 seconds) to practice battle timing.",
       presentationPause:
         "<b>Breathing Break:</b> Between rounds, you get a few seconds of pause (configurable) to catch your breath and prepare for the next song.",
       presentationTransitions:
@@ -654,7 +654,7 @@ document.addEventListener("DOMContentLoaded", async () => {
   let sessionElapsedMs = 0;
   let sessionTimerInterval = null;
   let sessionConfig = {
-    duration: 40,
+    duration: 45,
     segment: "principio",
     gap: 3,
     order: "sequential",
@@ -770,7 +770,7 @@ document.addEventListener("DOMContentLoaded", async () => {
   }
 
   function getRequiredPlaybackDuration() {
-    const baseDuration = sessionConfig.duration || 40;
+    const baseDuration = sessionConfig.duration || 45;
     return sessionConfig.trainWithPartner ? baseDuration * 2 : baseDuration;
   }
 
@@ -3170,7 +3170,7 @@ document.addEventListener("DOMContentLoaded", async () => {
     };
     currentRoundOptions = mergedOptions;
     const roundDurationMs =
-      (durationInSeconds || sessionConfig.duration || 40) * 1000;
+      (durationInSeconds || sessionConfig.duration || 45) * 1000;
     const fadeDurationMs = Math.min(4000, roundDurationMs);
     const gapDurationMs = getGapSeconds() * 1000;
 
@@ -3700,17 +3700,17 @@ document.addEventListener("DOMContentLoaded", async () => {
     }),
   );
   showBeepLevel();
-  duration40Btn.addEventListener("click", () => {
-    sessionConfig.duration = 40;
+  duration45Btn.addEventListener("click", () => {
+    sessionConfig.duration = 45;
     updatePartnerHelper();
-    duration40Btn.classList.add("active");
+    duration45Btn.classList.add("active");
     duration60Btn.classList.remove("active");
   });
   duration60Btn.addEventListener("click", () => {
     sessionConfig.duration = 60;
     updatePartnerHelper();
     duration60Btn.classList.add("active");
-    duration40Btn.classList.remove("active");
+    duration45Btn.classList.remove("active");
     console.log("[App Config] Duración cambiada a 60s.");
   });
   if (trainPartnerNoBtn && trainPartnerYesBtn) {
