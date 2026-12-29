@@ -11,11 +11,8 @@ document.addEventListener("DOMContentLoaded", async () => {
   const toastContainer = document.getElementById("toast-container");
   const addMp3Input = document.getElementById("add-mp3-input");
   const playlistUl = document.getElementById("playlist-ul");
-  const playerPanel = document.getElementById("player-panel");
-  const instructions = document.getElementById("instructions");
-  const playerControls = document.getElementById("player-controls");
-  const welcomeMessageDiv = document.getElementById("welcome-message");
   const countdownDisplay = document.getElementById("countdown-display");
+  const roundLabel = document.getElementById("round-label");
   const currentSongTitle = document.getElementById("current-song-title");
   const prevBtn = document.getElementById("prev-btn");
   const playPauseBtn = document.getElementById("play-pause-btn");
@@ -28,13 +25,10 @@ document.addEventListener("DOMContentLoaded", async () => {
   const orderRandomBtn = document.getElementById("order-random");
   const trainPartnerNoBtn = document.getElementById("train-partner-no");
   const trainPartnerYesBtn = document.getElementById("train-partner-yes");
-  const segmentSelect = document.getElementById("segment-select");
+  const segmentBtns = document.querySelectorAll("[data-segment]");
   const gapInput = document.getElementById("gap-input");
   const addYoutubeBtn = document.getElementById("add-youtube-btn");
   const sfxPlayer = document.getElementById("sfx-player");
-  const youtubePlayerContainer = document.getElementById(
-    "youtube-player-container",
-  );
   const playlistProgress = document.getElementById("playlist-progress");
   const sessionTimer = document.getElementById("session-timer");
   const modalOverlay = document.getElementById("modal-overlay");
@@ -45,17 +39,46 @@ document.addEventListener("DOMContentLoaded", async () => {
 
   const translations = {
     es: {
+      menu: 'Menú',
+      emptyTitle: 'Cargá tu música',
+      emptyText: 'Empezá por acá: elegí tu playlist y después ajustás la sesión a tu gusto.',
+      emptyCassette: 'Vacío',
+      changePlaylist: 'Cambiar',
+      changeCassette: 'Cambiar cassette',
+      chooseCassette: 'Elegí tu cassette',
+      lastUsed: 'Última que usaste',
+      recordMine: 'Grabar la mía',
+      moreOptions: 'Más opciones',
+      seeSongs: 'Ver canciones ({count})',
+      gapLess: 'Menos pausa',
+      gapMore: 'Más pausa',
+      previousSong: 'Tema anterior',
+      nextSong: 'Tema siguiente',
+      play: 'Reanudar',
+      pause: 'Pausar',
+      roundPrepare: 'Preparate',
+      roundName: 'Round {n}',
+      roundTurn: 'Round {n}, salida {turn}',
+      roundFinal: '¡Cerrá fuerte!',
+      roundRest: 'Respirá',
+      roundPaused: 'En pausa',
+      wordGo: '¡Va!',
+      wordSwitch: '¡Cambio!',
+      wordEnd: '¡Eso!',
+      doneTitle: 'Sesión completa',
+      doneSummary: '{count} temas en {time}. Tomá agua y, si te queda energía, dale otra vuelta.',
+      again: 'Otra vuelta',
+      tutorialStep2: '<strong>Ajustá la sesión:</strong> elegí cuánto dura el round, si entrenás en solitario o con alguien, y desde qué parte arranca cada tema. En "Más opciones" están el orden, la pausa entre temas y el volumen del aviso final.',
+      tutorialStep4: '<strong>Pausar o terminar:</strong> usá las teclas de la radio para pausar, cambiar de tema o finalizar. La cinta del cassette te muestra cuánto falta de la sesión.',
       infoPresentation: "Presentación",
       infoTutorial: "Tutorial de uso",
       infoContact: "Contacto",
-      myPlaylists: 'Playlist',
       choosePlaylist: 'Elegir playlist',
       addPlaylist: 'Agregar playlist',
       addSongs: 'Agregar canciones',
       addSongsTo: 'Agregar canciones a "{name}"',
       danceStyles: 'Estilos de baile',
       yourPlaylists: 'Mis playlists',
-      noUserPlaylists: 'Todavía no agregaste ninguna.',
       songCount: '{count} temas',
       edit: 'Editar',
       doneEditing: 'Listo',
@@ -76,7 +99,7 @@ document.addEventListener("DOMContentLoaded", async () => {
       defaultPlaylistName: 'Mi playlist {count}',
       toastPlaylistReady: '"{name}" lista para usar.',
       toastSaveError: 'No se pudo guardar el cambio en este dispositivo.',
-      beepVolume: 'Volumen del aviso final',
+      beepVolume: 'Aviso final',
       beepLow: 'Bajo',
       beepMedium: 'Medio',
       beepHigh: 'Alto',
@@ -99,33 +122,28 @@ document.addEventListener("DOMContentLoaded", async () => {
       toastAudioBlocked: 'El navegador bloqueó el audio. Tocá "Comenzar sesión" otra vez.',
       connectedAs: "Conectado como:",
       disconnect: "Desconectar",
-      welcomeTitle: "¡Bienvenidxs!",
-      welcomeText: 'Elegí una playlist y empezá a bailar.',
-      welcomeHint: "Usa los botones de arriba para ver la presentación y el tutorial.",
-      configTitle: "Configuración",
-      roundDuration: "Duración del Round",
+      roundDuration: 'Round',
       duration40: "40 seg",
       duration60: "1 min",
-      trainingMode: "Modo de entrenamiento",
+      trainingMode: 'Modo',
       trainingSolo: "Solitario",
       trainingPartner: "Con alguien",
       restartApp: "Reiniciar app",
-      songSegment: "Segmento de Canción",
+      songSegment: 'Parte del tema',
       segmentStart: "Principio",
       segmentMiddle: "Medio",
       segmentEnd: "Final",
       segmentRandom: "Azar",
       segmentHelper:
         'Consejo: en Argentina las batallas suelen empezar desde el principio de la canción. En modo “Con alguien”, el segmento se reproduce dos veces antes de pasar al siguiente tema.',
-      playbackOrder: "Orden de Reproducción",
+      playbackOrder: 'Orden',
       orderSequential: "En orden",
       orderRandom: "Al azar",
-      gapBetweenSongs: "Pausa entre Canciones (seg)",
-      startSession: "¡COMENZAR SESIÓN!",
+      gapBetweenSongs: 'Pausa (seg)',
+      startSession: 'Comenzar sesión',
       endSession: "Finalizar Sesión",
       modalPresentationTitle: "Presentación",
-      modalPresentationSubtitle:
-        "Whacking Battle Trainer: Tu Sesión de Baile Automatizada.",
+      modalPresentationSubtitle: 'Battle Trainer: Tu Sesión de Baile Automatizada.',
       presentationIntro:
         "Esta es una aplicación web diseñada para automatizar tus entrenamientos, replicando la sensación de una batalla o un showcase. Te permite cargar tu música, configurar los rounds y olvidarte del celular para concentrarte 100% en bailar.",
       presentationDetails: "Detalles Pensados para Bailarines:",
@@ -149,11 +167,9 @@ document.addEventListener("DOMContentLoaded", async () => {
         "<b>Flujo Ininterrumpido (Anti-Errores):</b> ¿Un video de YouTube está protegido? La app te avisará con una notificación que no detiene la música y <strong>saltará automáticamente al siguiente tema</strong>. El ritmo nunca para.",
       modalTutorialTitle: "Tutorial de uso",
       modalTutorialSubtitle: "¡Bienvenidxs al Trainer!",
-      tutorialIntro:
-        "Esta app está diseñada para que sus entrenamientos sean fluidos y enfocados. Aquí te explicamos cómo funciona:",
-      tutorialStep1: '<strong>Elegí tu Música:</strong> Tocá "Elegir playlist" para usar una de las que vienen con la app, o "Agregar playlist" para sumar la tuya desde YouTube o con tus archivos de audio. Con "Editar" podés cambiar el orden y quitar canciones.',
-      tutorialStep3:
-        '<strong>Configura tu Sesión y ¡a Bailar!:</strong> En el panel de Configuración, ajusta tu sesión. Cuando esté todo listo, ¡presioná "¡COMENZAR SESIÓN!".',
+      tutorialIntro: 'Así se usa:',
+      tutorialStep1: '<strong>Cargá tu música:</strong> tocá "Elegir playlist". Cada cassette es un estilo de baile. Con "Grabar la mía" sumás tu propia playlist, desde YouTube o con tus archivos de audio. En "Ver canciones" podés cambiar el orden y quitar temas.',
+      tutorialStep3: '<strong>Comenzá y olvidate del celular:</strong> el número grande marca lo que queda del round. Los últimos cinco segundos suena el aviso y la pantalla se pone naranja; después respirás y arranca el tema siguiente.',
       tutorialTroubleshoot: "Solución a problemas comunes",
       tutorialIssuePremium:
         '<b>"Spotify me dice que necesito Premium":</b> La reproducción dentro de la app requiere una cuenta Spotify Premium.',
@@ -240,17 +256,46 @@ document.addEventListener("DOMContentLoaded", async () => {
         "El link no parece ser una playlist de Spotify válida.",
     },
     en: {
+      menu: 'Menu',
+      emptyTitle: 'Load your music',
+      emptyText: 'Start here: choose your playlist, then set up the session your way.',
+      emptyCassette: 'Empty',
+      changePlaylist: 'Change',
+      changeCassette: 'Change cassette',
+      chooseCassette: 'Choose your cassette',
+      lastUsed: 'Last used',
+      recordMine: 'Record mine',
+      moreOptions: 'More options',
+      seeSongs: 'See songs ({count})',
+      gapLess: 'Shorter break',
+      gapMore: 'Longer break',
+      previousSong: 'Previous song',
+      nextSong: 'Next song',
+      play: 'Resume',
+      pause: 'Pause',
+      roundPrepare: 'Get ready',
+      roundName: 'Round {n}',
+      roundTurn: 'Round {n}, turn {turn}',
+      roundFinal: 'Finish strong!',
+      roundRest: 'Breathe',
+      roundPaused: 'Paused',
+      wordGo: 'Go!',
+      wordSwitch: 'Switch!',
+      wordEnd: 'Yes!',
+      doneTitle: 'Session complete',
+      doneSummary: '{count} songs in {time}. Grab some water and, if you have energy left, go again.',
+      again: 'Go again',
+      tutorialStep2: '<strong>Set up the session:</strong> choose the round length, whether you train solo or with someone, and which part of each song plays. "More options" has the order, the break between songs and the final alert volume.',
+      tutorialStep4: '<strong>Pause or stop:</strong> use the radio keys to pause, change songs or end the session. The cassette tape shows how much of the session is left.',
       infoPresentation: "Presentation",
       infoTutorial: "How to use",
       infoContact: "Contact",
-      myPlaylists: 'Playlist',
       choosePlaylist: 'Choose playlist',
       addPlaylist: 'Add playlist',
       addSongs: 'Add songs',
       addSongsTo: 'Add songs to "{name}"',
       danceStyles: 'Dance styles',
       yourPlaylists: 'My playlists',
-      noUserPlaylists: 'You haven\'t added any yet.',
       songCount: '{count} songs',
       edit: 'Edit',
       doneEditing: 'Done',
@@ -271,7 +316,7 @@ document.addEventListener("DOMContentLoaded", async () => {
       defaultPlaylistName: 'My playlist {count}',
       toastPlaylistReady: '"{name}" is ready.',
       toastSaveError: 'The change could not be saved on this device.',
-      beepVolume: 'Final countdown volume',
+      beepVolume: 'Final alert',
       beepLow: 'Low',
       beepMedium: 'Medium',
       beepHigh: 'High',
@@ -294,33 +339,28 @@ document.addEventListener("DOMContentLoaded", async () => {
       toastAudioBlocked: 'The browser blocked the audio. Tap "Start session" again.',
       connectedAs: "Connected as:",
       disconnect: "Disconnect",
-      welcomeTitle: "Welcome!",
-      welcomeText: 'Choose a playlist and start dancing.',
-      welcomeHint: "Use the buttons above to view the presentation and guide.",
-      configTitle: "Settings",
-      roundDuration: "Round Duration",
+      roundDuration: 'Round',
       duration40: "40 sec",
       duration60: "1 min",
-      trainingMode: "Training mode",
+      trainingMode: 'Mode',
       trainingSolo: "Solo",
       trainingPartner: "With someone",
       restartApp: "Restart app",
-      songSegment: "Song Segment",
+      songSegment: 'Part of the song',
       segmentStart: "Start",
       segmentMiddle: "Middle",
       segmentEnd: "End",
       segmentRandom: "Random",
       segmentHelper:
         'Tip: in Argentina, battles usually start from the beginning of the song. In “With someone” mode, the segment plays twice before moving to the next track.',
-      playbackOrder: "Playback Order",
+      playbackOrder: 'Order',
       orderSequential: "In order",
       orderRandom: "Random",
-      gapBetweenSongs: "Gap between songs (sec)",
-      startSession: "START SESSION!",
+      gapBetweenSongs: 'Break (sec)',
+      startSession: 'Start session',
       endSession: "End Session",
       modalPresentationTitle: "Presentation",
-      modalPresentationSubtitle:
-        "Whacking Battle Trainer: Your Automated Dance Session.",
+      modalPresentationSubtitle: 'Battle Trainer: Your Automated Dance Session.',
       presentationIntro:
         "This web app automates your training sessions, replicating the feel of a battle or showcase. It lets you load your music, configure rounds, and forget about your phone so you can focus 100% on dancing.",
       presentationDetails: "Details designed for dancers:",
@@ -344,11 +384,9 @@ document.addEventListener("DOMContentLoaded", async () => {
         "<b>Uninterrupted Flow (Anti-Errors):</b> Is a YouTube video protected? The app will notify you without stopping the music and <strong>automatically skip to the next track</strong>. The rhythm never stops.",
       modalTutorialTitle: "How to use",
       modalTutorialSubtitle: "Welcome to the Trainer!",
-      tutorialIntro:
-        "This app is designed to keep your training smooth and focused. Here’s how it works:",
-      tutorialStep1: '<strong>Choose your Music:</strong> Tap "Choose playlist" to use one that comes with the app, or "Add playlist" to bring your own from YouTube or your audio files. Use "Edit" to change the order and remove songs.',
-      tutorialStep3:
-        '<strong>Configure your session and dance:</strong> In the Settings panel, adjust your session. When everything is ready, press "START SESSION!".',
+      tutorialIntro: 'How it works:',
+      tutorialStep1: '<strong>Load your music:</strong> tap "Choose playlist". Each cassette is a dance style. Use "Record mine" to add your own playlist, from YouTube or your audio files. In "See songs" you can change the order and remove songs.',
+      tutorialStep3: '<strong>Start and forget your phone:</strong> the big number shows what is left of the round. In the last five seconds the alert sounds and the screen turns orange; then you breathe and the next song starts.',
       tutorialTroubleshoot: "Troubleshooting",
       tutorialIssuePremium:
         '<b>"Spotify says I need Premium":</b> Playback inside the app requires a Spotify Premium account.',
@@ -454,12 +492,15 @@ document.addEventListener("DOMContentLoaded", async () => {
     document.querySelectorAll("[data-i18n-placeholder]").forEach((el) => {
       el.setAttribute("placeholder", t(el.dataset.i18nPlaceholder));
     });
+    document.querySelectorAll("[data-i18n-label]").forEach((el) => {
+      el.setAttribute("aria-label", t(el.dataset.i18nLabel));
+    });
     document.querySelectorAll("[data-i18n-title]").forEach((el) => {
       el.setAttribute("title", t(el.dataset.i18nTitle));
     });
     if (languageButtons.length > 0) {
       languageButtons.forEach((btn) => {
-        btn.classList.toggle("is-active", btn.dataset.lang === currentLang);
+        btn.classList.toggle("active", btn.dataset.lang === currentLang);
       });
     }
   };
@@ -521,7 +562,6 @@ document.addEventListener("DOMContentLoaded", async () => {
     countdownStartTimeout,
     fadeOutCompletionTimeout;
   let countdownTimeoutId = null;
-  let countdownHideTimeoutId = null;
   let roundEndTime = null;
   let timeRemainingOnPause = null;
   let gapEndTime = null; // Momento en que termina la pausa entre temas (null si no hay pausa en curso)
@@ -535,6 +575,8 @@ document.addEventListener("DOMContentLoaded", async () => {
   let spotifyKeepAliveInterval = null;
   let partnerSegmentIndex = 0;
   let currentRoundOptions = null;
+  let sessionDone = null; // Resumen de la sesión recién completada
+  let roundClockInterval = null;
   // PASO I
   // --- NUEVAS VARIABLES PARA SPOTIFY ---
   let spotifyPlayer = null;
@@ -581,7 +623,7 @@ document.addEventListener("DOMContentLoaded", async () => {
   function playTrackAtOrderPosition(position) {
     if (!isSessionActive) return;
     if (position < 0 || position >= playbackOrder.length) {
-      endSession();
+      endSession({ completed: true });
       return;
     }
     currentOrderPosition = position;
@@ -617,7 +659,7 @@ document.addEventListener("DOMContentLoaded", async () => {
     if (!isSessionActive) return;
     const nextPosition = currentOrderPosition + 1;
     if (nextPosition >= playbackOrder.length) {
-      endSession();
+      endSession({ completed: true });
       return;
     }
     playTrackAtOrderPosition(nextPosition);
@@ -655,6 +697,9 @@ document.addEventListener("DOMContentLoaded", async () => {
   if (restartAppBtn) {
     restartAppBtn.addEventListener("click", () => window.location.reload());
   }
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape") closeModal();
+  });
   // PASO II
   // ================================================
   // --- LÓGICA SPOTIFY (Auth, Setup, Status, etc.) ---
@@ -863,7 +908,7 @@ document.addEventListener("DOMContentLoaded", async () => {
       }
       console.log("[Spotify Player] Creando Spotify.Player...");
       spotifyPlayer = new Spotify.Player({
-        name: "Whacking Battle Trainer",
+        name: "Battle Trainer",
         getOAuthToken: (cb) => {
           const cT = localStorage.getItem("spotify_access_token");
           const eA = localStorage.getItem("spotify_token_expires_at");
@@ -960,7 +1005,7 @@ document.addEventListener("DOMContentLoaded", async () => {
         // Entre temas Spotify está detenido a propósito: no es una pausa del usuario
         if (gapEndTime !== null || gapRemainingOnPause !== null) return;
         isPaused = state.paused;
-        if (playPauseBtn) playPauseBtn.textContent = state.paused ? "▶️" : "❚❚";
+        showPlaying(!state.paused);
       });
       // Conectar
       spotifyPlayer.connect().then((success) => {
@@ -1511,7 +1556,6 @@ document.addEventListener("DOMContentLoaded", async () => {
     clearTimeout(fadeOutCompletionTimeout);
     clearInterval(fadeOutTimeout);
     clearTimeout(countdownTimeoutId);
-    clearTimeout(countdownHideTimeoutId);
     clearInterval(fadeInterval);
     clearInterval(fadeInInterval);
     clearInterval(transitionGuardInterval);
@@ -1521,7 +1565,6 @@ document.addEventListener("DOMContentLoaded", async () => {
     fadeOutCompletionTimeout = null;
     fadeOutTimeout = null;
     countdownTimeoutId = null;
-    countdownHideTimeoutId = null;
     fadeInterval = null;
     fadeInInterval = null;
     transitionGuardInterval = null;
@@ -1577,6 +1620,7 @@ document.addEventListener("DOMContentLoaded", async () => {
     if (!style && !own) return;
     if (isSessionActive) await endSession();
     currentPlaylistId = id;
+    sessionDone = null;
     playlist = style ? getIncludedTracks(style) : [...own.tracks];
     isEditingPlaylist = false;
     store("playlist_elegida", id);
@@ -1654,26 +1698,43 @@ document.addEventListener("DOMContentLoaded", async () => {
   }
 
   // --- Ventana "Elegir playlist" ---
+  const getCassetteColor = (id) =>
+    window.Radio.colorDe(
+      id,
+      userPlaylists.findIndex((p) => p.id === id),
+    );
   function renderPlaylistChooser() {
+    const lastId = readStored("playlist_elegida", null);
+    const makeOption = (name, color, detail, onClick) => {
+      const button = document.createElement("button");
+      button.type = "button";
+      button.className = "playlist-option";
+      button.innerHTML = window.Radio.cassette(name, color);
+      button.setAttribute("aria-label", `${name}, ${detail}`);
+      const small = document.createElement("small");
+      small.textContent = detail;
+      button.appendChild(small);
+      button.addEventListener("click", onClick);
+      return button;
+    };
     const fill = (containerId, items) => {
       const container = document.getElementById(containerId);
       container.innerHTML = "";
       items.forEach(({ id, count }) => {
-        const button = document.createElement("button");
-        button.type = "button";
-        button.className = "config-btn playlist-option";
+        const songs = t("songCount", { count });
+        const button = makeOption(
+          getPlaylistName(id),
+          getCassetteColor(id),
+          id === lastId ? `${songs}. ${t("lastUsed")}` : songs,
+          async () => {
+            if (id !== currentPlaylistId || sessionDone) await selectPlaylist(id);
+            closeModal();
+          },
+        );
         button.classList.toggle("active", id === currentPlaylistId);
-        const name = document.createElement("span");
-        name.textContent = getPlaylistName(id);
-        const total = document.createElement("small");
-        total.textContent = t("songCount", { count });
-        button.append(name, total);
-        button.addEventListener("click", async () => {
-          if (id !== currentPlaylistId) await selectPlaylist(id);
-          closeModal();
-        });
         container.appendChild(button);
       });
+      return container;
     };
     fill(
       "included-playlists",
@@ -1682,14 +1743,17 @@ document.addEventListener("DOMContentLoaded", async () => {
         count: getIncludedTracks(style).length,
       })),
     );
-    fill(
+    const mine = fill(
       "user-playlists",
       userPlaylists.map(({ id, tracks }) => ({ id, count: tracks.length })),
     );
+    // El cassette en blanco suma una playlist propia
+    const blank = makeOption(t("recordMine"), null, t("addPlaylist"), () => openAddModal(null));
+    blank.id = "add-playlist-btn";
+    blank.classList.add("blank");
+    mine.appendChild(blank);
     document.getElementById("included-section").style.display =
       includedStyles.length > 0 ? "" : "none";
-    document.getElementById("no-user-playlists").style.display =
-      userPlaylists.length > 0 ? "none" : "";
   }
 
   // --- Ventana "Agregar playlist" ---
@@ -1727,15 +1791,12 @@ document.addEventListener("DOMContentLoaded", async () => {
     renderPlaylistChooser();
   }
 
-  document
-    .getElementById("choose-playlist-btn")
-    .addEventListener("click", () => {
+  document.querySelectorAll(".choose-playlist").forEach((btn) =>
+    btn.addEventListener("click", () => {
       renderPlaylistChooser();
       openModal("elegir-modal");
-    });
-  document
-    .getElementById("add-playlist-btn")
-    .addEventListener("click", () => openAddModal(null));
+    }),
+  );
 
   // --- Edición de la playlist en pantalla ---
   const editPlaylistBtn = document.getElementById("edit-playlist-btn");
@@ -1768,9 +1829,7 @@ document.addEventListener("DOMContentLoaded", async () => {
       currentPlaylistId = null;
       playlist = [];
       isEditingPlaylist = false;
-      const next = includedStyles[0]?.id || userPlaylists[0]?.id;
-      if (next) await selectPlaylist(next);
-      else updatePlaylistUI();
+      updatePlaylistUI();
     });
   document
     .getElementById("restore-playlist-btn")
@@ -1872,11 +1931,6 @@ document.addEventListener("DOMContentLoaded", async () => {
   const playlistsReady = (async () => {
     await Promise.all([migrateDeviceFiles(), loadIncludedCatalog()]);
     refreshPlaylistTexts();
-    if (currentPlaylistId) return;
-    const lastId = readStored("playlist_elegida", null);
-    const isKnown = findIncluded(lastId) || findUserPlaylist(lastId);
-    const firstId = userPlaylists[0]?.id || includedStyles[0]?.id;
-    if (isKnown || firstId) await selectPlaylist(isKnown ? lastId : firstId);
   })();
 
   // --- Pedido de acceso a Spotify (Netlify Forms) ---
@@ -2103,11 +2157,115 @@ document.addEventListener("DOMContentLoaded", async () => {
     setVisible("delete-playlist-btn", isOwn);
     setVisible("restore-playlist-btn", !!includedEdits[currentPlaylistId]);
     updatePlaylistStatus();
+    updateView();
     prepareUpcomingStarts();
   }
 
+  // --- Qué se ve: radio vacía, lista para empezar, sesión o sesión completa ---
+  function updateView() {
+    const view = isSessionActive
+      ? "session"
+      : sessionDone
+        ? "done"
+        : currentPlaylistId
+          ? "ready"
+          : "empty";
+    document.body.dataset.view = view;
+    const name = getPlaylistName(currentPlaylistId);
+    if (name) window.Radio.cargar(name, getCassetteColor(currentPlaylistId));
+    else window.Radio.cargar(t("emptyCassette"), null);
+    if (!isSessionActive) window.Radio.avance(sessionDone ? 1 : 0);
+    document.getElementById("track-list-title").textContent = t("seeSongs", {
+      count: playlist.length,
+    });
+    if (sessionDone)
+      document.getElementById("done-summary").textContent = t("doneSummary", sessionDone);
+    showPlaying(isSessionActive && !isPaused);
+  }
+
+  function showPlaying(playing) {
+    const label = !isSessionActive ? "startSession" : playing ? "pause" : "play";
+    playPauseBtn.dataset.playing = playing;
+    playPauseBtn.setAttribute("aria-label", t(label));
+    playPauseBtn.disabled = !currentPlaylistId;
+    [prevBtn, nextBtn, endSessionBtn].forEach((btn) => {
+      btn.disabled = !isSessionActive;
+    });
+  }
+
+  // YouTube exige que el video esté a la vista mientras suena:
+  // la radio suma una pantalla solo en los temas de YouTube
+  function showScreen(visible) {
+    document.body.classList.toggle("with-video", visible);
+  }
+
+  // --- El número grande ---
+  // El aviso marca "1" cuando empieza a bajar la música, 4 s antes del final
+  // del round: el número se cuenta desde ahí para coincidir con los pitidos.
+  function getRoundDisplay() {
+    const round = playbackOrder.length
+      ? sessionConfig.trainWithPartner
+        ? t("roundTurn", { n: currentOrderPosition + 1, turn: partnerSegmentIndex + 1 })
+        : t("roundName", { n: currentOrderPosition + 1 })
+      : "";
+    const gapMs =
+      gapRemainingOnPause ?? (gapEndTime !== null ? gapEndTime - Date.now() : null);
+    if (gapMs !== null)
+      return {
+        phase: "rest",
+        label: t(isPaused ? "roundPaused" : "roundRest"),
+        text: Math.max(1, Math.ceil(gapMs / 1000)),
+        done: 1,
+      };
+    if (roundEndTime === null)
+      return { phase: "prepare", label: t("roundPrepare"), text: "", done: 0 };
+    const leftMs =
+      isPaused && timeRemainingOnPause !== null
+        ? timeRemainingOnPause
+        : roundEndTime - Date.now();
+    const totalMs = sessionConfig.duration * 1000;
+    const seconds = Math.ceil((leftMs - 100) / 1000) - 3;
+    const turns = sessionConfig.trainWithPartner ? 2 : 1;
+    const done = (partnerSegmentIndex + 1 - Math.max(0, leftMs) / totalMs) / turns;
+    if (seconds < 1)
+      return { phase: "end", label: round, text: t("wordEnd"), done };
+    const isFinal = seconds <= 5;
+    const isEntering = totalMs - leftMs < 2000;
+    return {
+      phase: isFinal ? "final" : "round",
+      label: isPaused ? t("roundPaused") : isFinal ? t("roundFinal") : round,
+      text: isEntering
+        ? t(partnerSegmentIndex === 1 ? "wordSwitch" : "wordGo")
+        : seconds,
+      done,
+    };
+  }
+
+  function drawRoundClock() {
+    if (!isSessionActive) return;
+    const { phase, label, text, done } = getRoundDisplay();
+    if (roundLabel.textContent !== label) roundLabel.textContent = label;
+    if (countdownDisplay.textContent !== String(text)) {
+      countdownDisplay.textContent = text;
+      countdownDisplay.classList.toggle("is-word", typeof text === "string");
+    }
+    document.body.dataset.phase = phase;
+    window.Radio.avance((currentOrderPosition + done) / playbackOrder.length);
+    window.Radio.sonando(!isPaused && ["round", "final", "end"].includes(phase));
+  }
+  function startRoundClock() {
+    clearInterval(roundClockInterval);
+    roundClockInterval = setInterval(drawRoundClock, 100);
+    drawRoundClock();
+  }
+  function stopRoundClock() {
+    clearInterval(roundClockInterval);
+    roundClockInterval = null;
+    delete document.body.dataset.phase;
+    window.Radio.sonando(false);
+  }
+
   function initializeApp() {
-    endSessionBtn.style.display = "none";
     setLanguage(currentLang); // También dibuja la playlist
   }
 
@@ -2162,12 +2320,10 @@ document.addEventListener("DOMContentLoaded", async () => {
     currentTrackIndex = firstIndex;
     resetSessionTimer();
     startSessionTimer();
-    playerPanel.classList.add("session-active");
-    endSessionBtn.style.display = "block";
+    sessionDone = null;
+    startRoundClock();
     playTrack(firstIndex);
-    // En el celular, el video y los controles quedan más arriba que el botón
-    if (window.matchMedia("(max-width: 900px)").matches)
-      playerPanel.scrollIntoView({ behavior: "smooth", block: "start" });
+    window.scrollTo(0, 0);
   });
   //PASO III
   async function playTrack(index) {
@@ -2220,15 +2376,7 @@ document.addEventListener("DOMContentLoaded", async () => {
 
     // Actualizar UI
     // YouTube exige que el video esté a la vista mientras suena
-    if (youtubePlayerContainer)
-      youtubePlayerContainer.classList.toggle("visible", song.type === "youtube");
-    if (currentSongTitle) currentSongTitle.style.display = "block";
-    if (countdownDisplay) countdownDisplay.style.display = "none";
-    if (countdownDisplay) countdownDisplay.classList.remove("final-seconds");
-    if (instructions) instructions.style.display = "none"; // Ocultar instrucciones si estaban visibles
-    if (welcomeMessageDiv && welcomeMessageDiv.style.display !== "none")
-      welcomeMessageDiv.style.display = "none"; // Ocultar bienvenida si estaba visible
-    if (playerControls) playerControls.style.display = "flex"; // Mostrar controles
+    showScreen(song.type === "youtube");
 
     if (song.type === "spotify" && document.visibilityState !== "visible") {
       startSpotifyKeepAlive();
@@ -2388,7 +2536,7 @@ document.addEventListener("DOMContentLoaded", async () => {
           skip("toastMp3PlayError");
         }
       });
-      playPauseBtn.textContent = "❚❚";
+      showPlaying(true);
       isPaused = false;
       startTrackTimers();
     };
@@ -2549,7 +2697,7 @@ document.addEventListener("DOMContentLoaded", async () => {
 
       console.log("[Spotify Play] Llamada API Play exitosa.");
       isPaused = false;
-      if (playPauseBtn) playPauseBtn.textContent = "❚❚";
+      showPlaying(true);
       startTrackTimers(durationMs ? durationMs / 1000 : null); // Pasar duración real a timers
     } catch (error) {
       console.error("[Spotify Play] Error GRANDE en playSpotifyTrack:", error);
@@ -2563,7 +2711,7 @@ document.addEventListener("DOMContentLoaded", async () => {
         } catch (e) {}
       }
       isPaused = true;
-      if (playPauseBtn) playPauseBtn.textContent = "▶️";
+      showPlaying(false);
       clearAllTimers();
       setTimeout(() => {
         if (isSessionActive) playNextTrack();
@@ -2581,7 +2729,7 @@ document.addEventListener("DOMContentLoaded", async () => {
         ytPlayer.seekTo(startTime, true);
         ytPlayer.setVolume(0);
         fadeIn(ytPlayer);
-        playPauseBtn.textContent = "❚❚";
+        showPlaying(true);
         isPaused = false;
         startTrackTimers();
       }
@@ -2730,7 +2878,6 @@ document.addEventListener("DOMContentLoaded", async () => {
     clearTimeout(gapTimeout);
     gapTimeout = setTimeout(() => {
       console.log("[App Timers] Fin del gap, siguiente track.");
-      if (countdownDisplay) countdownDisplay.style.display = "none";
       if (isSessionActive) {
         playNextTrack();
       } else {
@@ -2843,13 +2990,8 @@ document.addEventListener("DOMContentLoaded", async () => {
       } catch (e) {
         console.warn("[App Timers] Error asegurando pausa en scheduleGap:", e);
       }
-      if (countdownDisplay) {
-        countdownDisplay.classList.remove("final-seconds");
-        countdownDisplay.textContent = `Pausa: ${getGapSeconds()}s`;
-        countdownDisplay.style.display = gapDurationMs > 0 ? "block" : "none";
-      }
       isPaused = false;
-      if (playPauseBtn) playPauseBtn.textContent = "❚❚";
+      showPlaying(true);
       startGapTimer(gapDurationMs);
     };
 
@@ -2985,12 +3127,6 @@ document.addEventListener("DOMContentLoaded", async () => {
       if (!isSessionActive || hasStartedFadeOut) return;
       console.log("[App Timers] Iniciando countdown final...");
       countdownStartTimeout = null;
-      clearTimeout(countdownHideTimeoutId);
-      countdownHideTimeoutId = null;
-      if (countdownDisplay) {
-        countdownDisplay.style.display = "block";
-        countdownDisplay.classList.add("final-seconds");
-      }
 
       const runCountdownTick = (secondsLeft) => {
         if (!isSessionActive || hasStartedFadeOut) {
@@ -3003,22 +3139,12 @@ document.addEventListener("DOMContentLoaded", async () => {
           return;
         }
 
-        if (countdownDisplay) countdownDisplay.textContent = secondsLeft;
         playSound(getBeepSound(secondsLeft === 1));
 
         if (secondsLeft === 1) {
           countdownTimeoutId = null;
           if (mergedOptions.skipFadeOut && mergedOptions.onSegmentComplete) {
-            // Primero arranca el segundo segmento (limpia los timers) y
-            // después se programa ocultar el "1"; al revés, quedaba en pantalla.
             mergedOptions.onSegmentComplete();
-            countdownHideTimeoutId = setTimeout(() => {
-              if (countdownDisplay) {
-                countdownDisplay.style.display = "none";
-                countdownDisplay.classList.remove("final-seconds");
-              }
-              countdownHideTimeoutId = null;
-            }, 1000);
             return;
           }
           startFadeOut();
@@ -3073,7 +3199,7 @@ document.addEventListener("DOMContentLoaded", async () => {
     }
   }
 
-  async function endSession() {
+  async function endSession({ completed = false } = {}) {
     //PASO VII
     console.log("[App Logic] endSession llamado...");
     if (!isSessionActive && isPaused) {
@@ -3087,6 +3213,8 @@ document.addEventListener("DOMContentLoaded", async () => {
     partnerSegmentIndex = 0;
     currentRoundOptions = null;
     stopSessionTimer();
+    if (completed)
+      sessionDone = { count: playlist.length, time: formatSessionTime(sessionElapsedMs) };
 
     if (wakeLock) {
       try {
@@ -3132,29 +3260,22 @@ document.addEventListener("DOMContentLoaded", async () => {
     } // Resetear SFX
 
     // Restaurar UI
-    if (playPauseBtn) playPauseBtn.textContent = "▶️";
-    if (playerPanel) playerPanel.classList.remove("session-active");
-    if (endSessionBtn) endSessionBtn.style.display = "none";
-    if (youtubePlayerContainer)
-      youtubePlayerContainer.classList.remove("visible");
-    if (instructions) instructions.style.display = "block"; // Mostrar instrucciones de nuevo? O bienvenida?
-    if (welcomeMessageDiv) welcomeMessageDiv.style.display = "block"; // Mostrar bienvenida
-    if (playerControls) playerControls.style.display = "none"; // Ocultar controles
+    showPlaying(false);
+    showScreen(false);
+    stopRoundClock();
     if (currentSongTitle) currentSongTitle.textContent = "";
-    if (countdownDisplay) countdownDisplay.style.display = "none";
-    if (countdownDisplay) countdownDisplay.classList.remove("final-seconds");
     hasShownYoutubeWarning = false; // Resetear aviso YT
     resetSessionTimer();
     updatePlaylistUI();
 
     console.log("[App Logic] Sesión finalizada.");
   }
-  endSessionBtn.addEventListener("click", endSession);
+  endSessionBtn.addEventListener("click", () => endSession());
 
   playPauseBtn.addEventListener("click", async () => {
     //PASO VIII
     if (!isSessionActive) {
-      console.log("[App Controls] Play/Pause: Sesión no activa.");
+      startSessionBtn.click(); // La tecla play de la radio también empieza
       return;
     }
     // Determinar player actual para pausar/reanudar correctamente
@@ -3178,7 +3299,7 @@ document.addEventListener("DOMContentLoaded", async () => {
       isPaused = true;
       stopSessionTimer();
       stopSpotifyKeepAlive();
-      playPauseBtn.textContent = "▶️";
+      showPlaying(false);
       return;
     }
     if (gapRemainingOnPause !== null) {
@@ -3186,7 +3307,7 @@ document.addEventListener("DOMContentLoaded", async () => {
       gapRemainingOnPause = null;
       isPaused = false;
       startSessionTimer();
-      playPauseBtn.textContent = "❚❚";
+      showPlaying(true);
       startGapTimer(remainingGapMs);
       return;
     }
@@ -3229,7 +3350,7 @@ document.addEventListener("DOMContentLoaded", async () => {
           await spotifyPlayer.pause();
         } // Spotify es async
 
-        if (playPauseBtn) playPauseBtn.textContent = "▶️"; // Actualizar botón
+        showPlaying(false); // Actualizar botón
         stopSpotifyKeepAlive();
       } else {
         // --- REANUDAR ---
@@ -3257,10 +3378,6 @@ document.addEventListener("DOMContentLoaded", async () => {
 
         // Reiniciar timers SOLO si había tiempo restante válido
         if (timeRemainingOnPause !== null && timeRemainingOnPause > 0) {
-          if (countdownDisplay) {
-            countdownDisplay.style.display = "none";
-            countdownDisplay.classList.remove("final-seconds");
-          }
           startRoundTimers(
             timeRemainingOnPause / 1000,
             null,
@@ -3273,7 +3390,7 @@ document.addEventListener("DOMContentLoaded", async () => {
           // Podrías reiniciar el track aquí si lo prefieres: playTrack(currentTrackIndex);
           // O simplemente dejar que siga (puede causar desincronización si la música avanzó externamente)
           // Por ahora, solo actualizamos el botón y el estado interno
-          if (playPauseBtn) playPauseBtn.textContent = "❚❚";
+          showPlaying(true);
         }
         if (currentPlayer === spotifyPlayer) startSpotifyKeepAlive();
         timeRemainingOnPause = null; // Resetear tiempo guardado
@@ -3282,7 +3399,7 @@ document.addEventListener("DOMContentLoaded", async () => {
       console.error("[App Controls] Error en Play/Pause:", error);
       showToast(t("toastPauseError"), "error");
       isPaused = true; // Forzar estado pausado en caso de error
-      if (playPauseBtn) playPauseBtn.textContent = "▶️";
+      showPlaying(false);
       clearAllTimers();
       // Considerar finalizar sesión si el error es grave: await endSession();
     }
@@ -3381,13 +3498,23 @@ document.addEventListener("DOMContentLoaded", async () => {
       field.value = "";
     });
   // --- FIN LISTENERS SPOTIFY ---
-  segmentSelect.addEventListener(
-    "change",
-    (e) => {
-      sessionConfig.segment = e.target.value;
+  segmentBtns.forEach((btn) =>
+    btn.addEventListener("click", () => {
+      sessionConfig.segment = btn.dataset.segment;
+      segmentBtns.forEach((other) => other.classList.toggle("active", other === btn));
       prepareUpcomingStarts();
-    },
-  ); // PASO X, PEGAR EN LINEA ANTERIOR
+    }),
+  );
+  document.querySelectorAll("[data-gap]").forEach((btn) =>
+    btn.addEventListener("click", () => {
+      const value = getGapSeconds() + Number(btn.dataset.gap);
+      sessionConfig.gap = Math.min(10, Math.max(0, value));
+      gapInput.value = sessionConfig.gap;
+    }),
+  );
+  document
+    .getElementById("again-btn")
+    .addEventListener("click", () => startSessionBtn.click());
   gapInput.addEventListener(
     "change",
     (e) => (sessionConfig.gap = parseInt(e.target.value, 10)),
@@ -3404,7 +3531,7 @@ document.addEventListener("DOMContentLoaded", async () => {
       playlistUl.insertBefore(draggedItem, afterElement);
     }
   });
-  playlistUl.addEventListener("drop", () => {
+  playlistUl.addEventListener("dragend", () => {
     if (isSessionActive || !draggedItem) return;
     draggedItem = null;
     playlist = [...playlistUl.children]
