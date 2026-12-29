@@ -58,7 +58,7 @@ export async function leerSesiones(datos) {
 export async function enviar(claves, persona, contenido) {
   try {
     await webpush.sendNotification(persona.sub, JSON.stringify(contenido), {
-      vapidDetails: { subject: "https://whackingbattletrainer.netlify.app", ...claves },
+      vapidDetails: { subject: "https://battletrainer.netlify.app", ...claves },
       TTL: 2 * 3600,
       timeout: 8000,
     });
