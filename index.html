@@ -28,44 +28,22 @@
         </section>
         <div class="container">
             <section class="panel playlist-panel">
-                <div class="saved-playlists-controls">
-                    <h2><span class="icon">🎵</span> <span data-i18n="myPlaylists">Cargar playlist</span></h2>
-                </div>
+                <h2><span class="icon">🎵</span> <span data-i18n="myPlaylists">Playlist</span></h2>
                 <div class="playlist-buttons">
-                    <div id="included-music" class="playlist-source-selector" style="display: none;">
-                        <label for="included-style-select" data-i18n="includedMusic">Música incluida</label>
-                        <select id="included-style-select"></select>
-                    </div>
-                    <button id="add-youtube-btn" class="button" data-i18n="addYoutube">Añadir desde YouTube</button>
-                    <label for="add-mp3-input" class="button" data-i18n="addMp3">Añadir desde este dispositivo</label>
-                    <input type="file" id="add-mp3-input" multiple accept="audio/*,.mp3,.m4a,.wav,.ogg,.flac">
-                    <details id="spotify-section">
-                        <summary data-i18n="spotifyTitle">Spotify (con invitación)</summary>
-                        <div id="spotify-invitation">
-                            <p class="config-helper" data-i18n="spotifyNote">Spotify solo permite unas pocas cuentas por app. Si te interesa, pedí acceso.</p>
-                            <button id="request-access-btn" class="button" type="button" data-modal="acceso-modal" data-i18n="requestAccess">Pedir acceso</button>
-                        </div>
-                        <button id="add-spotify-playlist-btn" class="button" data-i18n="addSpotifyPlaylist">Añadir desde Spotify</button>
-                        <button id="connect-spotify-btn" class="button" data-i18n="connectSpotify">Conectar con Spotify</button>
-                        <div id="spotify-status" style="display: none; text-align: center;">
-                            <span data-i18n="connectedAs">Conectado como:</span> <span id="spotify-user" style="font-weight: bold;"></span> <button id="disconnect-spotify-btn" class="button small danger" data-i18n="disconnect">Desconectar</button>
-                        </div>
-                    </details>
+                    <button id="choose-playlist-btn" class="button primary" type="button" data-i18n="choosePlaylist">Elegir playlist</button>
+                    <button id="add-playlist-btn" class="button" type="button" data-i18n="addPlaylist">Agregar playlist</button>
                 </div>
-                <div class="playlist-source-selector">
-                    <label for="playlist-source-select" data-i18n="currentPlaylistSource">Origen de la playlist actual</label>
-                    <select id="playlist-source-select">
-                        <option value="youtube" data-i18n="playlistSourceYoutube">YouTube</option>
-                        <option value="mp3" data-i18n="playlistSourceMp3">Este dispositivo</option>
-                        <option value="spotify" data-i18n="playlistSourceSpotify">Spotify</option>
-                    </select>
-                    <p class="config-helper" data-i18n="currentPlaylistSourceHelper">
-                        Elige el correcto para que funcione.
-                    </p>
+                <div class="current-playlist">
+                    <h3 id="current-playlist-name"></h3>
+                    <button id="edit-playlist-btn" class="button small" type="button" style="display: none;" data-i18n="edit">Editar</button>
                 </div>
-                <button id="toggle-playlist-btn" class="button secondary" data-i18n="showList">Mostrar Lista (0)</button>
                 <ul id="playlist-ul"></ul>
-                <button id="clear-playlist-btn" class="button secondary" type="button" style="display: none;" data-i18n="clearList">Quitar todos mis temas</button>
+                <div id="playlist-edit-actions" style="display: none;">
+                    <button id="add-songs-btn" class="button" type="button" data-i18n="addSongs">Agregar canciones</button>
+                    <button id="rename-playlist-btn" class="button" type="button" data-i18n="rename">Cambiar nombre</button>
+                    <button id="delete-playlist-btn" class="button danger" type="button" data-i18n="deletePlaylist">Borrar playlist</button>
+                    <button id="restore-playlist-btn" class="button" type="button" data-i18n="restorePlaylist">Volver a la original</button>
+                </div>
                 <div class="playlist-status">
                     <span id="playlist-progress">0/0</span>
                     <span id="session-timer">00:00</span>
@@ -74,7 +52,7 @@
             <section class="panel player-panel" id="player-panel">
                  <div id="welcome-message">
                      <h3 data-i18n="welcomeTitle">¡Bienvenidxs!</h3>
-                     <p style="text-align: center; line-height: 1.6;" data-i18n="welcomeText">Elegí un estilo y empezá a bailar. También podés pegar un link de YouTube o usar tus propios temas.</p> <p style="text-align: center; font-size: 0.9em;" data-i18n="welcomeHint">Usa los botones de arriba para ver la presentación y el tutorial.</p>
+                     <p style="text-align: center; line-height: 1.6;" data-i18n="welcomeText">Elegí una playlist y empezá a bailar.</p> <p style="text-align: center; font-size: 0.9em;" data-i18n="welcomeHint">Usa los botones de arriba para ver la presentación y el tutorial.</p>
                  </div>
                  <div id="player-controls" style="display: none;">
                      <div class="fixed-controls">
@@ -127,6 +105,14 @@
                    <label for="gap-input" data-i18n="gapBetweenSongs">Pausa entre Canciones (seg)</label>
                    <input type="number" id="gap-input" value="3" min="0" max="10">
                </div>
+               <div class="config-group">
+                   <label data-i18n="beepVolume">Volumen del aviso final</label>
+                   <div class="btn-group">
+                       <button class="config-btn" type="button" data-beep-level="bajo" data-i18n="beepLow">Bajo</button>
+                       <button class="config-btn active" type="button" data-beep-level="medio" data-i18n="beepMedium">Medio</button>
+                       <button class="config-btn" type="button" data-beep-level="alto" data-i18n="beepHigh">Alto</button>
+                   </div>
+               </div>
                <div class="session-buttons">
                    <button id="start-session-btn" data-i18n="startSession">¡COMENZAR SESIÓN!</button>
                    <button id="end-session-btn" class="button danger" data-i18n="endSession">Finalizar Sesión</button>
@@ -164,7 +150,7 @@
                  <h4 data-i18n="modalTutorialSubtitle">¡Bienvenidxs al Trainer!</h4>
                  <p data-i18n="tutorialIntro">Esta app está diseñada para que sus entrenamientos sean fluidos y enfocados. Aquí te explicamos cómo funciona:</p>
                  <ol>
-                     <li data-i18n-html="tutorialStep1"><strong>Carga tu Música:</strong> Elegí un estilo en "Música incluida", pegá un link con "Añadir desde YouTube" o usá tus archivos de audio con "Añadir desde este dispositivo". Tus archivos quedan guardados solo en tu dispositivo.</li>
+                     <li data-i18n-html="tutorialStep1"><strong>Elegí tu Música:</strong> Tocá "Elegir playlist" para usar una de las que vienen con la app, o "Agregar playlist" para sumar la tuya desde YouTube o con tus archivos de audio. Con "Editar" podés cambiar el orden y quitar canciones.</li>
                      <li data-i18n-html="tutorialStep3"><strong>Configura tu Sesión y ¡a Bailar!:</strong> En el panel de Configuración, ajusta tu sesión. Cuando esté todo listo, ¡presioná "¡COMENZAR SESIÓN!".</li>
                  </ol>
                  <hr>
@@ -174,6 +160,59 @@
                      <li data-i18n-html="tutorialIssuePlaylist"><b>"No se carga la playlist de Spotify":</b> Asegúrate de estar conectado a internet y de haber iniciado sesión con Spotify en la app. Verifica que el link sea correcto.</li>
                      <li data-i18n-html="tutorialIssueAudio"><b>"No se escucha nada":</b> Revisá que el volumen de 'multimedia' de tu celular no esté en silencio.</li>
                  </ul>
+             </div>
+         </div>
+         <div id="elegir-modal" class="modal hidden">
+             <button class="close-modal-btn">×</button>
+             <div class="modal-content">
+                 <h2 data-i18n="choosePlaylist">Elegir playlist</h2>
+                 <div id="included-section">
+                     <h4 data-i18n="danceStyles">Estilos de baile</h4>
+                     <div id="included-playlists" class="playlist-options"></div>
+                 </div>
+                 <h4 data-i18n="yourPlaylists">Mis playlists</h4>
+                 <p id="no-user-playlists" class="config-helper" data-i18n="noUserPlaylists">Todavía no agregaste ninguna.</p>
+                 <div id="user-playlists" class="playlist-options"></div>
+             </div>
+         </div>
+         <div id="agregar-modal" class="modal hidden">
+             <button class="close-modal-btn">×</button>
+             <div class="modal-content add-modal">
+                 <h2 id="add-modal-title">Agregar playlist</h2>
+                 <div class="btn-group">
+                     <button class="config-btn active" type="button" data-source-tab="youtube">YouTube</button>
+                     <button class="config-btn" type="button" data-source-tab="files" data-i18n="tabFiles">Mis archivos</button>
+                     <button class="config-btn" type="button" data-source-tab="spotify">Spotify</button>
+                 </div>
+                 <div id="playlist-name-group">
+                     <label for="playlist-name" data-i18n="playlistName">Nombre (opcional)</label>
+                     <input type="text" id="playlist-name" maxlength="60" autocomplete="off">
+                 </div>
+                 <form id="youtube-form" data-source-pane="youtube">
+                     <label for="youtube-url" data-i18n="youtubeUrl">Link de una playlist o video de YouTube</label>
+                     <input type="text" inputmode="url" id="youtube-url" autocomplete="off" placeholder="https://youtube.com/..." required>
+                     <button id="add-youtube-btn" class="button primary" type="submit" data-i18n="addYoutube">Agregar</button>
+                 </form>
+                 <div data-source-pane="files" style="display: none;">
+                     <p class="config-helper" data-i18n="filesHelp">Elegí uno o varios temas de este dispositivo. No se suben a internet: quedan guardados acá.</p>
+                     <label for="add-mp3-input" class="button primary" data-i18n="addMp3">Elegir archivos</label>
+                     <input type="file" id="add-mp3-input" multiple accept="audio/*,.mp3,.m4a,.wav,.ogg,.flac">
+                 </div>
+                 <div data-source-pane="spotify" style="display: none;">
+                     <form id="spotify-form" style="display: none;">
+                         <label for="spotify-url" data-i18n="spotifyUrl">Link de una playlist de Spotify</label>
+                         <input type="text" inputmode="url" id="spotify-url" autocomplete="off" placeholder="https://open.spotify.com/playlist/..." required>
+                         <button id="add-spotify-playlist-btn" class="button primary" type="submit" data-i18n="addSpotifyPlaylist">Agregar</button>
+                     </form>
+                     <div id="spotify-invitation">
+                         <p class="config-helper" data-i18n="spotifyNote">Spotify solo permite unas pocas cuentas por app. Si te interesa, pedí acceso.</p>
+                         <button id="request-access-btn" class="button" type="button" data-modal="acceso-modal" data-i18n="requestAccess">Pedir acceso</button>
+                     </div>
+                     <button id="connect-spotify-btn" class="button" type="button" data-i18n="connectSpotify">Conectar con Spotify</button>
+                     <div id="spotify-status" style="display: none; text-align: center;">
+                         <span data-i18n="connectedAs">Conectado como:</span> <span id="spotify-user" style="font-weight: bold;"></span> <button id="disconnect-spotify-btn" class="button small danger" type="button" data-i18n="disconnect">Desconectar</button>
+                     </div>
+                 </div>
              </div>
          </div>
          <div id="acceso-modal" class="modal hidden">
