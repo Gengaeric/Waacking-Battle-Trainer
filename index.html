@@ -3,130 +3,154 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Whacking Battle Trainer</title> <link rel="stylesheet" href="style.css">
+    <title>Battle Trainer</title> <link rel="stylesheet" href="style.css">
     <link rel="manifest" href="manifest.json">
-    <meta name="theme-color" content="#bb86fc">
+    <link rel="apple-touch-icon" href="images/icon-192x192.png">
+    <link rel="preload" href="fonts/barlow-condensed-800.woff2" as="font" type="font/woff2" crossorigin>
+    <meta name="theme-color" content="#0c5a53">
 </head>
-<body>
+<body data-view="empty">
     <div id="toast-container"></div>
+    <svg class="stripes" viewBox="0 0 400 300" preserveAspectRatio="none" aria-hidden="true"><path d="M0 200L400 64V96L0 232Z" fill="#f0562b"/><path d="M0 240L400 104V136L0 272Z" fill="#f6ab1c"/><path d="M0 280L400 144V176L0 312Z" fill="#fdf0cd"/></svg>
     <div class="app-container">
-        <h1 class="main-title">
-            <img src="images/icon-192x192.png" alt="App Logo" class="title-logo">
-            Whacking Battle Trainer
-        </h1>
-        <div class="language-switcher" aria-label="Selector de idioma">
-            <div class="language-group">
-                <button class="language-btn" type="button" data-lang="es" aria-label="Español">🇦🇷</button>
-                <button class="language-btn" type="button" data-lang="en" aria-label="English">🇬🇧</button>
+        <header class="top-bar">
+            <span class="brand">Battle Trainer</span>
+            <button class="menu-btn" type="button" data-modal="menu-modal" data-i18n="menu">Menú</button>
+        </header>
+        <div class="stage">
+            <!-- La radio. Con YouTube se le suma arriba la pantalla con el video -->
+            <div class="boombox">
+                <div class="tv">
+                    <div class="tv-screen">
+                        <div id="youtube-player-container"><div id="youtube-player"></div></div>
+                    </div>
+                    <div class="tv-trim" aria-hidden="true"><i></i><i></i><b></b></div>
+                </div>
+                <div class="deck"><svg id="radio" viewBox="-72 64 544 200" aria-hidden="true"></svg></div>
+                <div class="keys">
+                    <button id="end-session-btn" class="key" type="button" data-i18n-label="endSession"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5h14v14H5z"/></svg></button>
+                    <button id="prev-btn" class="key" type="button" data-i18n-label="previousSong"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h3v14H4zM20 5v14L8 12z"/></svg></button>
+                    <button id="play-pause-btn" class="key play" type="button" data-playing="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="i-play" d="M6 4l14 8-14 8z"/><path class="i-pause" d="M6 4h4v16H6zM14 4h4v16h-4z"/></svg></button>
+                    <button id="next-btn" class="key" type="button" data-i18n-label="nextSong"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17 5h3v14h-3zM4 5l12 7-12 7z"/></svg></button>
+                </div>
             </div>
-            <button id="restart-app-btn" class="restart-btn" type="button" data-i18n="restartApp" aria-label="Reiniciar app">Reiniciar app</button>
-        </div>
-        <section class="info-panel">
-            <button class="info-btn" data-modal="presentacion-modal" data-i18n="infoPresentation">Presentación</button>
-            <button class="info-btn" data-modal="tutorial-modal" data-i18n="infoTutorial">Tutorial de uso</button>
-            <button class="info-btn" data-modal="contacto-modal" data-i18n="infoContact">Contacto</button>
-        </section>
-        <div class="container">
-            <section class="panel playlist-panel">
-                <h2><span class="icon">🎵</span> <span data-i18n="myPlaylists">Playlist</span></h2>
-                <div class="playlist-buttons">
-                    <button id="choose-playlist-btn" class="button primary" type="button" data-i18n="choosePlaylist">Elegir playlist</button>
-                    <button id="add-playlist-btn" class="button" type="button" data-i18n="addPlaylist">Agregar playlist</button>
-                </div>
-                <div class="current-playlist">
-                    <h3 id="current-playlist-name"></h3>
-                    <button id="edit-playlist-btn" class="button small" type="button" style="display: none;" data-i18n="edit">Editar</button>
-                </div>
-                <ul id="playlist-ul"></ul>
-                <div id="playlist-edit-actions" style="display: none;">
-                    <button id="add-songs-btn" class="button" type="button" data-i18n="addSongs">Agregar canciones</button>
-                    <button id="rename-playlist-btn" class="button" type="button" data-i18n="rename">Cambiar nombre</button>
-                    <button id="delete-playlist-btn" class="button danger" type="button" data-i18n="deletePlaylist">Borrar playlist</button>
-                    <button id="restore-playlist-btn" class="button" type="button" data-i18n="restorePlaylist">Volver a la original</button>
-                </div>
-                <div class="playlist-status">
-                    <span id="playlist-progress">0/0</span>
-                    <span id="session-timer">00:00</span>
-                </div>
-            </section>
-            <section class="panel player-panel" id="player-panel">
-                 <div id="welcome-message">
-                     <h3 data-i18n="welcomeTitle">¡Bienvenidxs!</h3>
-                     <p style="text-align: center; line-height: 1.6;" data-i18n="welcomeText">Elegí una playlist y empezá a bailar.</p> <p style="text-align: center; font-size: 0.9em;" data-i18n="welcomeHint">Usa los botones de arriba para ver la presentación y el tutorial.</p>
-                 </div>
-                 <div id="player-controls" style="display: none;">
-                     <div class="fixed-controls">
-                        <h3 id="current-song-title"></h3>
-                        <div id="countdown-display"></div>
-                        <div class="controls-wrapper">
-                            <button id="prev-btn" class="control-btn">⏮️</button>
-                            <button id="play-pause-btn" class="control-btn play-btn">▶️</button>
-                            <button id="next-btn" class="control-btn">⏭️</button>
+
+            <main class="side">
+                <section class="view" data-for="empty">
+                    <h1 data-i18n="emptyTitle">Cargá tu música</h1>
+                    <p data-i18n="emptyText">Empezá por acá: elegí tu playlist y después ajustás la sesión a tu gusto.</p>
+                    <button class="action choose-playlist" type="button" data-i18n="choosePlaylist">Elegir playlist</button>
+                </section>
+
+                <section class="view" data-for="ready">
+                    <div class="title-row">
+                        <h1 id="current-playlist-name"></h1>
+                        <button class="link choose-playlist" type="button" data-i18n="changePlaylist">Cambiar</button>
+                    </div>
+                    <div class="config-group">
+                        <span data-i18n="roundDuration">Round</span>
+                        <div class="btn-group">
+                            <button id="duration-40" class="config-btn active" type="button" data-i18n="duration40">40 seg</button>
+                            <button id="duration-60" class="config-btn" type="button" data-i18n="duration60">1 min</button>
                         </div>
                     </div>
-                    <div id="youtube-player-container"><div id="youtube-player"></div></div>
-                    <div id="spotify-player-container" style="width: 100%; height: 80px; margin-top: 20px;"></div>
-                 </div>
-            </section>
-            <section class="panel config-panel">
-                <h2><span class="icon">⚙️</span> <span data-i18n="configTitle">Configuración</span></h2>
-               <div class="config-group">
-                   <label data-i18n="roundDuration">Duración del Round</label>
-                   <div class="btn-group">
-                       <button id="duration-40" class="config-btn active" data-i18n="duration40">40 seg</button>
-                       <button id="duration-60" class="config-btn" data-i18n="duration60">1 min</button>
-                   </div>
-               </div>
-               <div class="config-group">
-                   <label data-i18n="trainingMode">Modo de entrenamiento</label>
-                   <div class="btn-group">
-                       <button id="train-partner-no" class="config-btn active" data-i18n="trainingSolo">Solitario</button>
-                       <button id="train-partner-yes" class="config-btn" data-i18n="trainingPartner">Con alguien</button>
-                   </div>
-               </div>
-               <div class="config-group">
-                   <label for="segment-select" data-i18n="songSegment">Segmento de Canción</label>
-                   <select id="segment-select">
-                       <option value="principio" data-i18n="segmentStart">Principio</option>
-                       <option value="medio" data-i18n="segmentMiddle">Medio</option>
-                       <option value="final" data-i18n="segmentEnd">Final</option>
-                       <option value="azar" data-i18n="segmentRandom">Azar</option>
-                   </select>
-                  <p class="config-helper" data-i18n="segmentHelper">Consejo: en Argentina las batallas suelen empezar desde el principio de la canción. En modo “Con alguien”, el segmento se reproduce dos veces antes de pasar al siguiente tema.</p>
-               </div>
-               <div class="config-group">
-                   <label data-i18n="playbackOrder">Orden de Reproducción</label>
-                   <div class="btn-group">
-                       <button id="order-sequential" class="config-btn active" data-i18n="orderSequential">En orden</button>
-                       <button id="order-random" class="config-btn" data-i18n="orderRandom">Al azar</button>
-                   </div>
-               </div>
-               <div class="config-group">
-                   <label for="gap-input" data-i18n="gapBetweenSongs">Pausa entre Canciones (seg)</label>
-                   <input type="number" id="gap-input" value="3" min="0" max="10">
-               </div>
-               <div class="config-group">
-                   <label data-i18n="beepVolume">Volumen del aviso final</label>
-                   <div class="btn-group">
-                       <button class="config-btn" type="button" data-beep-level="bajo" data-i18n="beepLow">Bajo</button>
-                       <button class="config-btn active" type="button" data-beep-level="medio" data-i18n="beepMedium">Medio</button>
-                       <button class="config-btn" type="button" data-beep-level="alto" data-i18n="beepHigh">Alto</button>
-                   </div>
-               </div>
-               <div class="session-buttons">
-                   <button id="start-session-btn" data-i18n="startSession">¡COMENZAR SESIÓN!</button>
-                   <button id="end-session-btn" class="button danger" data-i18n="endSession">Finalizar Sesión</button>
-               </div>
-            </section>
+                    <div class="config-group">
+                        <span data-i18n="trainingMode">Modo</span>
+                        <div class="btn-group">
+                            <button id="train-partner-no" class="config-btn active" type="button" data-i18n="trainingSolo">Solitario</button>
+                            <button id="train-partner-yes" class="config-btn" type="button" data-i18n="trainingPartner">Con alguien</button>
+                        </div>
+                    </div>
+                    <p id="partner-helper" class="config-helper" hidden></p>
+                    <div class="config-group stacked">
+                        <span data-i18n="songSegment">Parte del tema</span>
+                        <div class="btn-group">
+                            <button class="config-btn active" type="button" data-segment="principio" data-i18n="segmentStart">Principio</button>
+                            <button class="config-btn" type="button" data-segment="medio" data-i18n="segmentMiddle">Medio</button>
+                            <button class="config-btn" type="button" data-segment="final" data-i18n="segmentEnd">Final</button>
+                            <button class="config-btn" type="button" data-segment="azar" data-i18n="segmentRandom">Azar</button>
+                        </div>
+                    </div>
+                    <button id="start-session-btn" class="action" type="button" data-i18n="startSession">Comenzar sesión</button>
+                    <details id="more-options">
+                        <summary data-i18n="moreOptions">Más opciones</summary>
+                        <div class="config-group">
+                            <span data-i18n="playbackOrder">Orden</span>
+                            <div class="btn-group">
+                                <button id="order-sequential" class="config-btn active" type="button" data-i18n="orderSequential">En orden</button>
+                                <button id="order-random" class="config-btn" type="button" data-i18n="orderRandom">Al azar</button>
+                            </div>
+                        </div>
+                        <div class="config-group">
+                            <label for="gap-input" data-i18n="gapBetweenSongs">Pausa (seg)</label>
+                            <div class="btn-group stepper">
+                                <button class="config-btn" type="button" data-gap="-1" data-i18n-label="gapLess">−</button>
+                                <input type="number" id="gap-input" value="3" min="0" max="10" inputmode="numeric">
+                                <button class="config-btn" type="button" data-gap="1" data-i18n-label="gapMore">+</button>
+                            </div>
+                        </div>
+                        <div class="config-group">
+                            <span data-i18n="beepVolume">Volumen del pip</span>
+                            <div class="btn-group">
+                                <button class="config-btn" type="button" data-beep-level="bajo" data-i18n="beepLow">Bajo</button>
+                                <button class="config-btn active" type="button" data-beep-level="medio" data-i18n="beepMedium">Medio</button>
+                                <button class="config-btn" type="button" data-beep-level="alto" data-i18n="beepHigh">Alto</button>
+                            </div>
+                        </div>
+                    </details>
+                    <details id="track-list">
+                        <summary id="track-list-title"></summary>
+                        <div class="track-actions">
+                            <button id="add-songs-btn" class="button" type="button" data-i18n="addSongs">Agregar canciones</button>
+                            <button id="edit-playlist-btn" class="button" type="button" style="display: none;" data-i18n="edit">Editar</button>
+                        </div>
+                        <ul id="playlist-ul"></ul>
+                        <div id="playlist-edit-actions" style="display: none;">
+                            <p class="config-helper" data-i18n="editsSaved">Los cambios se guardan solos.</p>
+                            <button id="rename-playlist-btn" class="button" type="button" data-i18n="rename">Cambiar nombre</button>
+                            <button id="delete-playlist-btn" class="button danger" type="button" data-i18n="deletePlaylist">Borrar playlist</button>
+                            <button id="restore-playlist-btn" class="button" type="button" data-i18n="restorePlaylist">Volver a la original</button>
+                        </div>
+                    </details>
+                </section>
+
+                <section class="view" data-for="session" id="player-panel">
+                    <h1 id="round-label" aria-live="polite"></h1>
+                    <div id="countdown-display" aria-hidden="true"></div>
+                    <p id="current-song-title"></p>
+                    <p class="playlist-status"><span id="playlist-progress">0/0</span><span id="session-timer">00:00</span></p>
+                </section>
+
+                <section class="view" data-for="done">
+                    <h1 data-i18n="doneTitle">Sesión completa</h1>
+                    <p id="done-summary"></p>
+                    <button id="again-btn" class="action" type="button" data-i18n="again">Otra vuelta</button>
+                    <button class="button choose-playlist" type="button" data-i18n="changeCassette">Cambiar cassette</button>
+                </section>
+            </main>
         </div>
     </div>
 
     <div id="modal-overlay" class="hidden">
+         <div id="menu-modal" class="modal hidden">
+             <button class="close-modal-btn">×</button>
+             <div class="modal-content menu-list">
+                 <h2 data-i18n="menu">Menú</h2>
+                 <button class="button" type="button" data-modal="tutorial-modal" data-i18n="infoTutorial">Tutorial de uso</button>
+                 <button class="button" type="button" data-modal="presentacion-modal" data-i18n="infoPresentation">Presentación</button>
+                 <button class="button" type="button" data-modal="contacto-modal" data-i18n="infoContact">Contacto</button>
+                 <div class="btn-group" aria-label="Idioma / Language">
+                     <button class="language-btn config-btn" type="button" data-lang="es">Español</button>
+                     <button class="language-btn config-btn" type="button" data-lang="en">English</button>
+                 </div>
+                 <button id="restart-app-btn" class="button" type="button" data-i18n="restartApp">Reiniciar app</button>
+             </div>
+         </div>
          <div id="presentacion-modal" class="modal hidden">
              <button class="close-modal-btn">×</button>
              <div class="modal-content">
                  <h2 data-i18n="modalPresentationTitle">Presentación</h2>
-                 <h4 data-i18n="modalPresentationSubtitle">Whacking Battle Trainer: Tu Sesión de Baile Automatizada.</h4>
+                 <h4 data-i18n="modalPresentationSubtitle">Battle Trainer: Tu Sesión de Baile Automatizada.</h4>
                  <p data-i18n="presentationIntro">Esta es una aplicación web diseñada para automatizar tus entrenamientos, replicando la sensación de una batalla o un showcase. Te permite cargar tu música, configurar los rounds y olvidarte del celular para concentrarte 100% en bailar.</p>
                  <hr>
                  <h4 data-i18n="presentationDetails">Detalles Pensados para Bailarines:</h4>
@@ -136,7 +160,7 @@
                      <li data-i18n-html="presentationTransitions"><b>Transiciones de DJ (Fade-In & Out):</b> La música no te sorprende. Sube y baja suavemente al inicio y final de cada round, dándote tiempo para empezar y terminar tu fraseo sin cortes bruscos.</li>
                      <li data-i18n-html="presentationSegments"><b>Entrenamiento por Segmentos:</b> ¿Siempre bailás los mismos 30 segundos de cada tema? Con las opciones de "Principio", "Medio" y "Final", podés forzarte a entrenar con diferentes partes de las canciones.</li>
                      <li data-i18n-html="presentationSmartRandom"><b>Modo Azar:</b> ¿Y si el tema arranca donde no lo esperás? Dejá que la app te sorprenda y animate a entrar en cualquier momento de la canción.</li>
-                    <li data-i18n-html="presentationInstantResponse"><b>Respuesta Instantánea (Modo de entrenamiento):</b> Si elegís “Con alguien”, cada canción suena en dos segmentos seguidos. Después del primer conteo de 5 beeps, la música sigue sin fade-out para que la otra persona responda al instante. Al terminar el segundo segmento, vuelven los beeps, hay fade-out y recién ahí se cambia de tema. Esto recrea la autenticidad de una batalla real.</li>
+                    <li data-i18n-html="presentationInstantResponse"><b>Respuesta instantánea:</b> Si elegís "Con alguien", primero bailás vos. Después del conteo final, el tema sigue sonando sin cortes durante el mismo tiempo, para que la otra persona responda con su entrada, como en una batalla real.</li>
                     <li data-i18n-html="presentationFocus"><b>Claridad de enfoque:</b> En “Solitario”, cada tema se reproduce una sola vez para que puedas concentrarte en tu salida y la musicalidad sin cortes extra.</li>
                      <li data-i18n-html="presentationNoInterruptions"><b>Cero Interrupciones (Pantalla Activa):</b> Al iniciar una sesión, la app evita que la pantalla de tu celular se apague. Tu única misión es bailar, sin tocar nada.</li>
                      <li data-i18n-html="presentationFlow"><b>Flujo Ininterrumpido (Anti-Errores):</b> ¿Un video de YouTube está protegido? La app te avisará con una notificación que no detiene la música y <strong>saltará automáticamente al siguiente tema</strong>. El ritmo nunca para.</li>
@@ -150,8 +174,10 @@
                  <h4 data-i18n="modalTutorialSubtitle">¡Bienvenidxs al Trainer!</h4>
                  <p data-i18n="tutorialIntro">Esta app está diseñada para que sus entrenamientos sean fluidos y enfocados. Aquí te explicamos cómo funciona:</p>
                  <ol>
-                     <li data-i18n-html="tutorialStep1"><strong>Elegí tu Música:</strong> Tocá "Elegir playlist" para usar una de las que vienen con la app, o "Agregar playlist" para sumar la tuya desde YouTube o con tus archivos de audio. Con "Editar" podés cambiar el orden y quitar canciones.</li>
-                     <li data-i18n-html="tutorialStep3"><strong>Configura tu Sesión y ¡a Bailar!:</strong> En el panel de Configuración, ajusta tu sesión. Cuando esté todo listo, ¡presioná "¡COMENZAR SESIÓN!".</li>
+                     <li data-i18n-html="tutorialStep1"></li>
+                     <li data-i18n-html="tutorialStep2"></li>
+                     <li data-i18n-html="tutorialStep3"></li>
+                     <li data-i18n-html="tutorialStep4"></li>
                  </ol>
                  <hr>
                  <h4 data-i18n="tutorialTroubleshoot">Solución a problemas comunes</h4>
@@ -165,21 +191,16 @@
          <div id="elegir-modal" class="modal hidden">
              <button class="close-modal-btn">×</button>
              <div class="modal-content">
-                 <h2 data-i18n="choosePlaylist">Elegir playlist</h2>
-                 <div id="included-section">
-                     <h4 data-i18n="danceStyles">Estilos de baile</h4>
-                     <div id="included-playlists" class="playlist-options"></div>
-                 </div>
-                 <h4 data-i18n="yourPlaylists">Mis playlists</h4>
-                 <p id="no-user-playlists" class="config-helper" data-i18n="noUserPlaylists">Todavía no agregaste ninguna.</p>
-                 <div id="user-playlists" class="playlist-options"></div>
+                 <h2 data-i18n="chooseCassette">Elegí tu cassette</h2>
+                 <div id="playlist-options" class="playlist-options"></div>
+                 <button id="use-spotify-btn" class="link" type="button" data-i18n="useSpotify">¿Usás Spotify? Conectalo o pedí acceso</button>
              </div>
          </div>
          <div id="agregar-modal" class="modal hidden">
              <button class="close-modal-btn">×</button>
              <div class="modal-content add-modal">
                  <h2 id="add-modal-title">Agregar playlist</h2>
-                 <div class="btn-group">
+                 <div id="source-tabs" class="btn-group">
                      <button class="config-btn active" type="button" data-source-tab="youtube">YouTube</button>
                      <button class="config-btn" type="button" data-source-tab="files" data-i18n="tabFiles">Mis archivos</button>
                      <button class="config-btn" type="button" data-source-tab="spotify">Spotify</button>
@@ -189,7 +210,7 @@
                      <input type="text" id="playlist-name" maxlength="60" autocomplete="off">
                  </div>
                  <form id="youtube-form" data-source-pane="youtube">
-                     <label for="youtube-url" data-i18n="youtubeUrl">Link de una playlist o video de YouTube</label>
+                     <label for="youtube-url" data-i18n="youtubeUrl">Link de una playlist de YouTube</label>
                      <input type="text" inputmode="url" id="youtube-url" autocomplete="off" placeholder="https://youtube.com/..." required>
                      <button id="add-youtube-btn" class="button primary" type="submit" data-i18n="addYoutube">Agregar</button>
                  </form>
@@ -261,6 +282,7 @@
     <script src="https://unpkg.com/dexie@3/dist/dexie.js"></script>
     <script src="https://www.youtube.com/iframe_api"></script>
     <script src="azar.js"></script>
+    <script src="cassette.js"></script>
     <script src="script.js"></script> <script src="https://sdk.scdn.co/spotify-player.js"></script>
 
     <script>

@@ -1,11 +1,11 @@
 {
-  "name": "Waacking Battle Trainer",
-  "short_name": "Waacking App",
-  "description": "Tu sistema de entrenamiento de Waacking para practicar en cualquier lugar.",
+  "name": "Battle Trainer",
+  "short_name": "Battle Trainer",
+  "description": "Entrená para tus batallas de baile, donde sea y con tu música.",
   "start_url": "./index.html",
   "display": "standalone",
-  "background_color": "#121212",
-  "theme_color": "#bb86fc",
+  "background_color": "#0c5a53",
+  "theme_color": "#0c5a53",
   "orientation": "portrait-primary",
   "icons": [
     {
