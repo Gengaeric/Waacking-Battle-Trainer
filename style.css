@@ -184,12 +184,11 @@ hr { border: none; border-top: 1px solid var(--border-color); margin: 15px 0; wi
 .button.primary:hover { background-color: var(--primary-color); }
 #playlist-name-input { background-color: #2a2a2a; border: 1px solid var(--border-color); color: var(--text-color); padding: 10px; border-radius: 6px; width: 100%; box-sizing: border-box; }
 
-#youtube-player-container { width: 100%; max-width: 640px; /* Limitar ancho máximo */ aspect-ratio: 16/9; background-color: #000; border-radius: 8px; overflow: hidden; display: none; z-index: 10; margin-top: 20px; }
+#youtube-player-container { width: 100%; max-width: 480px; aspect-ratio: 16/9; min-height: 200px; /* Mínimo que pide YouTube */ flex-shrink: 0; background-color: #000; border-radius: 8px; overflow: hidden; display: none; z-index: 10; }
 #youtube-player-container.visible { display: block; }
 #youtube-player { width: 100%; height: 100%; }
-#toggle-video-btn { font-size: 1.5rem; display: none; }
-#toast-container { position: fixed; bottom: 20px; right: 20px; z-index: 1000; display: flex; flex-direction: column; gap: 10px;}
-.toast { padding: 15px; border-radius: 8px; font-weight: bold; color: #fff; box-shadow: 0 4px 12px rgba(0,0,0,0.4); opacity: 0; transform: translateX(100%); animation: slideInFadeOut 5s forwards; }
+#toast-container { pointer-events: none; position: fixed; bottom: 20px; right: 20px; z-index: 1000; display: flex; flex-direction: column; gap: 10px;}
+.toast { pointer-events: none; /* No tapa los botones de abajo */ padding: 15px; border-radius: 8px; font-weight: bold; color: #fff; box-shadow: 0 4px 12px rgba(0,0,0,0.4); opacity: 0; transform: translateX(100%); animation: slideInFadeOut 5s forwards; }
 .toast.error { background-color: var(--danger-color); }
 .toast.success { background-color: var(--success-color); }
 .toast.info { background-color: var(--info-color); }
@@ -209,6 +208,18 @@ hr { border: none; border-top: 1px solid var(--border-color); margin: 15px 0; wi
 .modal-content li { margin-bottom: 10px; }
 .modal-content a { color: var(--primary-color); text-decoration: none; }
 .modal-content a:hover { text-decoration: underline; }
+
+/* Spotify por invitación */
+.playlist-buttons #included-music label { padding: 0; }
+#spotify-section { border: 1px solid var(--border-color); border-radius: 6px; padding: 8px 10px; }
+#spotify-section summary { cursor: pointer; font-size: 0.9rem; color: #b8b8b8; }
+#spotify-section > *:not(summary) { margin-top: 10px; }
+#spotify-invitation .button { margin-top: 8px; }
+#access-form { display: flex; flex-direction: column; gap: 8px; }
+#access-form input, #access-form textarea {
+    width: 100%; box-sizing: border-box; padding: 10px; border-radius: 6px; font: inherit; font-size: 16px;
+    background-color: #2a2a2a; border: 1px solid var(--border-color); color: var(--text-color); text-align: left; cursor: text;
+}
 
 /* Drag and Drop feedback visual */
 #playlist-ul li.dragging { opacity: 0.5; background: #333; }
