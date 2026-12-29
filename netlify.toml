@@ -7,4 +7,4 @@
 
 # En los links de prueba, la vista previa usa la imagen de ese mismo link
 [context.deploy-preview]
-  command = "sed -i \"s#https://whackingbattletrainer.netlify.app/#$DEPLOY_PRIME_URL/#\" index.html"
+  command = "sed -i \"s#https://battletrainer.netlify.app/#$DEPLOY_PRIME_URL/#\" index.html"

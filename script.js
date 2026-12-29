@@ -937,7 +937,7 @@ document.addEventListener("DOMContentLoaded", async () => {
   // --- CLAVES SPOTIFY (¡RECUERDA REEMPLAZAR!) ---
   // ⬇️ ⚠️ ¡ATENCIÓN! Pega tu Client ID real AQUÍ, DENTRO de las comillas simples.
   const SPOTIFY_CLIENT_ID = "9ae8db719a0a445fb8822143801ae24c";
-  const SPOTIFY_REDIRECT_URI = "https://whackingbattletrainer.netlify.app"; // Verifica esta URL
+  const SPOTIFY_REDIRECT_URI = "https://battletrainer.netlify.app"; // Verifica esta URL
 
   // --- PKCE Helpers (Necesarios para Spotify Auth) ---
   function generateRandomString(length) {
