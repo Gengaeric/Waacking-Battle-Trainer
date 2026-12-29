@@ -151,17 +151,20 @@ details .config-group, details .config-helper { margin-bottom: 10px; }
 .close-modal-btn { position: absolute; top: 8px; right: 8px; width: 48px; height: 48px; font-size: 38px; line-height: 1; padding: 0; }
 .menu-list { display: grid; gap: 10px; }
 .menu-list .link { justify-self: center; }
-#restart-app-btn { margin-top: 14px; }
+#restart-help { margin: 18px 0 -10px; text-align: center; }
 /* Instalar: el único botón del menú con otro color y con dibujo */
 .install-menu-btn { display: flex; align-items: center; justify-content: center; gap: 10px; min-height: 58px; margin-bottom: 6px; background: var(--orange); color: var(--ink); font: italic 800 25px/1 var(--display); clip-path: polygon(12px 0, 100% 0, calc(100% - 12px) 100%, 0 100%); }
 .install-menu-btn:focus-visible { outline-offset: -6px; outline-color: var(--ink); }
-.install-menu-btn svg, #install-bubble svg { width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+.install-menu-btn svg, .bubble svg { width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
 /* La nube: la radio pide que la instalen, solo en la pantalla de entrada */
-#install-bubble { display: none; position: absolute; right: 0; bottom: calc(100% + 40px); align-items: center; gap: 6px; height: 44px; padding: 0 16px 0 12px; background: var(--yellow); color: var(--ink); border-radius: 22px; font: italic 800 21px/1 var(--display); }
-#install-bubble::after { content: ""; position: absolute; right: 26px; top: calc(100% - 2px); width: 22px; height: 26px; background: inherit; clip-path: polygon(0 0, 100% 0, 20% 100%); }
-#install-bubble svg { width: 20px; height: 20px; }
-#install-bubble:focus-visible { outline-color: #fff; }
+.bubble { display: none; position: absolute; right: 0; bottom: calc(100% + 40px); align-items: center; gap: 6px; height: 44px; padding: 0 16px 0 12px; background: var(--yellow); color: var(--ink); border-radius: 22px; font: italic 800 21px/1 var(--display); }
+.bubble::after { content: ""; position: absolute; right: 26px; top: calc(100% - 2px); width: 22px; height: 26px; background: inherit; clip-path: polygon(0 0, 100% 0, 20% 100%); }
+.bubble svg { width: 20px; height: 20px; }
+.bubble:focus-visible { outline-color: #fff; }
 [data-view="empty"] #install-bubble { display: flex; }
+/* La otra nube ofrece las notificaciones una sola vez, al terminar la primera sesión */
+[data-view="ready"] #avisos-nube, [data-view="done"] #avisos-nube { display: flex; }
+:is([data-view="ready"], [data-view="done"]) .boombox:has(#avisos-nube:not([hidden])) { margin-top: 88px; }
 [data-view="empty"] .boombox:has(#install-bubble:not([hidden])) { margin-top: 88px; }
 .install-picture { display: block; width: 100%; margin: 14px 0; font: 600 20px "Barlow", Arial, sans-serif; }
 #install-done-btn { display: block; margin: 8px auto 0; }

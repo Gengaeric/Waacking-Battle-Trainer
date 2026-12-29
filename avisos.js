@@ -78,7 +78,7 @@ window.Avisos = (() => {
     $("avisos-hora").value = ajustes.hora;
     $("avisos-ideas").checked = ajustes.ideas;
     $("avisos-ideas-texto").textContent = t(ajustes.dias.length ? "avisosIdeasUna" : "avisosIdeasVarias");
-    $("avisos-oferta").hidden = ajustes.activos || bloqueadas;
+    $("avisos-oferta").hidden = ajustes.activos || bloqueadas || !$("avisos-nube").hidden;
   }
 
   async function activar() {
@@ -186,7 +186,22 @@ window.Avisos = (() => {
     pedir({ accion: "sesion", estilo, quien: ajustes.id || azar.valor }).catch(() => {});
   }
 
+  // La nube aparece una sola vez, al terminar la primera sesión
+  function ocultarNube() {
+    if ($("avisos-nube").hidden) return;
+    $("avisos-nube").hidden = true;
+    dibujar(); // Vuelve el enlace chico
+  }
+  function ofrecer() {
+    const sirve = disponible() ? Notification.permission !== "denied" : esIphone();
+    if (ajustes.activos || !sirve || localStorage.getItem("avisos_ofrecidos")) return;
+    localStorage.setItem("avisos_ofrecidos", "si");
+    $("avisos-nube").hidden = false;
+    $("avisos-oferta").hidden = true; // Con la nube alcanza
+  }
+
   function abrir() {
+    ocultarNube();
     dibujar();
     app.abrirVentana("avisos-modal");
     if (!clave && disponible()) traerClave().catch(() => {});
@@ -232,5 +247,5 @@ window.Avisos = (() => {
     leerAviso(location.href);
   }
 
-  return { iniciar, sincronizar, contarSesion };
+  return { iniciar, sincronizar, contarSesion, ofrecer, ocultarNube };
 })();

@@ -46,6 +46,9 @@ document.addEventListener("DOMContentLoaded", async () => {
 
   const translations = {
     es: {
+      restartHelp: '¿Algo no funciona? Probá con esto:',
+      installIos2b: 'Elegí <strong>Agregar a inicio</strong>. Si ya lo veías antes, tocalo directamente.',
+      avisosNube: '¿Te recuerdo la próxima?',
       goHome: 'Battle Trainer: volver al inicio',
       confirmGoHome: '¿Terminar la sesión y volver al inicio?',
       myCassettes: 'Mis cassettes',
@@ -89,7 +92,7 @@ document.addEventListener("DOMContentLoaded", async () => {
       installApp: 'Instalar Battle Trainer',
       installIntro: 'Vas a tener el cassette con el rayo en tu pantalla de inicio y se abre a pantalla completa, sin pasar por el navegador.',
       installIos1: 'Tocá <strong>Compartir</strong>, en la barra del navegador. Si no lo ves, está adentro de los tres puntos.',
-      installIos2: 'Bajá por la lista y elegí <strong>Agregar a inicio</strong>.',
+      installIos2: 'Bajá por la lista y tocá <strong>Ver más</strong>.',
       installIos3: 'Tocá <strong>Agregar</strong>, arriba a la derecha. ¡Listo!',
       installAndroid1: 'Abrí el menú del navegador, el de los <strong>tres puntos</strong>.',
       installAndroid2: 'Elegí <strong>Instalar app</strong> o <strong>Agregar a la pantalla principal</strong>, y confirmá.',
@@ -193,7 +196,7 @@ document.addEventListener("DOMContentLoaded", async () => {
       trainingMode: 'Modo',
       trainingSolo: "Solitario",
       trainingPartner: "Con alguien",
-      restartApp: 'Reiniciar',
+      restartApp: 'Reiniciar app',
       songSegment: 'Parte del tema',
       segmentStart: "Principio",
       segmentMiddle: "Medio",
@@ -318,6 +321,9 @@ document.addEventListener("DOMContentLoaded", async () => {
         "El link no parece ser una playlist de Spotify válida.",
     },
     en: {
+      restartHelp: 'Something not working? Try this:',
+      installIos2b: 'Choose <strong>Add to Home Screen</strong>. If you could already see it, just tap it.',
+      avisosNube: 'Remind you next time?',
       goHome: 'Battle Trainer: back to the start',
       confirmGoHome: 'End the session and go back to the start?',
       myCassettes: 'My cassettes',
@@ -361,7 +367,7 @@ document.addEventListener("DOMContentLoaded", async () => {
       installApp: 'Install Battle Trainer',
       installIntro: 'You get the cassette with the bolt on your home screen, and it opens full screen without going through the browser.',
       installIos1: 'Tap <strong>Share</strong> in the browser bar. If you do not see it, look inside the three dots.',
-      installIos2: 'Scroll down the list and choose <strong>Add to Home Screen</strong>.',
+      installIos2: 'Scroll down the list and tap <strong>View More</strong>.',
       installIos3: 'Tap <strong>Add</strong>, at the top right. Done!',
       installAndroid1: 'Open the browser menu, the one with the <strong>three dots</strong>.',
       installAndroid2: 'Choose <strong>Install app</strong> or <strong>Add to Home screen</strong>, and confirm.',
@@ -465,7 +471,7 @@ document.addEventListener("DOMContentLoaded", async () => {
       trainingMode: 'Mode',
       trainingSolo: "Solo",
       trainingPartner: "With someone",
-      restartApp: 'Restart',
+      restartApp: 'Restart app',
       songSegment: 'Part of the song',
       segmentStart: "Start",
       segmentMiddle: "Middle",
@@ -1846,6 +1852,7 @@ document.addEventListener("DOMContentLoaded", async () => {
     const own = findUserPlaylist(id);
     if (!style && !own) return;
     if (isSessionActive) await endSession();
+    window.Avisos.ocultarNube();
     currentPlaylistId = id;
     sessionDone = null;
     playlist = style ? getIncludedTracks(style) : [...own.tracks];
@@ -1858,6 +1865,7 @@ document.addEventListener("DOMContentLoaded", async () => {
   document.getElementById("home-btn").addEventListener("click", async () => {
     if (isSessionActive && !confirm(t("confirmGoHome"))) return;
     await endSession();
+    window.Avisos.ocultarNube();
     currentPlaylistId = null;
     playlist = [];
     sessionDone = null;
@@ -2608,6 +2616,7 @@ document.addEventListener("DOMContentLoaded", async () => {
     }
     if (playlist.some((s) => s.type === "mp3")) unlockAudio();
     requestWakeLock();
+    window.Avisos.ocultarNube();
     isSessionActive = true;
     isPaused = false;
     createPlaybackOrder();
@@ -3500,7 +3509,7 @@ document.addEventListener("DOMContentLoaded", async () => {
     }
   }
 
-  async function endSession({ completed = false } = {}) {
+  async function endSession({ completed = false, offer = completed } = {}) {
     //PASO VII
     console.log("[App Logic] endSession llamado...");
     if (!isSessionActive && isPaused) {
@@ -3510,6 +3519,7 @@ document.addEventListener("DOMContentLoaded", async () => {
     isSessionActive = false;
     isPaused = true;
     const trackCount = playbackOrder.length;
+    const hasDanced = completed || currentOrderPosition > 0;
     playbackOrder = [];
     currentOrderPosition = 0;
     partnerSegmentIndex = 0;
@@ -3577,9 +3587,11 @@ document.addEventListener("DOMContentLoaded", async () => {
     resetSessionTimer();
     updatePlaylistUI();
 
+    if (offer && hasDanced) window.Avisos.ofrecer();
+
     console.log("[App Logic] Sesión finalizada.");
   }
-  endSessionBtn.addEventListener("click", () => endSession());
+  endSessionBtn.addEventListener("click", () => endSession({ offer: true }));
 
   playPauseBtn.addEventListener("click", async () => {
     //PASO VIII

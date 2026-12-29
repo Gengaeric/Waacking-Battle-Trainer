@@ -21,7 +21,8 @@
         <div class="stage">
             <!-- La radio. Con YouTube se le suma arriba la pantalla con el video -->
             <div class="boombox">
-                <button id="install-bubble" type="button" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3V14M7 10L12 15L17 10M4 20H20"/></svg><span data-i18n="installBubble">¡Instalame!</span></button>
+                <button id="avisos-nube" class="bubble" type="button" data-avisos hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 17V11A7 7 0 0 1 19 11V17L21 19H3ZM10 22H14"/></svg><span data-i18n="avisosNube">¿Te recuerdo la próxima?</span></button>
+                <button id="install-bubble" class="bubble" type="button" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3V14M7 10L12 15L17 10M4 20H20"/></svg><span data-i18n="installBubble">¡Instalame!</span></button>
                 <div class="tv">
                     <div class="tv-screen">
                         <div id="youtube-player-container"><div id="youtube-player"></div></div>
@@ -149,7 +150,8 @@
                      <button class="language-btn config-btn" type="button" data-lang="es">Español</button>
                      <button class="language-btn config-btn" type="button" data-lang="en">English</button>
                  </div>
-                 <button id="restart-app-btn" class="link" type="button" data-i18n="restartApp">Reiniciar</button>
+                 <p id="restart-help" class="config-helper" data-i18n="restartHelp">¿Algo no funciona? Probá con esto:</p>
+                 <button id="restart-app-btn" class="link" type="button" data-i18n="restartApp">Reiniciar app</button>
              </div>
          </div>
          <div id="avisos-modal" class="modal hidden">
@@ -183,7 +185,8 @@
                  <p data-install-guide="chrome edge safari other" data-i18n="installIntroDesktop"></p>
                  <ol class="install-steps" data-install-guide="ios">
                      <li><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M17 19H12V42H36V19H31M24 29V6M16 13L24 5L32 13"/></svg><span data-i18n-html="installIos1"></span></li>
-                     <li><svg viewBox="0 0 48 48" aria-hidden="true"><rect x="8" y="8" width="32" height="32" rx="7"/><path d="M24 16V32M16 24H32"/></svg><span data-i18n-html="installIos2"></span></li>
+                     <li><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M10 17L24 31L38 17"/></svg><span data-i18n-html="installIos2"></span></li>
+                     <li><svg viewBox="0 0 48 48" aria-hidden="true"><rect x="8" y="8" width="32" height="32" rx="7"/><path d="M24 16V32M16 24H32"/></svg><span data-i18n-html="installIos2b"></span></li>
                      <li><img src="images/icon-192x192.png" alt="" width="48" height="48"><span data-i18n-html="installIos3"></span></li>
                  </ol>
                  <ol class="install-steps" data-install-guide="android">
