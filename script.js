@@ -46,6 +46,16 @@ document.addEventListener("DOMContentLoaded", async () => {
 
   const translations = {
     es: {
+      ytAyudaTitulo: '¿Cómo encuentro el link?',
+      ytAyudaIntro: 'Tiene que ser una playlist: una lista de videos, un tema en cada uno. Un video largo con varios temas cuenta como uno solo.',
+      ytPaso1: 'En YouTube, buscá una lista. Se reconoce porque dice <strong>Playlist</strong> o <strong>Lista de reproducción</strong> y cuántos videos tiene.',
+      ytPaso2: 'Abrila y tocá <strong>Compartir</strong> en la lista, no en un video. Después, copiá el link.',
+      ytPaso3: 'Fijate que el link diga <strong>list=</strong> en alguna parte. ¡Es ese!',
+      ytUnVideo: 'Ese link es de un solo video. Para entrenar con varios temas, compartí la playlist entera.',
+      ytMix: 'Ese es un Mix que YouTube arma para vos, y no lo puedo abrir. Buscá una playlist creada por alguien.',
+      ytPrivada: 'No pude abrir esa playlist. Si es tuya, ponela como pública o no listada.',
+      ytNoEs: 'Ese link no es de una playlist de YouTube. Abajo te muestro cómo encontrarlo.',
+      ytIgual: 'Agregar solo ese video',
       restartHelp: '¿Algo no funciona? Probá con esto:',
       installIos2b: 'Elegí <strong>Agregar a inicio</strong>. Si ya lo veías antes, tocalo directamente.',
       avisosNube: '¿Te recuerdo la próxima?',
@@ -294,7 +304,6 @@ document.addEventListener("DOMContentLoaded", async () => {
       toastMp3SaveError: 'No se pudieron guardar todos los temas. Puede que falte espacio en el dispositivo.',
       toastYoutubeLoading: "Cargando playlist...",
       toastYoutubeApiMissing: "Error: Falta la clave de API.",
-      toastYoutubeInvalidUrl: "URL de YouTube no válida.",
       toastYoutubeLoadError: "Error al cargar desde YouTube.",
       confirmDeletePlaylist: '¿Borrar la playlist "{name}"?',
       toastSessionEnded: "La sesión se finalizó.",
@@ -321,6 +330,16 @@ document.addEventListener("DOMContentLoaded", async () => {
         "El link no parece ser una playlist de Spotify válida.",
     },
     en: {
+      ytAyudaTitulo: 'How do I find the link?',
+      ytAyudaIntro: 'It has to be a playlist: a list of videos with one song each. One long video with many songs counts as a single song.',
+      ytPaso1: 'On YouTube, look for a list. It says <strong>Playlist</strong> and how many videos it has.',
+      ytPaso2: 'Open it and tap <strong>Share</strong> on the list, not on a video. Then copy the link.',
+      ytPaso3: 'Check that the link says <strong>list=</strong> somewhere. That is the one!',
+      ytUnVideo: 'That link is for a single video. To train with several songs, share the whole playlist.',
+      ytMix: 'That is a Mix YouTube makes just for you, and I cannot open it. Look for a playlist someone created.',
+      ytPrivada: 'I could not open that playlist. If it is yours, set it to public or unlisted.',
+      ytNoEs: 'That is not a YouTube playlist link. See below how to find it.',
+      ytIgual: 'Add just that video',
       restartHelp: 'Something not working? Try this:',
       installIos2b: 'Choose <strong>Add to Home Screen</strong>. If you could already see it, just tap it.',
       avisosNube: 'Remind you next time?',
@@ -568,7 +587,6 @@ document.addEventListener("DOMContentLoaded", async () => {
       toastMp3SaveError: 'Some tracks could not be saved. The device may be out of space.',
       toastYoutubeLoading: "Loading playlist...",
       toastYoutubeApiMissing: "Error: Missing API key.",
-      toastYoutubeInvalidUrl: "Invalid YouTube URL.",
       toastYoutubeLoadError: "Error loading from YouTube.",
       confirmDeletePlaylist: 'Delete the playlist "{name}"?',
       toastSessionEnded: "The session ended.",
@@ -2056,6 +2074,8 @@ document.addEventListener("DOMContentLoaded", async () => {
   function openAddModal(targetId, source = "youtube") {
     addTargetId = targetId;
     playlistNameField.value = "";
+    hideYoutubeNotice();
+    youtubeHelp.open = false;
     showSourceTab(source);
     refreshPlaylistTexts();
     openModal("agregar-modal");
@@ -2075,6 +2095,7 @@ document.addEventListener("DOMContentLoaded", async () => {
       ? t("addSongsTo", { name: getPlaylistName(addTargetId) })
       : t(titleKey);
     document.getElementById("source-tabs").hidden = !isExtending;
+    document.getElementById("youtube-intro").hidden = isExtending;
     document.querySelector('[data-source-tab="spotify"]').hidden = !hasSpotify;
     document.querySelector('label[for="youtube-url"]').textContent = t(
       isExtending ? "youtubeUrlSongs" : "youtubeUrl",
@@ -2269,67 +2290,98 @@ document.addEventListener("DOMContentLoaded", async () => {
       `https://www.googleapis.com/youtube/v3/${resource}?${query}`,
     );
     const data = await response.json();
-    if (data.error) throw new Error(data.error.message);
+    if (data.error) {
+      const error = new Error(data.error.message);
+      error.code = data.error.code;
+      error.reason = data.error.errors?.[0]?.reason;
+      throw error;
+    }
     return data;
   }
 
+  // Explica qué tiene de raro el link y abre los pasos para encontrar el correcto
+  const youtubeNotice = document.getElementById("youtube-aviso");
+  const youtubeAnywayBtn = document.getElementById("youtube-igual-btn");
+  const youtubeHelp = document.getElementById("youtube-ayuda");
+  function showYoutubeNotice(key, canAddVideo = false) {
+    youtubeNotice.firstElementChild.textContent = t(key);
+    youtubeAnywayBtn.hidden = !canAddVideo;
+    youtubeNotice.hidden = false;
+    youtubeHelp.open = true;
+  }
+  const hideYoutubeNotice = () => (youtubeNotice.hidden = true);
   document
-    .getElementById("youtube-form")
-    .addEventListener("submit", async (e) => {
-      e.preventDefault();
-      const field = document.getElementById("youtube-url");
-      const videoId = extractVideoID(field.value);
-      const playlistId = extractPlaylistID(field.value);
-      if (!videoId && !playlistId) {
-        showToast(t("toastYoutubeInvalidUrl"), "error");
-        return;
+    .getElementById("youtube-url")
+    .addEventListener("input", hideYoutubeNotice);
+  youtubeAnywayBtn.addEventListener("click", () => loadFromYoutube(true));
+  document.getElementById("youtube-form").addEventListener("submit", (e) => {
+    e.preventDefault();
+    loadFromYoutube();
+  });
+
+  async function loadFromYoutube(onlyVideo = false) {
+    const field = document.getElementById("youtube-url");
+    hideYoutubeNotice();
+    const videoId = extractVideoID(field.value);
+    const playlistId = onlyVideo ? null : extractPlaylistID(field.value);
+    if (!videoId && !playlistId) return showYoutubeNotice("ytNoEs");
+    // Al sumar temas a una playlist que ya existe, un video suelto está bien
+    if (!playlistId && !onlyVideo && !getPlaylistName(addTargetId)) {
+      return showYoutubeNotice("ytUnVideo", true);
+    }
+    showToast(t("toastYoutubeLoading"), "info");
+    addYoutubeBtn.disabled = true;
+    try {
+      const tracks = [];
+      let name = null;
+      if (playlistId) {
+        let pageToken = "";
+        do {
+          const data = await fetchYoutube("playlistItems", {
+            maxResults: 50,
+            playlistId,
+            pageToken,
+          });
+          data.items.forEach(({ snippet }) => {
+            if (
+              snippet.resourceId.videoId &&
+              snippet.title !== "Private video" &&
+              snippet.title !== "Deleted video"
+            ) {
+              tracks.push({
+                name: snippet.title,
+                id: snippet.resourceId.videoId,
+                type: "youtube",
+              });
+            }
+          });
+          pageToken = data.nextPageToken;
+        } while (pageToken);
+        name = await fetchYoutube("playlists", { id: playlistId })
+          .then((data) => data.items?.[0]?.snippet.title)
+          .catch(() => null);
+      } else {
+        const data = await fetchYoutube("videos", { id: videoId });
+        name = data.items[0].snippet.title;
+        tracks.push({ name, id: videoId, type: "youtube" });
       }
-      showToast(t("toastYoutubeLoading"), "info");
-      addYoutubeBtn.disabled = true;
-      try {
-        const tracks = [];
-        let name = null;
-        if (playlistId) {
-          let pageToken = "";
-          do {
-            const data = await fetchYoutube("playlistItems", {
-              maxResults: 50,
-              playlistId,
-              pageToken,
-            });
-            data.items.forEach(({ snippet }) => {
-              if (
-                snippet.resourceId.videoId &&
-                snippet.title !== "Private video" &&
-                snippet.title !== "Deleted video"
-              ) {
-                tracks.push({
-                  name: snippet.title,
-                  id: snippet.resourceId.videoId,
-                  type: "youtube",
-                });
-              }
-            });
-            pageToken = data.nextPageToken;
-          } while (pageToken);
-          name = await fetchYoutube("playlists", { id: playlistId })
-            .then((data) => data.items?.[0]?.snippet.title)
-            .catch(() => null);
-        } else {
-          const data = await fetchYoutube("videos", { id: videoId });
-          name = data.items[0].snippet.title;
-          tracks.push({ name, id: videoId, type: "youtube" });
-        }
-        if (tracks.length === 0) throw new Error("La playlist está vacía.");
-        field.value = "";
-        await playlistsReady;
-        await addTracks(name, tracks);
-      } catch (error) {
-        console.error(error);
+      if (tracks.length === 0) throw new Error("La playlist está vacía.");
+      field.value = "";
+      await playlistsReady;
+      await addTracks(name, tracks);
+    } catch (error) {
+      console.error(error);
+      const isClosed = error.code === 404 || /^playlist/.test(error.reason);
+      if (playlistId && isClosed) {
+        // Los Mix automáticos tienen un link que empieza con RD
+        const key = /^RD/.test(playlistId) ? "ytMix" : "ytPrivada";
+        showYoutubeNotice(key, !!videoId);
+      } else {
         showToast(t("toastYoutubeLoadError"), "error");
       }
-      addYoutubeBtn.disabled = false;
-    });
+    }
+    addYoutubeBtn.disabled = false;
+  }
   function extractVideoID(url) {
     const regExp =
       /^.*(youtu.be\/|v\/|u\/\w\/|embed\/|watch\?v=|\&v=)([^#\&\?]*).*/;
