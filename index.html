@@ -362,8 +362,30 @@
 
     <script>
         if ('serviceWorker' in navigator) {
+            // Cuando llega una versión nueva, la app se recarga sola.
+            // Si la persona está haciendo algo, espera a que salga; nunca corta una sesión
+            let hayNueva = false;
+            const teniaVersion = !!navigator.serviceWorker.controller;
+            const enUso = () => document.body.dataset.view !== 'empty' || !!location.hash ||
+                !document.getElementById('modal-overlay').classList.contains('hidden');
+            navigator.serviceWorker.addEventListener('controllerchange', () => {
+                if (!teniaVersion || hayNueva) return;
+                hayNueva = true;
+                if (!enUso()) location.reload();
+            });
+            document.addEventListener('visibilitychange', () => {
+                if (hayNueva && document.visibilityState === 'hidden' && document.body.dataset.view !== 'session') location.reload();
+            });
             window.addEventListener('load', () => {
-                navigator.serviceWorker.register('./sw.js').then(reg => console.log('SW Registrado')).catch(err => console.log('SW Error:', err));
+                navigator.serviceWorker.register('./sw.js').then(reg => {
+                    // Al volver a la app, busca si hay una versión nueva
+                    let ultima = Date.now();
+                    document.addEventListener('visibilitychange', () => {
+                        if (document.visibilityState !== 'visible' || Date.now() - ultima < 600000) return;
+                        ultima = Date.now();
+                        reg.update().catch(() => {});
+                    });
+                }).catch(err => console.log('SW Error:', err));
             });
         }
     </script>
