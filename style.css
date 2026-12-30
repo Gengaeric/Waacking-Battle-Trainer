@@ -209,6 +209,10 @@ details .config-group, details .config-helper { margin-bottom: 10px; }
 .modal #add-mp3-input { display: none; }
 .add-modal, .add-modal form, .add-modal > div:not(.btn-group), #access-form { display: flex; flex-direction: column; gap: 10px; }
 .add-modal .config-btn { flex: 1; }
+#youtube-ayuda { border-color: var(--edge); }
+#youtube-ayuda .install-steps { margin: 6px 0 0; }
+#youtube-aviso { padding: 12px 14px; background: var(--yellow); }
+#youtube-aviso p { margin: 0; font-weight: 600; }
 .add-modal > .btn-group { margin-bottom: 6px; }
 
 /* --- Avisos: abajo, lejos del video --- */
