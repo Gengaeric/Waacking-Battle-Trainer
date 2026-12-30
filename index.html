@@ -29,6 +29,7 @@
     <div class="app-container">
         <header class="top-bar">
             <button id="home-btn" class="brand" type="button" data-i18n-label="goHome"><img src="images/logo.svg" alt="" width="47" height="44">Battle Trainer</button>
+            <button id="share-btn" class="share-btn" type="button" data-share data-i18n-label="shareApp"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8.6 10.7L15.4 6.8M8.6 13.3L15.4 17.2"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="5.5" r="3"/><circle cx="18" cy="18.5" r="3"/></svg></button>
             <button class="menu-btn" type="button" data-modal="menu-modal" data-i18n="menu">Menú</button>
         </header>
         <div class="stage">
@@ -155,6 +156,7 @@
              <div class="modal-content menu-list">
                  <h2 data-i18n="menu">Menú</h2>
                  <button id="install-btn" class="install-menu-btn" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3V14M7 10L12 15L17 10M4 20H20"/></svg><span data-i18n="installApp">Instalar Battle Trainer</span></button>
+                 <button class="button with-icon" type="button" data-share><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8.6 10.7L15.4 6.8M8.6 13.3L15.4 17.2"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="5.5" r="3"/><circle cx="18" cy="18.5" r="3"/></svg><span data-i18n="shareApp">Compartir la app</span></button>
                  <button class="button" type="button" data-modal="presentacion-modal" data-i18n="infoPresentation">Presentación</button>
                  <button class="button" type="button" data-modal="tutorial-modal" data-i18n="infoTutorial">Tutorial de uso</button>
                  <button class="button" type="button" data-modal="contacto-modal" data-i18n="infoContact">Contacto</button>
@@ -276,6 +278,30 @@
                      <li data-i18n-html="tutorialIssuePlaylist"><b>"No se carga la playlist de Spotify":</b> Asegúrate de estar conectado a internet y de haber iniciado sesión con Spotify en la app. Verifica que el link sea correcto.</li>
                      <li data-i18n-html="tutorialIssueAudio"><b>"No se escucha nada":</b> Revisá que el volumen de 'multimedia' de tu celular no esté en silencio.</li>
                  </ul>
+             </div>
+         </div>
+         <div id="compartir-modal" class="modal hidden">
+             <button class="close-modal-btn">×</button>
+             <div class="modal-content add-modal">
+                 <h2 data-i18n="shareApp">Compartir la app</h2>
+                 <p data-i18n="shareIntro">Enviale esto a quien quieras invitar a entrenar:</p>
+                 <p id="share-message"></p>
+                 <a id="share-whatsapp" class="button primary" target="_blank" rel="noopener" data-i18n="shareWhatsapp">Enviar por WhatsApp</a>
+                 <button id="share-copy" class="button" type="button" data-i18n="shareCopy">Copiar mensaje</button>
+                 <button id="share-other" class="button" type="button" data-i18n="shareOther" hidden>Otras apps</button>
+             </div>
+         </div>
+         <div id="opciones-modal" class="modal hidden">
+             <button class="close-modal-btn">×</button>
+             <div class="modal-content add-modal">
+                 <h2 data-i18n="playlistOptionsTitle">Tu cassette</h2>
+                 <form id="rename-form">
+                     <label for="rename-field" data-i18n="playlistNameLabel">Nombre</label>
+                     <input type="text" id="rename-field" maxlength="60" autocomplete="off" required>
+                     <button class="button primary" type="submit" data-i18n="save">Guardar</button>
+                 </form>
+                 <button id="options-edit-btn" class="button" type="button" data-i18n="editSongs">Editar canciones</button>
+                 <button id="options-delete-btn" class="button danger" type="button" data-i18n="deletePlaylist">Borrar playlist</button>
              </div>
          </div>
          <div id="elegir-modal" class="modal hidden">

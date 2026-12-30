@@ -30,6 +30,11 @@ p { margin: 0; }
 .top-bar { display: flex; justify-content: space-between; align-items: center; padding: 8px 0; }
 .brand { min-height: 48px; padding: 0; color: inherit; white-space: nowrap; display: flex; align-items: center; gap: 9px; font: italic 800 25px/1 var(--display); }
 .brand img { flex: none; margin: -2px 0; }
+.share-btn { display: grid; place-items: center; width: 44px; height: 44px; margin-left: auto; margin-right: 10px; padding: 0; }
+.share-btn svg, .with-icon svg { width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; }
+.with-icon { display: flex; align-items: center; justify-content: center; gap: 9px; }
+[data-view="session"] .share-btn { display: none; }
+@media (max-width: 359px) { .share-btn { display: none; } }
 .menu-btn { display: flex; align-items: center; gap: 9px; min-height: 44px; padding: 0 2px; font-weight: 600; }
 .menu-btn::after { content: ""; width: 24px; height: 15px; border-block: 3px solid; background: linear-gradient(currentColor, currentColor) center / 100% 3px no-repeat; }
 .stage { flex: 1; display: flex; flex-direction: column; gap: 18px; }
@@ -57,7 +62,7 @@ p { margin: 0; }
 
 .carrete, .cono { transform-box: fill-box; transform-origin: center; }
 .barra { transform-box: fill-box; transform-origin: bottom; opacity: 0.25; }
-.etiqueta { font: italic 700 24px var(--display); }
+.etiqueta { font-family: var(--display); font-style: italic; font-weight: 700; }
 .sonando .carrete { animation: girar 2.2s linear infinite; }
 .sonando .cono { animation: golpe 0.5s ease-out infinite; }
 .sonando .barra { opacity: 1; animation: nivel 0.5s ease-out infinite; }
@@ -192,6 +197,12 @@ details .config-group, details .config-helper { margin-bottom: 10px; }
 #elegir-modal h3 { margin: 0 0 12px; font: italic 800 25px/1 var(--display); }
 #own-options ~ h3 { margin-top: 18px; padding-top: 18px; border-top: 2px solid var(--edge); }
 .playlist-options { display: grid; grid-template-columns: repeat(auto-fill, minmax(130px, 1fr)); gap: 14px; }
+.own-cassette { position: relative; align-self: start; display: grid; }
+.own-cassette .playlist-option small { padding-right: 44px; }
+.options-btn { position: absolute; right: 0; bottom: -10px; width: 48px; height: 44px; padding: 0 0 8px; display: grid; place-items: end center; }
+.options-btn svg { width: 24px; height: 24px; fill: currentColor; }
+#share-whatsapp { text-decoration: none; }
+#share-message { margin: 0; padding: 12px 14px; background: #fff; border: 2px solid var(--ink); overflow-wrap: anywhere; white-space: pre-line; user-select: text; -webkit-user-select: text; }
 .playlist-option { align-self: start; padding: 0; text-align: left; transition: transform 0.15s; }
 .playlist-option:hover { transform: translateY(-4px); }
 .playlist-option:active { transform: scale(0.96); }
