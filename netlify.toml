@@ -1,6 +1,9 @@
 # La app no necesita compilarse; esto es solo para el servicio de notificaciones
 [build.environment]
   NODE_VERSION = "22"
+  # La clave de YouTube es pública a propósito: la usa el navegador y Google la
+  # limita a la dirección de la app. El control de claves sigue para las demás.
+  SECRETS_SCAN_SMART_DETECTION_OMIT_VALUES = "AIzaSyA6wF3-pNvpehYHxvN-6inVEGTsNTzWEic"
 
 [functions]
   node_bundler = "esbuild"
