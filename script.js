@@ -46,6 +46,20 @@ document.addEventListener("DOMContentLoaded", async () => {
 
   const translations = {
     es: {
+      shareApp: 'Compartir la app',
+      shareIntro: 'Enviale esto a quien quieras invitar a entrenar:',
+      shareText: 'Mirá esta app para entrenar batallas de baile ⚡ Ponés música y te va marcando los rounds. Es gratis.',
+      shareWhatsapp: 'Enviar por WhatsApp',
+      shareCopy: 'Copiar mensaje',
+      shareOther: 'Otras apps',
+      toastCopied: 'Mensaje copiado. Pegalo donde quieras.',
+      toastCopyError: 'No pude copiarlo. Mantené apretado el texto para copiarlo.',
+      playlistOptions: 'Opciones de {name}',
+      playlistOptionsTitle: 'Tu cassette',
+      playlistNameLabel: 'Nombre',
+      save: 'Guardar',
+      editSongs: 'Editar canciones',
+      toastRenamed: 'Nombre guardado.',
       ytAyudaTitulo: '¿Cómo encuentro el link?',
       ytAyudaIntro: 'Tiene que ser una playlist: una lista de videos, un tema en cada uno. Un video largo con varios temas cuenta como uno solo.',
       ytPaso1: 'En YouTube, buscá una lista. Se reconoce porque dice <strong>Playlist</strong> o <strong>Lista de reproducción</strong> y cuántos videos tiene.',
@@ -158,6 +172,7 @@ document.addEventListener("DOMContentLoaded", async () => {
       addSongs: 'Agregar canciones',
       addSongsTo: 'Agregar canciones a "{name}"',
       songCount: '{count} temas',
+      songCountOne: '1 tema',
       edit: 'Editar',
       doneEditing: 'Listo',
       rename: 'Cambiar nombre',
@@ -172,7 +187,6 @@ document.addEventListener("DOMContentLoaded", async () => {
       moveUp: 'Subir',
       moveDown: 'Bajar',
       remove: 'Quitar',
-      promptRename: 'Nuevo nombre de la playlist:',
       defaultFilesName: 'Mis temas',
       defaultPlaylistName: 'Mi playlist {count}',
       toastPlaylistReady: '"{name}" lista para usar.',
@@ -330,6 +344,20 @@ document.addEventListener("DOMContentLoaded", async () => {
         "El link no parece ser una playlist de Spotify válida.",
     },
     en: {
+      shareApp: 'Share the app',
+      shareIntro: 'Send this to anyone you want to invite to train:',
+      shareText: 'Check out this app to train for dance battles ⚡ You play music and it calls the rounds for you. It is free.',
+      shareWhatsapp: 'Send on WhatsApp',
+      shareCopy: 'Copy message',
+      shareOther: 'Other apps',
+      toastCopied: 'Message copied. Paste it anywhere.',
+      toastCopyError: 'I could not copy it. Press and hold the text to copy it.',
+      playlistOptions: 'Options for {name}',
+      playlistOptionsTitle: 'Your cassette',
+      playlistNameLabel: 'Name',
+      save: 'Save',
+      editSongs: 'Edit songs',
+      toastRenamed: 'Name saved.',
       ytAyudaTitulo: 'How do I find the link?',
       ytAyudaIntro: 'It has to be a playlist: a list of videos with one song each. One long video with many songs counts as a single song.',
       ytPaso1: 'On YouTube, look for a list. It says <strong>Playlist</strong> and how many videos it has.',
@@ -442,6 +470,7 @@ document.addEventListener("DOMContentLoaded", async () => {
       addSongs: 'Add songs',
       addSongsTo: 'Add songs to "{name}"',
       songCount: '{count} songs',
+      songCountOne: '1 song',
       edit: 'Edit',
       doneEditing: 'Done',
       rename: 'Rename',
@@ -456,7 +485,6 @@ document.addEventListener("DOMContentLoaded", async () => {
       moveUp: 'Move up',
       moveDown: 'Move down',
       remove: 'Remove',
-      promptRename: 'New playlist name:',
       defaultFilesName: 'My tracks',
       defaultPlaylistName: 'My playlist {count}',
       toastPlaylistReady: '"{name}" is ready.',
@@ -871,6 +899,33 @@ document.addEventListener("DOMContentLoaded", async () => {
   languageButtons.forEach((btn) => {
     btn.addEventListener("click", () => setLanguage(btn.dataset.lang));
   });
+  // --- Compartir la app ---
+  const APP_URL = "https://battletrainer.netlify.app";
+  const shareOther = document.getElementById("share-other");
+  const getShareMessage = () => `${t("shareText")}\n${APP_URL}`;
+  shareOther.hidden = !navigator.share;
+  document.querySelectorAll("[data-share]").forEach((btn) =>
+    btn.addEventListener("click", () => {
+      document.getElementById("share-message").textContent = getShareMessage();
+      document.getElementById("share-whatsapp").href =
+        `https://wa.me/?text=${encodeURIComponent(getShareMessage())}`;
+      openModal("compartir-modal");
+    }),
+  );
+  document.getElementById("share-copy").addEventListener("click", async () => {
+    try {
+      await navigator.clipboard.writeText(getShareMessage());
+      showToast(t("toastCopied"), "success");
+    } catch (error) {
+      console.error("[Compartir] No se pudo copiar:", error);
+      showToast(t("toastCopyError"), "error");
+    }
+  });
+  shareOther.addEventListener("click", () => {
+    // Si la persona cierra la ventana sin compartir, no es un error
+    navigator.share({ text: t("shareText"), url: APP_URL }).catch(() => {});
+  });
+
   if (restartAppBtn) {
     restartAppBtn.addEventListener("click", () => window.location.reload());
   }
@@ -2004,11 +2059,33 @@ document.addEventListener("DOMContentLoaded", async () => {
       button.addEventListener("click", onClick);
       return button;
     };
+    // Los cassettes propios suman los tres puntos; con el clic derecho (o
+    // manteniendo apretado en Android) se abre lo mismo
+    const withOptions = (button, id) => {
+      const wrapper = document.createElement("div");
+      wrapper.className = "own-cassette";
+      const dots = document.createElement("button");
+      dots.type = "button";
+      dots.className = "options-btn";
+      dots.innerHTML =
+        '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="4" cy="12" r="2.6"/><circle cx="12" cy="12" r="2.6"/><circle cx="20" cy="12" r="2.6"/></svg>';
+      dots.setAttribute(
+        "aria-label",
+        t("playlistOptions", { name: getPlaylistName(id) }),
+      );
+      dots.addEventListener("click", () => openPlaylistOptions(id, true));
+      wrapper.addEventListener("contextmenu", (e) => {
+        e.preventDefault();
+        openPlaylistOptions(id, true);
+      });
+      wrapper.append(button, dots);
+      return wrapper;
+    };
     const fill = (containerId, items) => {
       const container = document.getElementById(containerId);
       container.innerHTML = "";
       items.forEach(({ id, count }) => {
-        const songs = t("songCount", { count });
+        const songs = t(count === 1 ? "songCountOne" : "songCount", { count });
         const button = makeOption(
           getPlaylistName(id),
           getCassetteColor(id),
@@ -2019,7 +2096,9 @@ document.addEventListener("DOMContentLoaded", async () => {
           },
         );
         button.classList.toggle("active", id === currentPlaylistId);
-        container.appendChild(button);
+        container.appendChild(
+          findUserPlaylist(id) ? withOptions(button, id) : button,
+        );
       });
       return container;
     };
@@ -2124,30 +2203,74 @@ document.addEventListener("DOMContentLoaded", async () => {
   document
     .getElementById("add-songs-btn")
     .addEventListener("click", () => openAddModal(currentPlaylistId));
-  document
-    .getElementById("rename-playlist-btn")
-    .addEventListener("click", () => {
-      const own = findUserPlaylist(currentPlaylistId);
-      const name = own && prompt(t("promptRename"), own.name)?.trim();
-      if (!name) return;
-      own.name = name;
-      store("mis_playlists", userPlaylists);
-      updatePlaylistUI();
-    });
-  document
-    .getElementById("delete-playlist-btn")
-    .addEventListener("click", async () => {
-      const own = findUserPlaylist(currentPlaylistId);
-      if (!own || !confirm(t("confirmDeletePlaylist", { name: own.name })))
-        return;
-      userPlaylists = userPlaylists.filter((p) => p !== own);
-      store("mis_playlists", userPlaylists);
-      deleteUnusedFiles(own.tracks);
+  // Nombre, canciones y borrado de una playlist propia. Se abre desde su
+  // cassette (y al terminar vuelve ahí) o desde la lista de canciones
+  let optionsId = null;
+  let optionsFromChooser = false;
+  function openPlaylistOptions(id, fromChooser = false) {
+    const own = findUserPlaylist(id);
+    if (!own) return;
+    optionsId = id;
+    optionsFromChooser = fromChooser;
+    document.getElementById("rename-field").value = own.name;
+    openModal("opciones-modal");
+  }
+  function leavePlaylistOptions() {
+    updatePlaylistUI();
+    if (!optionsFromChooser) return closeModal();
+    renderPlaylistChooser();
+    openModal("elegir-modal");
+  }
+  async function deletePlaylist(id) {
+    const own = findUserPlaylist(id);
+    if (!own || !confirm(t("confirmDeletePlaylist", { name: own.name })))
+      return false;
+    if (id === currentPlaylistId) {
+      if (isSessionActive) await endSession();
       currentPlaylistId = null;
       playlist = [];
+      sessionDone = null;
       isEditingPlaylist = false;
+    }
+    userPlaylists = userPlaylists.filter((p) => p !== own);
+    store("mis_playlists", userPlaylists);
+    deleteUnusedFiles(own.tracks);
+    updatePlaylistUI();
+    return true;
+  }
+  document.getElementById("rename-form").addEventListener("submit", (e) => {
+    e.preventDefault();
+    const own = findUserPlaylist(optionsId);
+    const name = document.getElementById("rename-field").value.trim();
+    if (!own || !name) return;
+    own.name = name;
+    store("mis_playlists", userPlaylists);
+    leavePlaylistOptions();
+    showToast(t("toastRenamed"), "success");
+  });
+  document
+    .getElementById("options-edit-btn")
+    .addEventListener("click", async () => {
+      if (optionsId !== currentPlaylistId || sessionDone)
+        await selectPlaylist(optionsId);
+      isEditingPlaylist = true;
       updatePlaylistUI();
+      closeModal();
+      const list = document.getElementById("track-list");
+      list.open = true;
+      list.scrollIntoView({ block: "start" });
     });
+  document
+    .getElementById("options-delete-btn")
+    .addEventListener("click", async () => {
+      if (await deletePlaylist(optionsId)) leavePlaylistOptions();
+    });
+  document
+    .getElementById("rename-playlist-btn")
+    .addEventListener("click", () => openPlaylistOptions(currentPlaylistId));
+  document
+    .getElementById("delete-playlist-btn")
+    .addEventListener("click", () => deletePlaylist(currentPlaylistId));
   document
     .getElementById("restore-playlist-btn")
     .addEventListener("click", () => {

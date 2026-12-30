@@ -26,7 +26,7 @@
   function dibujo(nombre, color) {
     const id = `ventana${contador++}`;
     const corto = nombre.length > 24 ? `${nombre.slice(0, 23)}…` : nombre;
-    const letra = Math.min(24, Math.round(330 / Math.max(corto.length, 1)));
+    const letra = Math.min(24, Math.round(400 / Math.max(corto.length, 1)));
     const carrete = (x) =>
       `<g transform="translate(${x} 72)"><g class="carrete"><circle r="11" fill="#fff8e6"/><path d="M-2 -11h4v6h-4zM-2 5h4v6h-4zM-11 -2h6v4h-6zM5 -2h6v4h-6z" fill="#1d1816"/></g></g>`;
     return `<rect x="4" y="6" width="190" height="120" rx="9" fill="#000" opacity=".25"/>
