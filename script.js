@@ -2495,6 +2495,11 @@ document.addEventListener("DOMContentLoaded", async () => {
           .catch(() => null);
       } else {
         const data = await fetchYoutube("videos", { id: videoId });
+        if (!data.items?.length) {
+          showYoutubeNotice("ytLinkRoto");
+          addYoutubeBtn.disabled = false;
+          return;
+        }
         name = data.items[0].snippet.title;
         tracks.push({ name, id: videoId, type: "youtube" });
       }
