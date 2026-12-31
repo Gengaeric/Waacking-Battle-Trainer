@@ -46,6 +46,11 @@ document.addEventListener("DOMContentLoaded", async () => {
 
   const translations = {
     es: {
+      ytVacia: 'Esa playlist no tiene videos que pueda ver. Si es tuya, ponela como pública o no listada.',
+      ytLinkRoto: 'Ese link parece incompleto. Copialo de nuevo desde YouTube.',
+      ytLimite: 'Hoy se llegó al límite de búsquedas en YouTube. Probá de nuevo mañana.',
+      ytDireccion: 'YouTube no me deja entrar desde esta dirección. Abrí la app en battletrainer.netlify.app',
+      ytSinConexion: 'No pude conectarme con YouTube. Revisá tu conexión y probá de nuevo.',
       shareApp: 'Compartir la app',
       shareIntro: 'Enviale esto a quien quieras invitar a entrenar:',
       shareText: 'Mirá esta app para entrenar batallas de baile ⚡ Ponés música y te va marcando los rounds. Es gratis.',
@@ -344,6 +349,11 @@ document.addEventListener("DOMContentLoaded", async () => {
         "El link no parece ser una playlist de Spotify válida.",
     },
     en: {
+      ytVacia: 'I cannot see any videos in that playlist. If it is yours, set it to public or unlisted.',
+      ytLinkRoto: 'That link looks incomplete. Copy it again from YouTube.',
+      ytLimite: 'The daily YouTube limit was reached. Try again tomorrow.',
+      ytDireccion: 'YouTube does not let me in from this address. Open the app at battletrainer.netlify.app',
+      ytSinConexion: 'I could not reach YouTube. Check your connection and try again.',
       shareApp: 'Share the app',
       shareIntro: 'Send this to anyone you want to invite to train:',
       shareText: 'Check out this app to train for dance battles ⚡ You play music and it calls the rounds for you. It is free.',
@@ -2488,7 +2498,11 @@ document.addEventListener("DOMContentLoaded", async () => {
         name = data.items[0].snippet.title;
         tracks.push({ name, id: videoId, type: "youtube" });
       }
-      if (tracks.length === 0) throw new Error("La playlist está vacía.");
+      if (tracks.length === 0) {
+        showYoutubeNotice("ytVacia");
+        addYoutubeBtn.disabled = false;
+        return;
+      }
       field.value = "";
       await playlistsReady;
       await addTracks(name, tracks);
@@ -2499,6 +2513,14 @@ document.addEventListener("DOMContentLoaded", async () => {
         // Los Mix automáticos tienen un link que empieza con RD
         const key = /^RD/.test(playlistId) ? "ytMix" : "ytPrivada";
         showYoutubeNotice(key, !!videoId);
+      } else if (error.code === 400 && error.reason === "invalid") {
+        showYoutubeNotice("ytLinkRoto");
+      } else if (/quota|limit/i.test(error.reason)) {
+        showToast(t("ytLimite"), "error");
+      } else if (error.code === 403) {
+        showToast(t("ytDireccion"), "error");
+      } else if (error instanceof TypeError && !error.code) {
+        showToast(t("ytSinConexion"), "error");
       } else {
         showToast(t("toastYoutubeLoadError"), "error");
       }
@@ -2507,12 +2529,13 @@ document.addEventListener("DOMContentLoaded", async () => {
   }
   function extractVideoID(url) {
     const regExp =
-      /^.*(youtu.be\/|v\/|u\/\w\/|embed\/|watch\?v=|\&v=)([^#\&\?]*).*/;
+      /^.*(youtu.be\/|v\/|u\/\w\/|embed\/|shorts\/|live\/|watch\?v=|\&v=)([^#\&\?\s]*).*/;
     const match = url.match(regExp);
     return match && match[2].length === 11 ? match[2] : null;
   }
   function extractPlaylistID(url) {
-    const regExp = /[&?]list=([^&]+)/i;
+    // Solo los caracteres del código: al pegar puede venir un espacio al final
+    const regExp = /[&?]list=([\w-]+)/i;
     const match = url.match(regExp);
     return match ? match[1] : null;
   }
